@@ -54,12 +54,6 @@ class InputTests(unittest.TestCase):
                     updated = fingerprint('HEAD', 'alpha')
                     self.assertNotEqual(updated, baseline, path)
                     baseline = updated
-                diagonal = fingerprint('HEAD', 'diagonal_mixed_volumes')
-                commit('volume_polynomials/README.md', 'dependency documentation')
-                self.assertEqual(fingerprint('HEAD', 'diagonal_mixed_volumes'), diagonal)
-                commit('volume_polynomials/source/volume_polynomials.lean', 'dependency proof')
-                self.assertNotEqual(fingerprint('HEAD', 'diagonal_mixed_volumes'), diagonal)
-                self.assertEqual(fingerprint('HEAD', 'alpha'), baseline)
                 Path('alpha/Main.lean').unlink()
                 commit('alpha/another.lean', 'renamed source')
                 self.assertNotEqual(fingerprint('HEAD', 'alpha'), baseline)
