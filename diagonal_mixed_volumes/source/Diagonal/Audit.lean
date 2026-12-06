@@ -1,18 +1,25 @@
-import Diagonal.Separation
+import Diagonal.Results
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
+/-! Audit all declarations belonging to the project, including opaque proofs
+whose exported constant information differs from their defining module. -/
 open Lean Elab Command in
 run_cmd do
   let env := (← getEnv).setExporting false
+  let required := #[`Diagonal.Geometry.polynomial_iff_enumerated,
+    `Diagonal.Geometry.realizes_iff_sharp_diagonals, `Diagonal.Geometry.geometric_grid_bracket,
+    `Diagonal.Geometry.geometric_grid_limits, `Diagonal.Geometry.sharpConstant_attained]
+  for decl in required do
+    unless env.contains decl do throwError "Missing principal declaration {decl}"
   let mut checked : Nat := 0
-  for (decl, info) in env.constants.toList do
+  for (decl, _) in env.constants.toList do
     let some idx := env.getModuleIdxFor? decl | continue
     let some owner := env.header.moduleNames[idx.toNat]? | continue
-    unless (`Diagonal).isPrefixOf owner && info.isTheorem do continue
+    unless (`Diagonal).isPrefixOf owner do continue
     for ax in ← Lean.collectAxioms decl do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "Unexpected axiom {ax} in {decl}"
     checked := checked + 1
-  if checked == 0 then throwError "No project theorems were audited"
-  logInfo m!"Audited {checked} project theorems and their transitive axiom dependencies."
+  if checked == 0 then throwError "No project declarations were audited"
+  logInfo m!"Audited {checked} project declarations and their transitive axiom dependencies."
