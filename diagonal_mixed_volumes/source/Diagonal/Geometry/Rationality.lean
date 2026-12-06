@@ -12,8 +12,7 @@ public import Mathlib.Logic.Encodable.Pi
 A certificate inspects only a finite list of rational coefficient approximants.
 The upper and lower evaluations use the coordinate error enclosure from the
 previously verified finite nets. Every rational bound strictly above the geometric
-optimum receives a certificate. No exact evaluation of polytope volumes is required
-by the enumeration.
+optimum receives a certificate by finitely many rational comparisons.
 -/
 
 open VolumePolynomials Set Filter
@@ -99,8 +98,7 @@ theorem valid {n d : ℕ} (hd : 0 < d) {v : Coefficients n d} (hv : v ∈ mixedL
   apply le_of_mul_le_mul_left (a := (s⁻¹)^2) _ (sq_pos_of_pos (inv_pos.mpr hs))
   simpa only [mul_assoc, mul_left_comm (↑a : ℝ)] using H
 
-/-- All rational constants strictly larger than the sharp constant eventually receive a
-finite certificate (the statement records existence of the finite level). -/
+/-- Every rational constant strictly larger than the sharp constant has a finite certificate. -/
 theorem exists_certificate {n d : ℕ} (hn : 0 < n) (hd : 0 < d) (J : Finset (Labels n d))
     (w : Labels n d → ℚ) (hw : ∀ i, 0 < w i) (a : ℚ)
     (ha : sharpConstant n d J (IntervalTests.cast w) < (a : ℝ)) :
