@@ -1,0 +1,44 @@
+name: Lean diagonal_mixed_volumes
+
+on:
+  push:
+    paths:
+      - 'diagonal_mixed_volumes/**'
+      - 'volume_polynomials/**'
+      - '!**/*.md'
+      - '!**/*.pdf'
+      - '.github/workflows/project-diagonal_mixed_volumes.yml'
+  pull_request:
+    paths:
+      - 'diagonal_mixed_volumes/**'
+      - 'volume_polynomials/**'
+      - '!**/*.md'
+      - '!**/*.pdf'
+      - '.github/workflows/project-diagonal_mixed_volumes.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          sparse-checkout: |
+            diagonal_mixed_volumes
+            volume_polynomials
+      - name: Compile proofs and audit their axioms
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          lake-package-directory: diagonal_mixed_volumes
+          auto-config: false
+          build: true
+          test: false
+          lint: false
+          use-mathlib-cache: true
+          use-github-cache: false

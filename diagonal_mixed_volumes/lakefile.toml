@@ -1,0 +1,13 @@
+name = "diagonal_mixed_volumes"
+version = "0.1.0"
+defaultTargets = ["Diagonal"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-Ddebug.skipKernelTC=false"]
+
+[[require]]
+name = "volume_polynomials"
+path = "../volume_polynomials"
+
+[[lean_lib]]
+name = "Diagonal"
+srcDir = "source"
+roots = ["Diagonal"]
