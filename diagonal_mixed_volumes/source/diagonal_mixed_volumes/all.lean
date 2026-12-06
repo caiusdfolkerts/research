@@ -79,6 +79,8 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Topology.Instances.RealVectorSpace
 public import Mathlib.LinearAlgebra.Basis.Basic
 public import Mathlib.LinearAlgebra.Multilinear.Basic
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Tactic.FinCases
 public import Mathlib.Data.Rat.Cast.Order
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Fin.Tuple.Basic
@@ -97,8 +99,6 @@ public import Mathlib.Algebra.Order.BigOperators.Group.List
 public import Mathlib.Data.List.Sublists
 public import Mathlib.Topology.MetricSpace.Pseudo.Pi
 public import Mathlib.Tactic.GCongr
-public import Mathlib.Data.Fin.VecNotation
-public import Mathlib.Tactic.FinCases
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Topology.Instances.Rat
 public import Mathlib.Data.Rat.BigOperators
@@ -9446,6 +9446,170 @@ end -- closes the original EOF section from source line 5
 end -- closes the synthetic per-file scope
 /- END SOURCE: volume_polynomials/one_body.lean -/
 
+/- BEGIN SOURCE: volume_polynomials/trivariate_mixed_volume.lean -/
+section
+
+
+@[expose] public section
+
+set_option autoImplicit false
+noncomputable section
+
+/-! The exact ten-term cubic expansion of actual three-dimensional volume.
+The factors three and six come from expanding the genuine multilinear map.
+The planar seven-term specialization is a consequence of zero pure volumes. -/
+
+open Set MeasureTheory Module
+open scoped BigOperators Pointwise
+
+namespace VolumePolynomials
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+  (μ : Measure E) [Measure.IsAddHaarMeasure μ]
+
+def mixedVolume3 (A B C : ConvexBody E) : ℝ := mixedVolume μ ![A, B, C]
+
+theorem mixedVolume3_swap_first (A B C : ConvexBody E) :
+    mixedVolume3 μ B A C = mixedVolume3 μ A B C := by
+  first
+  | have h := mixedVolume_reindex μ (![A, B, C] : Fin 3 → ConvexBody E) (Equiv.swap 0 1)
+    have heq : (fun i => (![A, B, C] : Fin 3 → ConvexBody E) ((Equiv.swap 0 1) i)) =
+        ![B, A, C] := by
+      funext i
+      fin_cases i <;> simp [Equiv.swap_apply_def]
+    simpa only [heq, mixedVolume3] using h
+
+theorem mixedVolume3_swap_last (A B C : ConvexBody E) :
+    mixedVolume3 μ A C B = mixedVolume3 μ A B C := by
+  first
+  | have h := mixedVolume_reindex μ (![A, B, C] : Fin 3 → ConvexBody E) (Equiv.swap 1 2)
+    have heq : (fun i => (![A, B, C] : Fin 3 → ConvexBody E) ((Equiv.swap 1 2) i)) =
+        ![A, C, B] := by
+      funext i
+      fin_cases i <;> simp [Equiv.swap_apply_def]
+    simpa only [heq, mixedVolume3] using h
+
+theorem mixedVolume3_cycle (A B C : ConvexBody E) :
+    mixedVolume3 μ B C A = mixedVolume3 μ A B C := by
+  first
+  | rw [mixedVolume3_swap_last μ B A C, mixedVolume3_swap_first μ A B C]
+
+theorem mixedVolume3_diagonal (hdim : finrank ℝ E = 3) (A : ConvexBody E) :
+    mixedVolume3 μ A A A = μ.real (A : Set E) := by
+  first
+  | have heq : (![A, A, A] : Fin 3 → ConvexBody E) = fun _ => A := by
+      funext i
+      fin_cases i <;> rfl
+    simpa only [mixedVolume3, heq] using mixedVolume_diagonal μ hdim A
+
+def tripleTupleEquiv (ι : Type*) : (Fin 3 → ι) ≃ ι × (ι × ι) where
+  toFun f := (f 0, f 1, f 2)
+  invFun p := ![p.1, p.2.1, p.2.2]
+  left_inv f := by funext i; fin_cases i <;> rfl
+  right_inv p := by cases p; rfl
+
+theorem sum_three_functions {ι : Type*} [Fintype ι] (f : (Fin 3 → ι) → ℝ) :
+    (∑ p : Fin 3 → ι, f p) = ∑ a, ∑ b, ∑ c, f ![a, b, c] := by
+  first
+  | classical
+    calc
+      _ = ∑ p : ι × (ι × ι), f ![p.1, p.2.1, p.2.2] :=
+        Fintype.sum_equiv (tripleTupleEquiv ι) _ _ (fun p =>
+          congrArg f ((tripleTupleEquiv ι).left_inv p).symm)
+      _ = _ := by simp only [Fintype.sum_prod_type]
+
+theorem mixedVolume_weighted_sum_expansion {n d : ℕ}
+    (K : Fin n → ConvexBody E) (t : Fin n → ℝ) (ht : ∀ i, 0 ≤ t i) :
+    mixedVolume μ (fun _ : Fin d => ∑ i, t i • K i) =
+      ∑ p : Fin d → Fin n, (∏ j, t (p j)) * mixedVolume μ (fun j => K (p j)) := by
+  first
+  | have h := (mixedVolumeMultilinear μ d).map_sum (fun (_ : Fin d) (i : Fin n) => t i • K i)
+    rw [mixedVolumeMultilinear_apply] at h
+    rw [h]
+    apply Finset.sum_congr rfl
+    intro p _
+    exact mixedVolume_independent_smul μ (fun j => K (p j)) (fun j => t (p j)) (fun j => ht (p j))
+
+theorem trivariate_volume_formula (hdim : finrank ℝ E = 3)
+    (A B C : ConvexBody E) {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
+    μ.real (a • A + b • B + c • C : Set E) =
+      a ^ 3 * μ.real (A : Set E) + b ^ 3 * μ.real (B : Set E) + c ^ 3 * μ.real (C : Set E) +
+      3 * a ^ 2 * b * mixedVolume3 μ A A B +
+      3 * a ^ 2 * c * mixedVolume3 μ A A C +
+      3 * a * b ^ 2 * mixedVolume3 μ B B A +
+      3 * b ^ 2 * c * mixedVolume3 μ B B C +
+      3 * a * c ^ 2 * mixedVolume3 μ C C A +
+      3 * b * c ^ 2 * mixedVolume3 μ C C B +
+      6 * a * b * c * mixedVolume3 μ A B C := by
+  first
+  | let K : Fin 3 → ConvexBody E := ![A, B, C]
+    let t : Fin 3 → ℝ := ![a, b, c]
+    have ht : ∀ i, 0 ≤ t i := by intro i; fin_cases i <;> assumption
+    have h := mixedVolume_weighted_sum_expansion μ (d := 3) K t ht
+    rw [mixedVolume_diagonal μ hdim] at h
+    rw [sum_three_functions] at h
+    have htuple (i j l : Fin 3) : (fun r => K (![i, j, l] r)) = ![K i, K j, K l] := by
+      funext r
+      fin_cases r <;> rfl
+    simp only [Fin.sum_univ_three, Fin.prod_univ_three, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, htuple] at h
+    change μ.real (a • A + b • B + c • C : Set E) = _ at h
+    have hAAA := mixedVolume3_diagonal μ hdim A
+    have hBBB := mixedVolume3_diagonal μ hdim B
+    have hCCC := mixedVolume3_diagonal μ hdim C
+    have hABA := mixedVolume3_swap_last μ A A B
+    have hBAA := (mixedVolume3_cycle μ A B A).trans hABA
+    have hACA := mixedVolume3_swap_last μ A A C
+    have hCAA := (mixedVolume3_cycle μ A C A).trans hACA
+    have hBAB := mixedVolume3_swap_last μ B B A
+    have hABB := (mixedVolume3_cycle μ B A B).trans hBAB
+    have hBCB := mixedVolume3_swap_last μ B B C
+    have hCBB := (mixedVolume3_cycle μ B C B).trans hBCB
+    have hCAC := mixedVolume3_swap_last μ C C A
+    have hACC := (mixedVolume3_cycle μ C A C).trans hCAC
+    have hCBC := mixedVolume3_swap_last μ C C B
+    have hBCC := (mixedVolume3_cycle μ C B C).trans hCBC
+    have hACB := mixedVolume3_swap_last μ A B C
+    have hBAC := mixedVolume3_swap_first μ A B C
+    have hBCA := mixedVolume3_cycle μ A B C
+    have hCAB : mixedVolume3 μ C A B = mixedVolume3 μ A B C :=
+      (mixedVolume3_cycle μ B C A).trans hBCA
+    have hCBA : mixedVolume3 μ C B A = mixedVolume3 μ A B C :=
+      (mixedVolume3_swap_first μ B C A).trans hBCA
+    change mixedVolume μ ![A, A, A] = μ.real (A : Set E) at hAAA
+    dsimp only [mixedVolume3] at hBBB hCCC hABA hBAA hACA hCAA hBAB hABB hBCB hCBB
+    dsimp only [mixedVolume3] at hCAC hACC hCBC hBCC hACB hBAC hBCA hCAB hCBA ⊢
+    dsimp only [K, t, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.head_cons, Matrix.tail_cons] at h
+    simp only [Matrix.head_cons, Matrix.tail_cons] at h
+    rw [hAAA, hBBB, hCCC, hABA, hBAA, hACA, hCAA, hBAB, hABB, hBCB, hCBB,
+      hCAC, hACC, hCBC, hBCC, hACB, hBAC, hBCA, hCAB, hCBA] at h
+    rw [h]
+    ring
+
+theorem trivariate_volume_formula_planar (hdim : finrank ℝ E = 3)
+    (A B C : ConvexBody E) (hA : μ.real (A : Set E) = 0)
+    (hB : μ.real (B : Set E) = 0) (hC : μ.real (C : Set E) = 0)
+    {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
+    μ.real (a • A + b • B + c • C : Set E) =
+      3 * a ^ 2 * b * mixedVolume3 μ A A B +
+      3 * a ^ 2 * c * mixedVolume3 μ A A C +
+      3 * a * b ^ 2 * mixedVolume3 μ B B A +
+      3 * b ^ 2 * c * mixedVolume3 μ B B C +
+      3 * a * c ^ 2 * mixedVolume3 μ C C A +
+      3 * b * c ^ 2 * mixedVolume3 μ C C B +
+      6 * a * b * c * mixedVolume3 μ A B C := by
+  first
+  | simpa only [hA, hB, hC, mul_zero, zero_add] using
+      trivariate_volume_formula μ hdim A B C ha hb hc
+
+end VolumePolynomials
+end -- closes the original EOF section from source line 10
+end -- closes the original EOF section from source line 7
+end -- closes the synthetic per-file scope
+/- END SOURCE: volume_polynomials/trivariate_mixed_volume.lean -/
+
 /- BEGIN SOURCE: volume_polynomials/rational_elimination.lean -/
 section
 
@@ -12070,6 +12234,202 @@ end VolumePolynomials.RationalCoefficientNets
 end -- closes the original EOF section from source line 10
 end -- closes the synthetic per-file scope
 /- END SOURCE: volume_polynomials/rational_coefficient_nets.lean -/
+
+/- BEGIN SOURCE: volume_polynomials/enumerated_quadratic_matrices.lean -/
+section
+
+@[expose] public section
+
+set_option autoImplicit false
+
+/-!
+# Executable coefficients of the enumerated quadratic forms
+
+The enumerator returns a rational matrix, using only rational arithmetic and
+the finite rational admission test. Its specification is proved equal to the
+semantic polynomial enumerator. Thus no polynomial implementation is needed
+to compute the actual coefficients of the certificates.
+-/
+
+open scoped BigOperators
+
+namespace VolumePolynomials.QuadraticSeparation
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι] [Encodable ι]
+
+def enumeratedRationalMatrix (M : Model ι) (k : ℕ) : ι → ι → ℚ :=
+  match enumeratedCertificate M k with
+  | none => fun _ _ => 0
+  | some (a, r, _) => rationalMatrix a r
+
+/-- Exact agreement of the executable rational coefficients and the
+homogeneous polynomial used in the mathematical characterization. -/
+theorem enumeratedRationalMatrix_eval (M : Model ι) (k : ℕ) (c : Space ι) :
+    (∑ i, ∑ j, (enumeratedRationalMatrix M k i j : ℝ) * c i * c j) =
+      MvPolynomial.eval₂ (algebraMap ℚ ℝ) (fun i => c i) (enumeratedForm M k) := by
+  first
+  | cases hd : Encodable.decode (α := CertificateIndex ι) k with
+    | none => simp [enumeratedRationalMatrix, enumeratedCertificate, enumeratedForm, hd]
+    | some z =>
+        obtain ⟨a, r, m⟩ := z
+        by_cases ha : M.Admitted a r m
+        · simp only [enumeratedRationalMatrix, enumeratedCertificate, enumeratedForm,
+            hd, if_pos ha, eval_rationalForm]
+          exact (quadratic_eq_matrix a r c).symm
+        · simp [enumeratedRationalMatrix, enumeratedCertificate, enumeratedForm, hd, ha]
+
+theorem enumeratedRationalMatrix_encode (M : Model ι)
+    (a : ι → ℚ) (r : ℚ) (m : ℕ) (h : M.Admitted a r m) :
+    enumeratedRationalMatrix M (Encodable.encode (a, r, m)) = rationalMatrix a r := by
+  first
+  | rw [enumeratedRationalMatrix, enumeratedCertificate_encode M a r m h]
+
+/-- The complete abstract criterion with a literally executable rational
+matrix at every natural-number index. Geometry must supply the model and the
+four stated identifications before this is applied to a volume locus. -/
+theorem countable_matrix_characterization
+    (M : Model ι) (V : Set (Space ι))
+    (hzero : (0 : Space ι) ∈ V)
+    (hnonneg : ∀ c ∈ V, ∀ i, 0 ≤ c i)
+    (hnormalize : ∀ c ∈ V, c ≠ 0 → normalize c ∈ M.target)
+    (hrealize : ∀ c, 0 < total c → normalize c ∈ M.target → c ∈ V)
+    (c : Space ι) :
+    c ∈ V ↔ (∀ i, 0 ≤ c i) ∧ ∀ k : ℕ,
+      0 ≤ ∑ i, ∑ j, (enumeratedRationalMatrix M k i j : ℝ) * c i * c j := by
+  first
+  | simp only [enumeratedRationalMatrix_eval]
+    exact countable_coefficient_characterization M V hzero hnonneg hnormalize hrealize c
+
+end VolumePolynomials.QuadraticSeparation
+end -- closes the original EOF section from source line 4
+end -- closes the synthetic per-file scope
+/- END SOURCE: volume_polynomials/enumerated_quadratic_matrices.lean -/
+
+/- BEGIN SOURCE: volume_polynomials/main_quadratic_characterization.lean -/
+section
+
+
+@[expose] public section
+set_option autoImplicit false
+
+/-!
+# The rational quadratic characterization
+
+This file connects the certified executable finite nets to the literal
+volume-polynomial realization locus. The normalization is the proved affine
+normalization of actual convex bodies, and nonnegativity comes from the full
+volume-polynomial existence theorem. No geometric or computational premise
+is added to the final characterization.
+-/
+
+open Set
+open scoped BigOperators Pointwise
+
+namespace VolumePolynomials
+
+theorem normalized_mem_explicit_boundedLocus {n d : ℕ} (hd : 0 < d)
+    {c : Coefficients n d} (hc : c ∈ VolumeLocus n d) (hs : 0 < ∑ α, c α) :
+    (∑ α, c α)⁻¹ • c ∈ boundedVolumeLocus n d
+      (Icc (fun _ => -(d : ℝ)) (fun _ => (d : ℝ))) := by
+  first
+  | have hn := smul_mem_volumeLocus hd hc (inv_nonneg.mpr hs.le)
+    obtain ⟨K, hK⟩ := hn
+    have hsum : ∑ α, ((∑ β, c β)⁻¹ • c) α = 1 := by
+      simp only [Pi.smul_apply, smul_eq_mul, ← Finset.mul_sum, inv_mul_cancel₀ hs.ne']
+    have hvol : bodyVolume (∑ i, K i) = 1 := hK.sum_coefficients.symm.trans hsum
+    obtain ⟨g, p, hg, hp, h0, hbox⟩ := explicit_normalization hd K hvol
+    let L : Fin n → Body d := fun i => mapBody g (translateBody (-p i) (K i))
+    have hL : Realizes L ((∑ α, c α)⁻¹ • c) :=
+      (hK.translate (fun i => -p i)).map_of_abs_det_one g hg
+    refine ⟨L, ?_, hL⟩
+    intro i
+    exact ⟨h0 i, fun x hx => hbox (body_le_sum_of_zero_mem L h0 i hx)⟩
+
+namespace Main
+
+open QuadraticSeparation
+
+/-- At every natural-number index this returns the actual rational
+coefficients of a homogeneous quadratic form. -/
+def volumeInequalityMatrix (n d k : ℕ) : MultiIndex n d → MultiIndex n d → ℚ :=
+  enumeratedRationalMatrix (RationalCoefficientNets.model n d d) k
+
+/-- The equivalent semantic multivariate polynomial. Its matrix coefficients
+are given by the executable definition above. -/
+noncomputable def volumeInequalityPolynomial (n d k : ℕ) : MvPolynomial (MultiIndex n d) ℚ :=
+  enumeratedForm (RationalCoefficientNets.model n d d) k
+
+theorem volumeInequalityPolynomial_homogeneous (n d k : ℕ) :
+    (volumeInequalityPolynomial n d k).IsHomogeneous 2 :=
+  enumeratedForm_isHomogeneous _ _
+
+theorem volumeInequalityMatrix_eval (n d k : ℕ) (c : Coefficients n d) :
+    (∑ α, ∑ β, (volumeInequalityMatrix n d k α β : ℝ) * c α * c β) =
+      MvPolynomial.eval₂ (algebraMap ℚ ℝ) c (volumeInequalityPolynomial n d k) :=
+  enumeratedRationalMatrix_eval _ _ (WithLp.toLp 2 c)
+
+/-- Theorem 1.3, in executable rational-matrix form, for every number of
+bodies and every positive ambient dimension. Every coefficient, every real
+nonnegative Minkowski weight, and every realization is retained. -/
+theorem volumeLocus_iff_countableQuadratics (n d : ℕ) (hd : 0 < d)
+    (c : Coefficients n d) :
+    c ∈ VolumeLocus n d ↔
+      (∀ α, 0 ≤ c α) ∧ ∀ k : ℕ,
+        0 ≤ ∑ α, ∑ β, (volumeInequalityMatrix n d k α β : ℝ) * c α * c β := by
+  first
+  | let V : Set (QuadraticSeparation.Space (MultiIndex n d)) :=
+      {x | WithLp.ofLp x ∈ VolumeLocus n d}
+    have hzero : (0 : QuadraticSeparation.Space (MultiIndex n d)) ∈ V :=
+      zero_mem_volumeLocus hd
+    have hnonneg : ∀ x ∈ V, ∀ α, 0 ≤ x α := by
+      intro x hx α
+      obtain ⟨K, hK⟩ := hx
+      exact hK.coefficients_nonnegative α
+    have hnormalize : ∀ x ∈ V, x ≠ 0 →
+        normalize x ∈ (RationalCoefficientNets.model n d d).target := by
+      intro x hx hx0
+      have hs : 0 < total x := total_pos (hnonneg x hx) hx0
+      have h := normalized_mem_explicit_boundedLocus hd hx hs
+      exact ⟨(total x)⁻¹ • WithLp.ofLp x, h, rfl⟩
+    have hrealize : ∀ x, 0 < total x →
+        normalize x ∈ (RationalCoefficientNets.model n d d).target → x ∈ V := by
+      intro x hs hx
+      obtain ⟨y, hy, hyeq⟩ := hx
+      have hnorm : WithLp.ofLp (normalize x) ∈ VolumeLocus n d := by
+        rw [← hyeq]
+        exact boundedVolumeLocus_subset n d _ hy
+      have h := smul_mem_volumeLocus hd hnorm hs.le
+      change (total x) • ((total x)⁻¹ • WithLp.ofLp x) ∈ VolumeLocus n d at h
+      change WithLp.ofLp x ∈ VolumeLocus n d
+      simpa only [smul_smul, mul_inv_cancel₀ hs.ne', one_smul] using h
+    exact countable_matrix_characterization (RationalCoefficientNets.model n d d)
+      V hzero hnonneg hnormalize hrealize (WithLp.toLp 2 c)
+
+/-- The original polynomial formulation of the same exact characterization. -/
+theorem volumeLocus_iff_enumeratedPolynomials (n d : ℕ) (hd : 0 < d)
+    (c : Coefficients n d) :
+    c ∈ VolumeLocus n d ↔
+      (∀ α, 0 ≤ c α) ∧ ∀ k : ℕ,
+        0 ≤ MvPolynomial.eval₂ (algebraMap ℚ ℝ) c (volumeInequalityPolynomial n d k) := by
+  first
+  | rw [volumeLocus_iff_countableQuadratics n d hd]
+    simp only [volumeInequalityMatrix_eval]
+
+/-- The complete countable homogeneous rational quadratic family in Theorem 1.3.
+Its actual rational coefficients are computed by `volumeInequalityMatrix`. -/
+theorem countable_characterization (n d : ℕ) (hd : 0 < d) :
+    (∀ k, (volumeInequalityPolynomial n d k).IsHomogeneous 2) ∧
+      ∀ c : Coefficients n d, c ∈ VolumeLocus n d ↔
+        (∀ α, 0 ≤ c α) ∧ ∀ k : ℕ,
+          0 ≤ MvPolynomial.eval₂ (algebraMap ℚ ℝ) c (volumeInequalityPolynomial n d k) :=
+  ⟨volumeInequalityPolynomial_homogeneous n d,
+    volumeLocus_iff_enumeratedPolynomials n d hd⟩
+
+end Main
+end VolumePolynomials
+end -- closes the original EOF section from source line 7
+end -- closes the synthetic per-file scope
+/- END SOURCE: volume_polynomials/main_quadratic_characterization.lean -/
 
 /- BEGIN SOURCE: diagonal_mixed_volumes/geometry/core.lean -/
 section
