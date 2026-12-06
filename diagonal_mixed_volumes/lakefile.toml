@@ -1,13 +1,21 @@
 name = "diagonal_mixed_volumes"
 version = "0.1.0"
-defaultTargets = ["Diagonal"]
+defaultTargets = ["proof", "verification"]
 moreLeanArgs = ["-j1", "-DElab.async=false", "-Ddebug.skipKernelTC=false"]
 
 [[require]]
-name = "volume_polynomials"
-path = "../volume_polynomials"
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "2cabef97b63d3275776b8b060d802de6a6fa1055"
 
 [[lean_lib]]
-name = "Diagonal"
+name = "proof"
 srcDir = "source"
-roots = ["Diagonal"]
+roots = ["diagonal_mixed_volumes", "diagonal_mixed_volumes.all", "verification.internal.axioms", "verification.internal.executable_rational_smoke"]
+allowImportAll = true
+
+[[lean_lib]]
+name = "verification"
+srcDir = "source"
+roots = ["verification.check_1", "verification.check_2"]
+allowImportAll = true

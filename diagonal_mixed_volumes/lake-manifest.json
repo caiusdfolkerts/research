@@ -3,15 +3,6 @@
   "packagesDir": ".lake/packages",
   "packages": [
     {
-      "type": "path",
-      "scope": "",
-      "name": "volume_polynomials",
-      "manifestFile": "lake-manifest.json",
-      "inherited": false,
-      "dir": "../volume_polynomials",
-      "configFile": "lakefile.toml"
-    },
-    {
       "url": "https://github.com/leanprover-community/mathlib4",
       "type": "git",
       "subDir": null,
@@ -20,7 +11,7 @@
       "name": "mathlib",
       "manifestFile": "lake-manifest.json",
       "inputRev": "2cabef97b63d3275776b8b060d802de6a6fa1055",
-      "inherited": true,
+      "inherited": false,
       "configFile": "lakefile.lean"
     },
     {

@@ -14,19 +14,15 @@ def git(*args):
 
 def fingerprint(ref, project):
     # Match the per-project workflow filters, including the build recipe itself.
-    sources = [project]
-    recipes = [f'.github/workflows/project-{project}.yml']
-    if project == 'diagonal_mixed_volumes':
-        sources.append('volume_polynomials')
-    else:
-        recipes.append('.github/workflows/build-project.yml')
-    tree = git('ls-tree', '-rz', ref, '--', *sources, *recipes)
+    tree = git('ls-tree', '-rz', ref, '--', project,
+               '.github/workflows/build-project.yml',
+               f'.github/workflows/project-{project}.yml')
     entries = []
     for entry in tree.split(b'\0'):
         if not entry:
             continue
         path = entry.split(b'\t', 1)[1].decode()
-        if any(path.startswith(source + '/') for source in sources) and path.endswith(('.md', '.pdf')):
+        if path.startswith(project + '/') and path.endswith(('.md', '.pdf')):
             continue
         entries.append(entry)
     return hashlib.sha256(b'\0'.join(entries)).hexdigest()
