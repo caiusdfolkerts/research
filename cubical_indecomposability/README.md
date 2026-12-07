@@ -1,8 +1,8 @@
-# A counterexample to Smilansky’s conjecture
+# A counterexample to Smilansky's conjecture
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-cubical_indecomposability.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-cubical_indecomposability.yml)
 
-This project contains the full Lean4 formalisation for all principal results in my paper *A counterexample to Smilansky’s conjecture*. I've included the paper as paper.pdf.
+This project contains the full Lean4 formalisation for all principal results in my paper *A counterexample to Smilansky's conjecture*. I've included the paper as paper.pdf.
 
 ## Verification
 

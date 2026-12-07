@@ -1,8 +1,8 @@
-# Gröbner bases for symmetric rank conditions
+# Gröbner bases for symmetric rank loci
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-symmetric_rank_conditions.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-symmetric_rank_conditions.yml)
 
-This project contains the full Lean4 formalisation for all principal results in my paper *Gröbner bases for symmetric rank conditions*. I've included the paper as paper.pdf.
+This project contains the full Lean4 formalisation for all principal results in my paper *Gröbner bases for symmetric rank loci*. I've included the paper as paper.pdf.
 
 ## Verification
 

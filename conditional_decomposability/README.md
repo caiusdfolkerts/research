@@ -1,8 +1,8 @@
-# The sharp vertex bound for conditional decomposability
+# On conditionally decomposable polytopes
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-conditional_decomposability.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-conditional_decomposability.yml)
 
-This project contains the full Lean4 formalisation for all principal results in my paper *The sharp vertex bound for conditional decomposability*. I've included the paper as paper.pdf.
+This project contains the full Lean4 formalisation for all principal results in my paper *On conditionally decomposable polytopes*. I've included the paper as paper.pdf.
 
 ## Verification
 

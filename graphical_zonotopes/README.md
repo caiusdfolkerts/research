@@ -1,8 +1,8 @@
-# Sharp bounds for indecomposable summands of graphical zonotopes
+# Indecomposable generalized permutahedra
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-graphical_zonotopes.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-graphical_zonotopes.yml)
 
-This project contains the full Lean4 formalisation for all principal results in my paper *Sharp bounds for indecomposable summands of graphical zonotopes*. I've included the paper as paper.pdf.
+This project contains the full Lean4 formalisation for all principal results in my paper *Indecomposable generalized permutahedra*. I've included the paper as paper.pdf.
 
 ## Verification
 

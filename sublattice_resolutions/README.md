@@ -1,8 +1,8 @@
-# Sublattice resolutions and Betti preservation in all powers
+# Betti numbers of powers of binomial edge ideals
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-sublattice_resolutions.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-sublattice_resolutions.yml)
 
-This project contains the full Lean4 formalisation for all principal results in my paper *Sublattice resolutions and Betti preservation in all powers*. I've included the paper as paper.pdf.
+This project contains the full Lean4 formalisation for all principal results in my paper *Betti numbers of powers of binomial edge ideals*. I've included the paper as paper.pdf.
 
 ## Verification
 

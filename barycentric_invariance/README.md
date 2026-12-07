@@ -1,8 +1,8 @@
-# Barycentric invariance and universal parameters for face rings
+# Barycentric subdivision and face rings
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-barycentric_invariance.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-barycentric_invariance.yml)
 
-This project contains the full Lean4 formalisation for all principal results in my paper *Barycentric invariance and universal parameters for face rings*. I've included the paper as paper.pdf.
+This project contains the full Lean4 formalisation for all principal results in my paper *Barycentric subdivision and face rings*. I've included the paper as paper.pdf.
 
 ## Verification
 

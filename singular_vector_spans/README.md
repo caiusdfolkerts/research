@@ -1,8 +1,8 @@
-# Singular-vector spans beyond boundary format
+# Singular vectors of tensors
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-singular_vector_spans.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-singular_vector_spans.yml)
 
-This project contains the full Lean4 formalisation for all principal results in my paper *Singular-vector spans beyond boundary format*. I've included the paper as paper.pdf.
+This project contains the full Lean4 formalisation for all principal results in my paper *Singular vectors of tensors*. I've included the paper as paper.pdf.
 
 ## Verification
 
