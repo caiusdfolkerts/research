@@ -1,0 +1,25 @@
+name: Lean nonsemialgebraic_volume_polynomials
+
+on:
+  push:
+    paths:
+      - 'nonsemialgebraic_volume_polynomials/**'
+      - '!nonsemialgebraic_volume_polynomials/**/*.md'
+      - '!nonsemialgebraic_volume_polynomials/**/*.pdf'
+      - '.github/workflows/build-project.yml'
+      - '.github/workflows/project-nonsemialgebraic_volume_polynomials.yml'
+  pull_request:
+    paths:
+      - 'nonsemialgebraic_volume_polynomials/**'
+      - '!nonsemialgebraic_volume_polynomials/**/*.md'
+      - '!nonsemialgebraic_volume_polynomials/**/*.pdf'
+      - '.github/workflows/build-project.yml'
+      - '.github/workflows/project-nonsemialgebraic_volume_polynomials.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    uses: ./.github/workflows/build-project.yml
+    with:
+      project: nonsemialgebraic_volume_polynomials

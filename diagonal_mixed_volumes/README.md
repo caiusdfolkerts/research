@@ -1,8 +1,8 @@
-# Diagonal inequalities for mixed volumes
+# Volume polynomials and the Heine–Shephard problem
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-diagonal_mixed_volumes.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-diagonal_mixed_volumes.yml)
 
-This project contains the Lean4 formalisation of the main characterization in my paper *Diagonal inequalities for mixed volumes*. I've included the paper as paper.pdf.
+This project contains the Lean4 formalisation of the main characterization in my paper *Volume polynomials and the Heine–Shephard problem*. I've included the paper as paper.pdf.
 
 ## Verification
 

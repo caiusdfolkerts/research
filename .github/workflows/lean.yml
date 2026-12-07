@@ -18,6 +18,8 @@ on:
       - Lean higher_specht_bases
       - Lean homological_shifts
       - Lean mixed_volume_realization
+      - Lean mixed_volume_shape_forcing
+      - Lean nonsemialgebraic_volume_polynomials
       - Lean normal_projective
       - Lean polymatroidal_ideals
       - Lean projection_areas
@@ -31,7 +33,6 @@ on:
       - Lean toric_quadratic_generation
       - Lean two_fermion_coinvariants
       - Lean unimodular
-      - Lean volume_polynomials
       - Lean wishart
     types: [in_progress, completed]
     branches: [main]

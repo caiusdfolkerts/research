@@ -1,0 +1,25 @@
+name: Lean mixed_volume_shape_forcing
+
+on:
+  push:
+    paths:
+      - 'mixed_volume_shape_forcing/**'
+      - '!mixed_volume_shape_forcing/**/*.md'
+      - '!mixed_volume_shape_forcing/**/*.pdf'
+      - '.github/workflows/build-project.yml'
+      - '.github/workflows/project-mixed_volume_shape_forcing.yml'
+  pull_request:
+    paths:
+      - 'mixed_volume_shape_forcing/**'
+      - '!mixed_volume_shape_forcing/**/*.md'
+      - '!mixed_volume_shape_forcing/**/*.pdf'
+      - '.github/workflows/build-project.yml'
+      - '.github/workflows/project-mixed_volume_shape_forcing.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    uses: ./.github/workflows/build-project.yml
+    with:
+      project: mixed_volume_shape_forcing

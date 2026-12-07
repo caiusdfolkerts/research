@@ -1,0 +1,21 @@
+name = "mixed_volume_shape_forcing"
+version = "0.1.0"
+defaultTargets = ["proof", "verification"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-Ddebug.skipKernelTC=false"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "2cabef97b63d3275776b8b060d802de6a6fa1055"
+
+[[lean_lib]]
+name = "proof"
+srcDir = "source"
+roots = ["mixed_volume_shape_forcing", "mixed_volume_shape_forcing.all", "verification.internal.axioms"]
+allowImportAll = true
+
+[[lean_lib]]
+name = "verification"
+srcDir = "source"
+roots = ["verification.check_1"]
+allowImportAll = true
