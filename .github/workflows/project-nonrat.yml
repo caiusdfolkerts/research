@@ -1,0 +1,25 @@
+name: Lean nonrat
+
+on:
+  push:
+    paths:
+      - 'nonrat/**'
+      - '!nonrat/**/*.md'
+      - '!nonrat/**/*.pdf'
+      - '.github/workflows/build-project.yml'
+      - '.github/workflows/project-nonrat.yml'
+  pull_request:
+    paths:
+      - 'nonrat/**'
+      - '!nonrat/**/*.md'
+      - '!nonrat/**/*.pdf'
+      - '.github/workflows/build-project.yml'
+      - '.github/workflows/project-nonrat.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    uses: ./.github/workflows/build-project.yml
+    with:
+      project: nonrat

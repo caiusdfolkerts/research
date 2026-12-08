@@ -19,13 +19,13 @@ on:
       - Lean homological_shifts
       - Lean mixed_volume_realization
       - Lean mixed_volume_shape_forcing
+      - Lean nonrat
       - Lean nonsemialgebraic_volume_polynomials
       - Lean normal_projective
       - Lean polymatroidal_ideals
       - Lean projection_areas
       - Lean rank_three_projection_volumes
       - Lean singular_vector_spans
-      - Lean small_nonrational
       - Lean sublattice_resolutions
       - Lean symmetric_rank_conditions
       - Lean three_sunlet_models

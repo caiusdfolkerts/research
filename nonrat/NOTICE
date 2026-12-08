@@ -1,0 +1,10 @@
+A nonrational four-polytope with fifteen vertices
+Copyright 2026 Caius Folkerts
+
+The source code and documentation are licensed under Apache License 2.0.
+Lean and Mathlib and their dependencies are obtained separately at the pinned
+revisions and retain their respective upstream licences.
+
+The retained polytope foundations in Cubical/Polytope/ include code
+copyright 2026 Daniele Cappello, licensed under Apache-2.0. The original
+source notices are preserved.
