@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Diagonal.Geometry.polynomial_iff_sharp",
+    "Diagonal.Geometry.sharpConstant_attained",
+    "Diagonal.Geometry.mixedLocus_iff_full_sharp",
+    "Diagonal.Geometry.geometric_grid_bracket",
+    "Diagonal.Geometry.geometric_grid_limits",
+    "Diagonal.Geometry.realizes_iff_upper_grid_tests",
+    "Diagonal.Geometry.polynomial_iff"
+  ],
+  "definition_names": [
+    "Diagonal.Geometry.RationalTests.enumerate"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
