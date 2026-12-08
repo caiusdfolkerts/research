@@ -4,6 +4,8 @@
 
 [Paper on my website](https://caiusfolkerts.com/research/papers/lattice-cold-spots/)
 
+The research index lists this work as [Universal Gaussian minima](https://caiusfolkerts.com/research/papers/universal-gaussian-minima/).
+
 This project contains the full Lean4 formalisation for all principal results in my paper *Universal cold spots of E8 and related lattices*. I've included the paper as paper.pdf.
 
 This formalisation has been independently verified with Palomar ([PALOMAR-2026-11-19-000011 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000011&version=1)). The entry covers the deep-hole minima of Gaussian lattice sums (Theorem 1.1), their extension to positive mixtures (Corollary 1.2), and the covering-radius table.
