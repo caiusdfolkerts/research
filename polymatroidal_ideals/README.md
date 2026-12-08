@@ -4,6 +4,11 @@
 
 This project contains the full Lean4 formalisation for all principal results in my paper *Characterizations of polymatroidal ideals*. I've included the paper as paper.pdf.
 
+## Palomar registry entries
+
+- [Characterizations of polymatroidal ideals](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000014&version=1). Covers recognition by linear resolutions of monomial localizations (Theorem 1.1), the lower-rank description of integral closure (Theorem 2.11), and the localization and term-order tests.
+- [Prime-power intersections, regularity and sharp local obstructions](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000023&version=1). Covers the coordinate-prime-power characterization (Corollary 2.12), regularity and the least power of the maximal ideal that makes the product polymatroidal (Proposition 4.1), and sharp local obstructions, including the nonlinear Betti strand for a deleted generator.
+
 ## Verification
 
 If you have Elan and Git installed, run below commands from this directory.

@@ -4,6 +4,8 @@
 
 This project contains the full Lean4 formalisation for all principal results in my paper *Undecidability of mixed-volume realization*. I've included the paper as paper.pdf.
 
+See the Palomar registry entry [PALOMAR-2026-11-19-000028 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000028&version=1). The entry covers undecidability for 44 bodies (Theorem 1.1), the automaton reduction (Theorem 4.3), the fixed-family promise problem (Corollary 5.1), and the nonsemialgebraic section (Theorem 6.1).
+
 ## Verification
 
 If you have Elan and Git installed, run below commands from this directory.

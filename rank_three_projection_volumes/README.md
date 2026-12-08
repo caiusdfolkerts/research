@@ -4,6 +4,8 @@
 
 This project contains the full Lean4 formalisation for all principal results in my paper *Rank-three obstructions to coordinate projection volumes*. I've included the paper as paper.pdf.
 
+See the Palomar registry entry [PALOMAR-2026-11-19-000024 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000024&version=1). The entry covers the rank-three obstruction (Theorem 1.1) and the compactification by marked segments, including its affine-dimension bound (Theorem 3.1).
+
 ## Verification
 
 If you have Elan and Git installed, run below commands from this directory.

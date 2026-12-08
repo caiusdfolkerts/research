@@ -4,6 +4,8 @@
 
 This project contains the full Lean4 formalisation for all principal results in my paper *Dimension and identifiability of three-sunlet models*. I've included the paper as paper.pdf.
 
+See the Palomar registry entry [PALOMAR-2026-11-20-000008 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-20-000008&version=1). The entry covers the dimension formula (Theorem 1.1), generic identifiability (Theorem 4.2), rational reconstruction from the selected coordinates (Theorem 6.1), and the binary level-one network formula (Corollary 8.1).
+
 ## Verification
 
 If you have Elan and Git installed, run below commands from this directory.
