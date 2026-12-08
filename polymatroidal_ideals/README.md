@@ -2,11 +2,13 @@
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-polymatroidal_ideals.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-polymatroidal_ideals.yml)
 
+[Paper on my website](https://caiusfolkerts.com/research/papers/polymatroidal-ideals/)
+
 This project contains the full Lean4 formalisation for all principal results in my paper *Characterizations of polymatroidal ideals*. I've included the paper as paper.pdf.
 
 ## Palomar
 
-This formalisation is independently verified by Palomar in 2 parts.
+This formalisation has been independently verified with Palomar in 2 parts.
 
 | Palomar entry | Results covered |
 | --- | --- |

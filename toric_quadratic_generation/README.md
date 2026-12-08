@@ -2,9 +2,11 @@
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-toric_quadratic_generation.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-toric_quadratic_generation.yml)
 
+[Paper on my website](https://caiusfolkerts.com/research/papers/toric-quadratic-generation/)
+
 This project contains the full Lean4 formalisation for all principal results in my paper *Normality and quadratic generation for smooth lattice polytopes*. I've included the paper as paper.pdf.
 
-This formalisation is independently verified by Palomar ([PALOMAR-2026-11-19-000012 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000012&version=1)). The entry covers the integer decomposition property and quadratic generation (Theorem 1.1), and the polytope forms of the prescribed-parity and adjoint Minkowski results (Theorems 1.2 and 1.3).
+This formalisation has been independently verified with Palomar ([PALOMAR-2026-11-19-000012 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000012&version=1)). The entry covers the integer decomposition property and quadratic generation (Theorem 1.1), and the polytope forms of the prescribed-parity and adjoint Minkowski results (Theorems 1.2 and 1.3).
 
 ## Verification
 

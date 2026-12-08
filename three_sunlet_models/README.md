@@ -2,9 +2,11 @@
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-three_sunlet_models.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-three_sunlet_models.yml)
 
+[Paper on my website](https://caiusfolkerts.com/research/papers/three-sunlet-models/)
+
 This project contains the full Lean4 formalisation for all principal results in my paper *Dimension and identifiability of three-sunlet models*. I've included the paper as paper.pdf.
 
-This formalisation is independently verified by Palomar ([PALOMAR-2026-11-20-000008 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-20-000008&version=1)). The entry covers the dimension formula (Theorem 1.1), generic identifiability (Theorem 4.2), rational reconstruction from the selected coordinates (Theorem 6.1), and the binary level-one network formula (Corollary 8.1).
+This formalisation has been independently verified with Palomar ([PALOMAR-2026-11-20-000008 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-20-000008&version=1)). The entry covers the dimension formula (Theorem 1.1), generic identifiability (Theorem 4.2), rational reconstruction from the selected coordinates (Theorem 6.1), and the binary level-one network formula (Corollary 8.1).
 
 ## Verification
 
