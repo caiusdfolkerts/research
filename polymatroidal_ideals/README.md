@@ -6,6 +6,8 @@ This project contains the full Lean4 formalisation for all principal results in 
 
 ## Palomar
 
+This formalisation is independently verified by Palomar in 2 parts.
+
 | Palomar entry | Results covered |
 | --- | --- |
 | [Characterizations of polymatroidal ideals](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000014&version=1) | Recognition by linear resolutions of monomial localizations (Theorem 1.1), the lower-rank description of integral closure (Theorem 2.11), and the localization and term-order tests. |

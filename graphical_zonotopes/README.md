@@ -6,6 +6,8 @@ This project contains the full Lean4 formalisation for all principal results in 
 
 ## Palomar
 
+This formalisation is independently verified by Palomar in 4 parts.
+
 | Palomar entry | Results covered |
 | --- | --- |
 | [Main results](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-20-000007&version=1) | The path construction (Theorem 3.1), sharp direction bounds (Theorem 4.1), and the 3-tree classification (Theorem 6.1), as well as clique-book, multipartite, and lattice results. |

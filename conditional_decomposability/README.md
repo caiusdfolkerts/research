@@ -4,7 +4,7 @@
 
 This project contains the full Lean4 formalisation for all principal results in my paper *On conditionally decomposable polytopes*. I've included the paper as paper.pdf.
 
-See the Palomar registry entry [PALOMAR-2026-11-19-000010 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000010&version=1). The entry covers the sharp vertex threshold (Theorem 1), examples attaining it in every dimension, and determination of decomposability by the face lattice below the threshold.
+This formalisation is independently verified by Palomar ([PALOMAR-2026-11-19-000010 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000010&version=1)). The entry covers the sharp vertex threshold (Theorem 1), examples attaining it in every dimension, and determination of decomposability by the face lattice below the threshold.
 
 ## Verification
 

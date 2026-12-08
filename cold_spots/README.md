@@ -4,7 +4,7 @@
 
 This project contains the full Lean4 formalisation for all principal results in my paper *Universal cold spots of E8 and related lattices*. I've included the paper as paper.pdf.
 
-See the Palomar registry entry [PALOMAR-2026-11-19-000011 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000011&version=1). The entry covers the deep-hole minima of Gaussian lattice sums (Theorem 1.1), their extension to positive mixtures (Corollary 1.2), and the covering-radius table.
+This formalisation is independently verified by Palomar ([PALOMAR-2026-11-19-000011 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000011&version=1)). The entry covers the deep-hole minima of Gaussian lattice sums (Theorem 1.1), their extension to positive mixtures (Corollary 1.2), and the covering-radius table.
 
 ## Verification
 

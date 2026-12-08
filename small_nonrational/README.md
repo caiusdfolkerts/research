@@ -4,7 +4,7 @@
 
 This project contains the full Lean4 formalisation for all principal results in my paper *Small nonrational four-polytopes*. I've included the paper as paper.pdf.
 
-See the Palomar registry entry [PALOMAR-2026-11-19-000009 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000009&version=1). The entry covers the realization fields of the seventeen-vertex example (Theorem 1), its nonrationality, and preservation of realization fields and density of rational realizations under simple-vertex deletion (Theorem 3).
+This formalisation is independently verified by Palomar ([PALOMAR-2026-11-19-000009 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000009&version=1)). The entry covers the realization fields of the seventeen-vertex example (Theorem 1), its nonrationality, and preservation of realization fields and density of rational realizations under simple-vertex deletion (Theorem 3).
 
 ## Verification
 

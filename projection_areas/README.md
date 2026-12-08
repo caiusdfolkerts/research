@@ -4,7 +4,7 @@
 
 This project contains the full Lean4 formalisation for all principal results in my paper *Compatibility and realization of coordinate projection areas*. I've included the paper as paper.pdf.
 
-See the Palomar registry entry [PALOMAR-2026-11-20-000004 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-20-000004&version=1). The entry covers rank-three nonapproximation (Theorem 1.1), boundary quartet compatibility, the escape and closure formulas, strict realization with a vertex bound, and the rank-at-most-three classification (Theorem 6.2).
+This formalisation is independently verified by Palomar ([PALOMAR-2026-11-20-000004 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-20-000004&version=1)). The entry covers rank-three nonapproximation (Theorem 1.1), boundary quartet compatibility, the escape and closure formulas, strict realization with a vertex bound, and the rank-at-most-three classification (Theorem 6.2).
 
 ## Verification
 
