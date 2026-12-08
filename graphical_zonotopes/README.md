@@ -6,10 +6,12 @@ This project contains the full Lean4 formalisation for all principal results in 
 
 ## Palomar registry entries
 
-- [Main results](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-20-000007&version=1). Covers the path construction (Theorem 3.1), sharp direction bounds (Theorem 4.1), and the 3-tree classification (Theorem 6.1), as well as clique-book, multipartite, and lattice results.
-- [Consequences](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000025&version=1). Covers book constructions and their dimension spectra, prescribed-coordinate criteria, lattice decompositions, and sharp lattice dilation for path joins and path cubes.
-- [Separator results](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000017&version=1). Covers separator capacity (Lemma 5.1) and the positive-response gluing, extremality, and boundary-lift results of Theorem 5.4.
-- [Spectra](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000027&version=1). Covers the summand dimensions attained for 3-trees and partial 3-trees, including tree joins (Corollary 6.9), three-hub books, and the planar classification.
+| Palomar entry | Results covered |
+| --- | --- |
+| [Main results](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-20-000007&version=1) | The path construction (Theorem 3.1), sharp direction bounds (Theorem 4.1), and the 3-tree classification (Theorem 6.1), as well as clique-book, multipartite, and lattice results. |
+| [Consequences](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000025&version=1) | Book constructions and their dimension spectra, prescribed-coordinate criteria, lattice decompositions, and sharp lattice dilation for path joins and path cubes. |
+| [Separator results](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000017&version=1) | Separator capacity (Lemma 5.1) and the positive-response gluing, extremality, and boundary-lift results of Theorem 5.4. |
+| [Spectra](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000027&version=1) | The summand dimensions attained for 3-trees and partial 3-trees, including tree joins (Corollary 6.9), three-hub books, and the planar classification. |
 
 ## Verification
 
