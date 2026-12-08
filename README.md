@@ -2,13 +2,13 @@
 
 [![All projects verified](https://github.com/caiusdfolkerts/research/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/caiusdfolkerts/research/actions/workflows/lean.yml)
 
-This repo is home to the Lean formalisations for all my mathematics research. I've written 31 papers with Lean formalisations, mostly in convex geometry, representation theory, and commutative algebra. Some of the results: I've resolved the [Heine–Shephard problem](diagonal_mixed_volumes/), studied since the 1930s; I've also proved [Jockusch's 1993 cubical lower bound conjecture](cubical_lower_bound/), the [Hivert–Thiéry conjecture](deformed_coinvariants/) and the [Hanlon–Hicks–Lazarev conjecture](toric_power_maps/) on smooth toric varieties.
+This repo is home to the Lean formalisations for all my mathematics research. I've written 31 papers with Lean formalisations, mostly in convex geometry, representation theory, and commutative algebra. Some of the results: I've resolved the [Heine–Shephard problem](diagonal_mixed_volumes/), studied since the 1930s; I've also proved [Jockusch's 1993 cubical lower bound conjecture](cubical_lower_bound/), the [Hivert–Thiéry conjecture](deformed_coinvariants/) and found a counterexample to Smilansky's conjecture.
 
-Descriptions of the papers and their corresponding formalisations are listed in the table below. For each formalisation, I've also included an index that links all verified statements to their corresponding Lean4 declarations.
+Descriptions of the papers and their corresponding formalisations are listed in the table below. I've also included an index that links all verified statements to their corresponding Lean4 declarations.
 
-I've made it easy to inspect theorem axioms via the default builds.
+Each project builds independently with Github actions. If the badge is green, then the project was successfully built, and build checks passed. Clicking a badge will open build logs. The main badge above this README is green only when every build has passed.
 
-Each project is built independently through Github actions. If the badge is green, then the project built successfully and build checks passed. Clicking a badge opens build logs. The main badge above this README is green only when every build has passed. Builds run automatically when relevant files change. 
+Most formalisations have been verified independently via the Palomar registry, including comparator and editorial checks.  
 
 If you find any improvements, please raise an issue or contact me at [caiusfolkerts@gmail.com](mailto:caiusfolkerts@gmail.com).
 
