@@ -6349,7 +6349,7 @@ def IsGridTuple {n d : ℕ} (m : ℕ) (P : Fin n → Body d) : Prop :=
   ∀ i, ∃ V : Finset (Space d), V.Nonempty ∧ V ⊆ gridPoints d m ∧
     (P i : Set (Space d)) = convexHull ℝ (V : Set (Space d))
 
-def meshRho (n d m : ℕ) : ℝ := (1 + 2 * (d : ℝ) * n / m)^d
+def meshRho (n d m : ℕ) : ℝ := (1 + Nat.cast (R := ℝ) 2 * (d : ℝ) * n / m)^d
 
 theorem one_le_meshRho (n d m : ℕ) : 1 ≤ meshRho n d m := by
   apply one_le_pow₀

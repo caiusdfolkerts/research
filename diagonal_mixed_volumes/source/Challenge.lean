@@ -261,7 +261,7 @@ def IsGridTuple {n d : ℕ} (m : ℕ) (P : Fin n → Body d) : Prop :=
     (P i : Set (Space d)) = convexHull ℝ (V : Set (Space d))
 
 /-- The multiplicative volume rounding factor for mesh 1/m. -/
-def meshRho (n d m : ℕ) : ℝ := (1 + 2 * (d : ℝ) * n / m)^d
+def meshRho (n d m : ℕ) : ℝ := (1 + Nat.cast (R := ℝ) 2 * (d : ℝ) * n / m)^d
 
 /-- Normalize every nonzero ordinary coefficient array of a tuple of grid polytopes. -/
 def ordinaryGridSlice (n d m : ℕ) : Set (Coefficients n d) :=
