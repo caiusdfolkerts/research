@@ -1,0 +1,45 @@
+version: v0.4
+project:
+  name: Convex bodies determined by mixed volumes
+  description: >-
+    A volume polynomial in nine variables forces an affine copy of a planar convex body with infinitely many exposed edges and admits no semialgebraic realization. The formalization also specifies the finite rational shape system and its analytic area graph.
+  authors:
+    - Caius Folkerts
+  responsible_maintainers:
+    - Caius Folkerts
+  license: Apache-2.0
+classification:
+  arxiv:
+    - math.MG
+  msc2020:
+    - 52A39
+sources:
+  - title: Convex bodies determined by mixed volumes
+    authors:
+      - Caius Folkerts
+    type: paper
+    relationship: formalizes
+    location: paper.pdf
+  - title: Standalone Lean development
+    type: other
+    relationship: adapts
+    url: https://github.com/caiusdfolkerts/research/tree/11beff3470b779931dd29e9087edd156ad136fd5/mixed_volume_shape_forcing
+    notes: The substantive proof development is pinned here. Original proof blocks were packaged in separate modules for the registry.
+  - title: Earlier combined volume-polynomials formalization
+    type: other
+    relationship: background
+    url: https://palomar-registry.org/entry?id=PALOMAR-2026-11-20-000005
+    notes: The independent statement and its registry transport use the corresponding portion of the earlier combined package.
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        OpenAI Codex prepared these standalone modules and Comparator packaging.
+        The pinned project contains the substantive Lean development.
+        The materials inspected do not identify the complete division of earlier work among tools.
+review:
+  status: unchecked
+  notes: This package requires its own mechanical verification and Palomar review.
+status:
+  scope: >-
+    A volume polynomial in nine variables forces an affine copy of a planar convex body with infinitely many exposed edges and admits no semialgebraic realization. The formalization also specifies the finite rational shape system and its analytic area graph.

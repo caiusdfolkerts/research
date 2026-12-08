@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PalomarVolumePolynomials.shape_forcing",
+    "PalomarVolumePolynomials.exists_no_semialgebraic_realization",
+    "VolumePolynomials.positive_nhds_le_cofinite",
+    "VolumePolynomials.polynomial_evaluation_germ_isUnit",
+    "VolumePolynomials.ShapeConditions.palomarBodyAIndexBound",
+    "VolumePolynomials.ShapeConditions.palomarAssignmentIndexBound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
