@@ -784,8 +784,13 @@ def exponent {n d : ℕ} (α : MultiIndex n d) : Fin n →₀ ℕ :=
 /-- Evaluation of the monomial expansion of an ordinary coefficient array. -/
 def evaluate {n d : ℕ} (c : Coefficients n d) (t : Fin n → ℝ) : ℝ :=
   ∑ α, c α * ∏ i, t i ^ (α.1 i : ℕ)
+-- Name the continuity proofs so the two elaborations use the same witnesses.
+theorem spaceContinuousAdd (d : ℕ) : ContinuousAdd (Space d) := inferInstance
+theorem spaceContinuousSMul (d : ℕ) : ContinuousSMul ℝ (Space d) := inferInstance
 /-- The Minkowski sum of the bodies with the given scalar weights. -/
 def weightedSum {n d : ℕ} (K : Fin n → Body d) (t : Fin n → ℝ) : Body d :=
+  letI : ContinuousAdd (Space d) := spaceContinuousAdd d
+  letI : ContinuousSMul ℝ (Space d) := spaceContinuousSMul d
   ∑ i, t i • K i
 /-- Lebesgue volume of a compact convex set. -/
 def bodyVolume {d : ℕ} (K : Body d) : ℝ := volume.real (K : Set (Space d))
