@@ -20,20 +20,24 @@ sources:
     type: paper
     relationship: formalizes
     location: paper.pdf
+related_formalizations:
   - title: Standalone Lean development
-    type: other
-    relationship: adapts
-    url: https://github.com/caiusdfolkerts/research/tree/11beff3470b779931dd29e9087edd156ad136fd5/nonsemialgebraic_volume_polynomials
-    notes: The substantive proof development is pinned here. Original proof blocks were packaged in separate modules for the registry.
+    relationship: repackages
+    id: https://github.com/caiusdfolkerts/research/tree/11beff3470b779931dd29e9087edd156ad136fd5/nonsemialgebraic_volume_polynomials
+    note: Substantive Lean proofs repackaged into modules for Comparator.
   - title: Earlier combined volume-polynomials formalization
-    type: other
-    relationship: background
-    url: https://palomar-registry.org/entry?id=PALOMAR-2026-11-20-000005
-    notes: The independent statement and its registry transport use the corresponding portion of the earlier combined package.
+    relationship: other
+    id: https://palomar-registry.org/entry?id=PALOMAR-2026-11-20-000005
+    note: Earlier combined proof development and registry comparison layer from which the standalone package was prepared.
+  - title: OpenAI math, ProjectionVolume
+    relationship: other
+    id: https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a
+    note: The finite active-pattern argument in ProjectionVolume/FiniteVertices.lean was adapted to prove that the constructed polygons are finite convex hulls.
 automation:
   methods:
     - method: agent
       tool_setup: >-
+        The paper credits GPT-6 Astra, GPT-5.6 Sol, and Kimi K3 collectively with assistance in developing its mathematical proofs.
         OpenAI Codex prepared these standalone modules and Comparator packaging.
         The pinned project contains the substantive Lean development.
         The materials inspected do not identify the complete division of earlier work among tools.
