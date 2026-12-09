@@ -15,12 +15,20 @@
     "VolumePolynomials.RationalHulls.realPoint_zero",
     "VolumePolynomials.RationalHulls.vertices_finite",
     "VolumePolynomials.ShapeConditions.palomarBodyAIndexBound",
-    "VolumePolynomials.ShapeConditions.palomarAssignmentIndexBound"
+    "VolumePolynomials.ShapeConditions.palomarAssignmentIndexBound",
+    "DiagonalUpdate.Diagonal.Geometry.polynomial_iff_sharp",
+    "DiagonalUpdate.Diagonal.Geometry.sharpConstant_attained",
+    "DiagonalUpdate.Diagonal.Geometry.mixedLocus_iff_full_sharp",
+    "DiagonalUpdate.Diagonal.Geometry.geometric_grid_bracket",
+    "DiagonalUpdate.Diagonal.Geometry.geometric_grid_limits",
+    "DiagonalUpdate.Diagonal.Geometry.realizes_iff_upper_grid_tests",
+    "DiagonalUpdate.Diagonal.Geometry.polynomial_iff"
   ],
   "definition_names": [
     "VolumePolynomials.Main.volumeInequalityMatrix",
     "VolumePolynomials.Main.volumeInequalityPolynomial",
-    "VolumePolynomials.RationalReconstruction.reconstruct"
+    "VolumePolynomials.RationalReconstruction.reconstruct",
+    "DiagonalUpdate.Diagonal.Geometry.RationalTests.enumerate"
   ],
   "permitted_axioms": [
     "propext",

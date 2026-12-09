@@ -388,7 +388,10 @@ public import Mathlib.Topology.Order.LeftRightNhds
 public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.Sets.VietorisTopology
-
+public import Lean.Elab.Tactic.Omega
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 /-! # Volume polynomials and the Heine-Shephard problem
 The geometric semantics are literal convex sets, Lebesgue volume, and equality
 at every nonnegative real Minkowski weight. The entry compares all principal
@@ -397,7 +400,6 @@ separation, finite certificates, rejection, and whole-sequence reconstruction.
 Three algorithm values are supplied through Comparator definition_names;
 no geometric concept or realizability predicate is left unspecified.
 -/
-
 @[expose] public section
 noncomputable section
 open Set MeasureTheory Filter Metric Polynomial
@@ -411,43 +413,32 @@ def IsSemialgebraic (s : Set (σ → R)) : Prop :=
     (range (fun p : MvPolynomial σ R => {x | eval x p = 0}) ∪
       range (fun p : MvPolynomial σ R => {x | 0 < eval x p}))
 end TauCeti
-
 namespace VolumePolynomials
 /-- Literal real coordinate space. -/
 abbrev Space (d : ℕ) := Fin d → ℝ
-
 /-- An actual nonempty compact convex subset of coordinate space. -/
 abbrev Body (d : ℕ) := ConvexBody (Space d)
-
 /-- Exactly the ordinary monomials of total degree d. -/
 abbrev MultiIndex (n d : ℕ) :=
   {α : Fin n → Fin (d + 1) // ∑ i, (α i : ℕ) = d}
-
 /-- The complete real array of ordinary degree-d coefficients. -/
 abbrev Coefficients (n d : ℕ) := MultiIndex n d → ℝ
-
 /-- The ordinary homogeneous polynomial evaluated at all weights. -/
 def evaluate {n d : ℕ} (c : Coefficients n d) (t : Fin n → ℝ) : ℝ :=
   ∑ α, c α * ∏ i, t i ^ (α.1 i : ℕ)
-
 /-- The actual weighted Minkowski sum of the convex bodies. -/
 def weightedSum {n d : ℕ} (K : Fin n → Body d) (t : Fin n → ℝ) : Body d :=
   ∑ i, t i • K i
-
 /-- Actual Lebesgue volume of the literal body. -/
 def bodyVolume {d : ℕ} (K : Body d) : ℝ := volume.real (K : Set (Space d))
-
 /-- Actual volume of the weighted Minkowski sum. -/
 def volumeFunction {n d : ℕ} (K : Fin n → Body d) (t : Fin n → ℝ) : ℝ :=
   bodyVolume (weightedSum K t)
-
 /-- Equality of the polynomial and actual volume at every nonnegative real weight. -/
 def Realizes {n d : ℕ} (K : Fin n → Body d) (c : Coefficients n d) : Prop :=
   ∀ t : Fin n → ℝ, (∀ i, 0 ≤ t i) → evaluate c t = volumeFunction K t
-
 /-- Existence of an actual nonempty compact convex tuple realizing all coefficients. -/
 def VolumeLocus (n d : ℕ) : Set (Coefficients n d) := {c | ∃ K, Realizes K c}
-
 namespace PolytopeGeometry
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -462,7 +453,6 @@ def FullDimensionalPolytope {d : ℕ} (K : Body d) : Prop :=
 def FullDimensionalPolytopeLocus (n d : ℕ) : Set (Coefficients n d) :=
   {c | ∃ K : Fin n → Body d, (∀ i, FullDimensionalPolytope (K i)) ∧ Realizes K c}
 end VolumePolynomials
-
 namespace VolumePolynomials.Holonomy
 /-- The product-coordinate plane. -/
 abbrev Plane := ℝ × ℝ
@@ -481,10 +471,8 @@ def AffineCopy (S : Set Plane) (T : Set ThreeSpace) : Prop :=
   ∃ v : ThreeSpace, ∃ f : Plane →L[ℝ] ThreeSpace,
     Function.Injective f ∧ T = v +ᵥ f '' S
 end VolumePolynomials.Holonomy
-
 namespace VolumePolynomials
 end VolumePolynomials
-
 namespace VolumePolynomials.PalomarGeometry
 universe uPG
 /-- The exact normalized interval, with explicit natural casts. -/
@@ -506,7 +494,6 @@ def IsExposedEdge {E : Type uPG} [NormedAddCommGroup E] [NormedSpace ℝ E]
       F = {x | ∃ t : Icc (- ((Nat.cast 1 : ℝ) / Nat.cast 2)) ((Nat.cast 1 : ℝ) / Nat.cast 2),
         x = a + (t : ℝ) • v}
 end VolumePolynomials.PalomarGeometry
-
 namespace VolumePolynomials
 /-- The explicit forced planar set, without bundling a proof of compact convexity. Its carrier is identical to source forcedBody. -/
 def PalomarForcedSet (lam : ℝ) : Set (ℝ × ℝ) :=
@@ -515,47 +502,37 @@ def PalomarForcedSet (lam : ℝ) : Set (ℝ × ℝ) :=
 def HasLocalContinuousExtension (F : ℂ → ℂ) (ζ : ℂ) : Prop :=
   ∃ δ > 0, ∃ g : ℂ → ℂ, ContinuousOn g (ball ζ δ) ∧
     ∀ z ∈ ball ζ δ, ‖z‖ < 1 → g z = F z
-
 /-- The explicit rational Chebyshev coefficients for the normalized sine series. -/
 def rationalSineCoefficient (n : ℕ) : ℚ :=
   Nat.casesOn (motive := fun _ => ℚ) n 0
     (fun k => |(Polynomial.Chebyshev.U ℚ (k : ℤ)).eval (1 / 3)|)
-
 /-- The ordinary finite Cauchy convolution of two rational sequences. -/
 def rationalConvolution (a b : ℕ → ℚ) (n : ℕ) : ℚ :=
   ∑ p ∈ Finset.antidiagonal n, a p.1 * b p.2
-
 /-- The rational Taylor coefficients of the complete area generating function. -/
 def areaTaylorCoefficient : ℕ → ℚ :=
   rationalConvolution (rationalConvolution rationalSineCoefficient (fun _ => 1))
     (fun n => (-1) ^ n)
-
 /-- The actual complex sine generating series. -/
 noncomputable def sineGeneratingFunction (θ : ℝ) (z : ℂ) : ℂ :=
   ∑' n : ℕ, ((|Real.sin ((n + 1 : ℕ) * θ)| : ℝ) : ℂ) * z^(n + 1)
-
 /-- The complete complex area extension, with its exact denominator. -/
 noncomputable def areaGeneratingFunction (θ : ℝ) (z : ℂ) : ℂ :=
   sineGeneratingFunction θ z / ((1 - z ^ 2) * (Real.sin θ : ℂ))
-
 /-- The displayed real area series on the unit interval. -/
 def realAreaSeries (θ lam : ℝ) : ℝ :=
   (∑' n : ℕ, |Real.sin (((n + 1 : ℕ) : ℝ) * θ)| * lam ^ (n + 1)) /
     ((1 - lam ^ 2) * Real.sin θ)
-
 /-- Actual real-function germs on a punctured right-hand neighborhood of zero. -/
 abbrev PositiveRealGerm := Germ (𝓝[>] (0 : ℝ)) ℝ
-
 /-- Polynomial evaluation in actual function germs. -/
 noncomputable def germPolynomialEvaluation {α : Type*} (l : Filter α) (s : α → ℝ) :
     ℝ[X] →+* Germ l ℝ :=
   (Germ.coeRingHom l).comp (RingHom.pi fun x => Polynomial.evalRingHom (s x))
-
 theorem positive_nhds_le_cofinite : (𝓝[>] (0 : ℝ)) ≤ Filter.cofinite := by
   first
   | apply le_trans _ (nhdsNE_le_cofinite (0 : ℝ))
     exact nhdsWithin_mono 0 (fun x hx => ne_of_gt hx)
-
 theorem polynomial_evaluation_germ_isUnit (p : Polynomial ℝ) (hp : p ≠ 0) :
     IsUnit (germPolynomialEvaluation (𝓝[>] (0 : ℝ)) id p) := by
   first
@@ -568,7 +545,6 @@ theorem polynomial_evaluation_germ_isUnit (p : Polynomial ℝ) (hp : p ≠ 0) :
     apply Germ.coe_eq.mpr
     filter_upwards [hne] with x hx
     exact mul_inv_cancel₀ hx
-
 /-- Evaluation of rational functions into actual punctured-right germs by localization. -/
 def rationalFunctionGermEvaluation : RatFunc ℝ →+* PositiveRealGerm :=
   IsLocalization.lift (S := RatFunc ℝ) (M := nonZeroDivisors (Polynomial ℝ))
@@ -578,34 +554,26 @@ def rationalFunctionGermEvaluation : RatFunc ℝ →+* PositiveRealGerm :=
 def rationalFunctionGermAlgebra : Algebra (RatFunc ℝ) PositiveRealGerm :=
   rationalFunctionGermEvaluation.toAlgebra
 end VolumePolynomials
-
 namespace VolumePolynomials.ShapeConditions
 /-- The nine body labels. -/
 abbrev Label := Fin 9
-
 /-- Two real parameters and every ordinary cubic coefficient. -/
 abbrev Variable := Fin 2 ⊕ MultiIndex 9 3
-
 /-- Rational polynomials in both parameters and all ordinary coefficients. -/
 abbrev RationalPolynomial := MvPolynomial Variable ℚ
-
 /-- Exact natural bound for the distinguished body label. -/
 theorem palomarBodyAIndexBound : (6 : ℕ) < 9 := by sorry
 /-- Exact natural bound for the first of the two parameter positions. -/
 theorem palomarAssignmentIndexBound : (0 : ℕ) < 2 := by sorry
-
 /-- The distinguished body index six. -/
 def bodyA : Label := ⟨6, palomarBodyAIndexBound⟩
-
 /-- Literal substitution of the two parameters and complete coefficient array. -/
 def assignment (lam a : ℝ) (c : Coefficients 9 3) : Variable → ℝ :=
   Sum.elim (fun i => if i = (⟨0, palomarAssignmentIndexBound⟩ : Fin 2) then lam else a) c
-
 /-- The ring homomorphism evaluating the finite rational shape constraints. -/
 def polynomialValue (lam a : ℝ) (c : Coefficients 9 3) : RationalPolynomial →+* ℝ :=
   MvPolynomial.eval₂Hom (algebraMap ℚ ℝ) (assignment lam a c)
 end VolumePolynomials.ShapeConditions
-
 namespace VolumePolynomials.Main
 open ShapeConditions Holonomy
 /-- Satisfaction of all finite rational equality and strict inequality constraints. -/
@@ -613,7 +581,6 @@ def SatisfiesShapeSystem (P Q : List RationalPolynomial)
     (lam a : ℝ) (c : Coefficients 9 3) : Prop :=
   (∀ p ∈ P, polynomialValue lam a c p = 0) ∧
   (∀ q ∈ Q, 0 < polynomialValue lam a c q)
-
 /-- Supplied algorithm value: the source executable rational matrix enumerator
 `Main.volumeInequalityMatrix`, whose exact implementation is retained in the
 full development. The compared statements constrain it on every coefficient
@@ -624,31 +591,24 @@ The compared characterization requires homogeneous rational degree-two forms
 and exact equivalence with geometric realizability for every positive dimension. -/
 def volumeInequalityPolynomial (n d k : ℕ) : MvPolynomial (MultiIndex n d) ℚ := by sorry
 end VolumePolynomials.Main
-
 namespace VolumePolynomials.RationalCertificates
 variable {ι : Type*} [Fintype ι]
 /-- The rational quadratic form evaluated exactly on rational input. -/
 def quadraticValue (M : ι → ι → ℚ) (q : ι → ℚ) : ℚ :=
   ∑ i, ∑ j, M i j * q i * q j
-
 /-- The same rational quadratic form evaluated on real input. -/
 def realQuadratic (M : ι → ι → ℚ) (c : ι → ℝ) : ℝ :=
   ∑ i, ∑ j, (M i j : ℝ) * c i * c j
-
 /-- The explicit rational interval-error bound. -/
 def quadraticError (M : ι → ι → ℚ) (q : ι → ℚ) (δ : ℚ) : ℚ :=
   ∑ i, ∑ j, |M i j| * δ * (|q i| + |q j| + δ)
-
 /-- The rational input precision 1/(h+1). -/
 def precision (h : ℕ) : ℚ := 1 / ((h : ℚ) + 1)
-
 /-- A rational approximation with the stated error at every precision and coordinate. -/
 def IsName (c : ι → ℝ) (a : ℕ → ι → ℚ) : Prop :=
   ∀ h i, |c i - (a h i : ℝ)| ≤ (precision h : ℝ)
-
 /-- A negative coordinate or negative quadratic, each with one finite precision. -/
 abbrev Certificate (ι : Type*) := (ι × ℕ) ⊕ (ℕ × ℕ)
-
 /-- The explicit strict rational validity test for a finite certificate. -/
 def Valid (matrices : ℕ → ι → ι → ℚ) (a : ℕ → ι → ℚ) : Certificate ι → Prop
   | .inl (i, h) => a h i + precision h < 0
@@ -664,21 +624,16 @@ def enumerate [Encodable ι] (matrices : ℕ → ι → ι → ℚ) (a : ℕ →
   | none => none
   | some cert => if Valid matrices a cert then some cert else none
 end VolumePolynomials.RationalCertificates
-
 namespace VolumePolynomials.RationalHulls
 /-- A finite rational vertex. -/
 abbrev RationalPoint (d : ℕ) := Fin d → ℚ
-
 /-- Coordinatewise inclusion of a rational vertex into real space. -/
 def realPoint {d : ℕ} (x : RationalPoint d) : Space d := fun i => (x i : ℝ)
-
 /-- The actual real vertices represented by a rational list. -/
 def vertices {d : ℕ} (L : List (RationalPoint d)) : Set (Space d) :=
   realPoint '' {x | x ∈ L}
-
 /-- The actual convex hull of the finite rational vertices. -/
 def hull {d : ℕ} (L : List (RationalPoint d)) : Set (Space d) := convexHull ℝ (vertices L)
-
 theorem realPoint_zero (d : ℕ) : realPoint (0 : RationalPoint d) = (0 : Space d) := by
   first
   | funext i
@@ -688,26 +643,21 @@ theorem vertices_finite {d : ℕ} (L : List (RationalPoint d)) : (vertices L).Fi
   first
   | simpa only [vertices, List.coe_toFinset] using L.toFinset.finite_toSet.image realPoint
 end VolumePolynomials.RationalHulls
-
 namespace VolumePolynomials.RationalReconstruction
 open RationalHulls
 /-- A tuple of finite rational vertex lists with a fixed computable order. -/
 structure State (n d : ℕ) where
   vertices : Fin n → List (RationalPoint d)
   deriving DecidableEq
-
 instance stateEncodable (n d : ℕ) : Encodable (State n d) :=
   Encodable.ofEquiv (Fin n → List (RationalPoint d))
     { toFun := State.vertices
       invFun := State.mk
       left_inv := fun s => by cases s; rfl
       right_inv := fun _ => rfl }
-
 instance stateLinearOrder (n d : ℕ) : LinearOrder (State n d) :=
   LinearOrder.lift' Encodable.encode Encodable.encode_injective
-
 instance stateInhabited (n d : ℕ) : Inhabited (State n d) := ⟨⟨fun _ => [0]⟩⟩
-
 /-- Supplied algorithm value: the complete source rational reconstruction
 procedure, including its input-derived radius and finite path selection.
 The compared theorem constrains every output on every valid rational input
@@ -715,7 +665,6 @@ name: convergence of the whole sequence, exact realization, rejection iff
 nonrealizability, and literal rational-hull output semantics. -/
 def reconstruct (n d : ℕ) (a : ℕ → MultiIndex n d → ℚ) (h : ℕ) : Option (State n d) := by sorry
 end VolumePolynomials.RationalReconstruction
-
 namespace VolumePolynomials
 /-- The actual rational hull, with zero among its explicitly listed vertices. -/
 noncomputable def PalomarRationalBody {d : ℕ}
@@ -733,19 +682,15 @@ noncomputable def PalomarStateBodies {n d : ℕ}
   fun i => @dite (Body d) (0 ∈ s.vertices i) (Classical.propDecidable _)
     (fun h => PalomarRationalBody (s.vertices i) h) (fun _ => 0)
 end VolumePolynomials
-
 open VolumePolynomials VolumePolynomials.Main VolumePolynomials.ShapeConditions
 open VolumePolynomials.Holonomy
 namespace PalomarVolumePolynomials
-
 /-- Theorem 1.1 of paper.pdf. -/
 theorem semialgebraicity_iff {n d : ℕ} (hn : 1 ≤ n) (hd : 3 ≤ d) :
     TauCeti.IsSemialgebraic (VolumeLocus n d) ↔ n ≤ 2 := by sorry
-
 /-- Theorem 1.1, full-dimensional polytope clause of paper.pdf. -/
 theorem polytope_locus_not_semialgebraic {n d : ℕ} (hn : 3 ≤ n) (hd : 3 ≤ d) :
     ¬ TauCeti.IsSemialgebraic (FullDimensionalPolytopeLocus n d) := by sorry
-
 /-- Theorem 1.2 of paper.pdf. -/
 theorem shape_forcing :
     ∃ P Q : List RationalPolynomial,
@@ -774,31 +719,26 @@ theorem shape_forcing :
       (letI : Algebra (RatFunc ℝ) PositiveRealGerm := rationalFunctionGermAlgebra
        Transcendental (RatFunc ℝ)
          (Filter.Germ.ofFun (realAreaSeries VolumePolynomials.PalomarGeometry.angle) : PositiveRealGerm)) := by sorry
-
 /-- Theorem 1.3, complete countable quadratic family of paper.pdf. -/
 theorem countable_characterization (n d : ℕ) (hd : 0 < d) :
     (∀ k, (volumeInequalityPolynomial n d k).IsHomogeneous 2) ∧
       ∀ c : Coefficients n d, c ∈ VolumeLocus n d ↔
         (∀ α, 0 ≤ c α) ∧ ∀ k : ℕ,
           0 ≤ MvPolynomial.eval₂ (algebraMap ℚ ℝ) c (volumeInequalityPolynomial n d k) := by sorry
-
 /-- Theorem 1.3, strict separation of paper.pdf. -/
 theorem nonrealizable_strict_inequality (n d : ℕ) (hd : 0 < d) (c : Coefficients n d)
     (hc : c ∉ VolumeLocus n d) :
     (∃ α, c α < 0) ∨ ∃ k, RationalCertificates.realQuadratic (volumeInequalityMatrix n d k) c < 0 := by sorry
-
 /-- Theorem 1.3, finite rational certificates of paper.pdf. -/
 theorem finite_rational_certificate (n d : ℕ) (hd : 0 < d) (c : Coefficients n d)
     (a : ℕ → MultiIndex n d → ℚ) (ha : RationalCertificates.IsName c a) :
     c ∉ VolumeLocus n d ↔
       ∃ cert, RationalCertificates.Valid (volumeInequalityMatrix n d) a cert := by sorry
-
 /-- Theorem 1.3, rejection procedure of paper.pdf. -/
 theorem rational_rejection_terminates (n d : ℕ) (hd : 0 < d) (c : Coefficients n d)
     (a : ℕ → MultiIndex n d → ℚ) (ha : RationalCertificates.IsName c a) :
     c ∉ VolumeLocus n d ↔ ∃ j cert,
       RationalCertificates.enumerate (volumeInequalityMatrix n d) a j = some cert := by sorry
-
 /-- Theorem 1.3, whole-sequence reconstruction of paper.pdf. -/
 theorem rational_polytope_reconstruction (n d : ℕ) (hd : 0 < d)
     (c : Coefficients n d) (a : ℕ → MultiIndex n d → ℚ)
@@ -813,5 +753,238 @@ theorem rational_polytope_reconstruction (n d : ℕ) (hd : 0 < d)
     (∀ h s, RationalReconstruction.reconstruct n d a h = some s →
       ∀ i, 0 ∈ s.vertices i ∧
         (PalomarStateBodies s i : Set (Space d)) = RationalHulls.hull (s.vertices i)) := by sorry
-
 end PalomarVolumePolynomials
+end
+end
+namespace DiagonalUpdate
+/-! # Volume polynomials and the Heine–Shephard problem
+
+A homogeneous real polynomial is a volume polynomial if it is the volume of a
+nonnegative Minkowski combination of compact convex sets at every weight. These
+statements express the characterization using the normalized mixed entries, the
+attained sharp constants, their finite grid bounds, and the rational inequalities
+returned by the executable enumerator.
+-/
+@[expose] public section
+noncomputable section
+open Set MeasureTheory Finset Filter
+open scoped Pointwise BigOperators ENNReal Topology
+namespace VolumePolynomials
+/-- The Euclidean coordinate space of dimension d. -/
+abbrev Space (d : ℕ) := Fin d → ℝ
+/-- A nonempty compact convex set in the coordinate space. -/
+abbrev Body (d : ℕ) := ConvexBody (Space d)
+/-- An exponent vector of total degree d with n coordinates. -/
+abbrev MultiIndex (n d : ℕ) :=
+  {α : Fin n → Fin (d + 1) // ∑ i, (α i : ℕ) = d}
+/-- Real arrays indexed by those exponent vectors. -/
+abbrev Coefficients (n d : ℕ) := MultiIndex n d → ℝ
+/-- The same exponent vector as a finitely supported function. -/
+def exponent {n d : ℕ} (α : MultiIndex n d) : Fin n →₀ ℕ :=
+  Finsupp.equivFunOnFinite.symm (fun i => (α.1 i : ℕ))
+/-- Evaluation of the monomial expansion of an ordinary coefficient array. -/
+def evaluate {n d : ℕ} (c : Coefficients n d) (t : Fin n → ℝ) : ℝ :=
+  ∑ α, c α * ∏ i, t i ^ (α.1 i : ℕ)
+/-- The Minkowski sum of the bodies with the given scalar weights. -/
+def weightedSum {n d : ℕ} (K : Fin n → Body d) (t : Fin n → ℝ) : Body d :=
+  ∑ i, t i • K i
+/-- Lebesgue volume of a compact convex set. -/
+def bodyVolume {d : ℕ} (K : Body d) : ℝ := volume.real (K : Set (Space d))
+/-- The volume of the weighted Minkowski sum. -/
+def volumeFunction {n d : ℕ} (K : Fin n → Body d) (t : Fin n → ℝ) : ℝ :=
+  bodyVolume (weightedSum K t)
+/-- Every nonnegative weight gives the volume specified by the ordinary coefficients. -/
+def Realizes {n d : ℕ} (K : Fin n → Body d) (c : Coefficients n d) : Prop :=
+  ∀ t : Fin n → ℝ, (∀ i, 0 ≤ t i) → evaluate c t = volumeFunction K t
+
+/-- Ordinary coefficient arrays realized by tuples of convex bodies. -/
+def VolumeLocus (n d : ℕ) : Set (Coefficients n d) := {c | ∃ K, Realizes K c}
+
+/-- The coefficients of the homogeneous monomials. -/
+def coefficientsOfPolynomial {n d : ℕ} (p : MvPolynomial (Fin n) ℝ) : Coefficients n d :=
+  fun α => p.coeff (exponent α)
+end VolumePolynomials
+namespace Diagonal.Separation
+variable {ι : Type*} [Fintype ι]
+/-- The sum of weights times the squares of the mixed entries. -/
+def energy (w x : ι → ℝ) : ℝ := ∑ i, w i * (x i)^2
+end Diagonal.Separation
+namespace Diagonal.GridBounds
+open Diagonal.Separation (energy)
+variable {ι : Type*} [Fintype ι]
+/-- The weighted linear numerator on an ordinary coefficient array. -/
+def linearValue (ℓ p : ι → ℝ) : ℝ := ∑ i, ℓ i * p i
+
+/-- The square of the linear numerator divided by weighted energy. -/
+noncomputable def ratio (h ℓ p : ι → ℝ) : ℝ := (linearValue ℓ p)^2 / energy h p
+
+/-- The maximum among the finitely many weights. -/
+noncomputable def maxWeight [Nonempty ι] (h : ι → ℝ) : ℝ :=
+  Finset.univ.sup' Finset.univ_nonempty h
+
+/-- The integer ceiling of the square root of the maximum weight times the sum of reciprocal weights. -/
+noncomputable def errorCoefficient [Nonempty ι] (h : ι → ℝ) : ℕ :=
+  ⌈Real.sqrt (maxWeight h * ∑ i, (h i)⁻¹)⌉₊
+
+/-- The supremum of the weighted ratio on a set of ordinary coefficient arrays. -/
+noncomputable def best (h ℓ : ι → ℝ) (S : Set (ι → ℝ)) : ℝ :=
+  sSup (ratio h ℓ '' S)
+end Diagonal.GridBounds
+namespace Diagonal.Geometry.RationalTests
+open _root_.DiagonalUpdate.VolumePolynomials
+/-- Exponent vectors indexing the mixed volumes. -/
+abbrev Labels (n d : ℕ) := MultiIndex n d
+
+/-- A selected numerator, rational weights, an upper bound, and a finite certificate level. -/
+abbrev Descriptor (n d : ℕ) := Finset (Labels n d) × (Labels n d → ℚ) × ℚ × ℕ
+
+/-- The executable rational test enumerator, supplied in the Solution and compared as a definition.
+It decodes a descriptor and accepts it only if its finite rational certificate bounds the sharp constant.
+The recognition theorem constrains its output in positive degree with at least one variable, for every homogeneous polynomial and every exponent. -/
+def enumerate (n d : ℕ) (k : ℕ) : Option (Descriptor n d) := by sorry
+end Diagonal.Geometry.RationalTests
+namespace Diagonal.Geometry
+open _root_.DiagonalUpdate.VolumePolynomials
+open Diagonal.Separation (energy)
+/-- The multinomial coefficient that converts a mixed entry to an ordinary coefficient. -/
+def multiplicity {n d : ℕ} (α : MultiIndex n d) : ℕ :=
+  Nat.multinomial Finset.univ (fun i => (α.val i : ℕ))
+
+/-- The ordinary polynomial coefficients corresponding to the given mixed entries. -/
+def ordinary {n d : ℕ} (v : Coefficients n d) : Coefficients n d :=
+  fun α => (multiplicity α : ℝ) * v α
+
+/-- Mixed entries whose corresponding ordinary coefficients are realizable. -/
+def mixedLocus (n d : ℕ) : Set (Coefficients n d) :=
+  ordinary ⁻¹' VolumeLocus n d
+
+/-- The mixed-locus section on which the sum of the entries is one. -/
+def mixedSlice (n d : ℕ) : Set (Coefficients n d) :=
+  {v | v ∈ mixedLocus n d ∧ ∑ α, v α = 1}
+
+/-- The selected square numerator divided by the weighted diagonal energy. -/
+def ratio {ι : Type*} [Fintype ι] (J : Finset ι) (w v : ι → ℝ) : ℝ :=
+  (∑ i ∈ J, v i)^2 / energy w v
+
+/-- The supremum of the ratio over the normalized realizable mixed arrays. -/
+def sharpConstant (n d : ℕ) (J : Finset (MultiIndex n d)) (w : Coefficients n d) : ℝ :=
+  sSup (ratio J w '' mixedSlice n d)
+
+/-- Remove the multinomial factors from the ordinary coefficient array. -/
+def fromOrdinary {n d : ℕ} (p : Coefficients n d) : Coefficients n d :=
+  fun i => p i / (multiplicity i : ℝ)
+
+/-- Convert the quadratic denominator to ordinary coefficient coordinates. -/
+def meshWeight {n d : ℕ} (w : Coefficients n d) : Coefficients n d :=
+  fun i => w i / (multiplicity i : ℝ)^2
+
+/-- Convert the selected-sum numerator to ordinary coefficient coordinates. -/
+def meshNumerator {n d : ℕ} (J : Finset (MultiIndex n d)) : Coefficients n d :=
+  fun i => if i ∈ J then (multiplicity i : ℝ)⁻¹ else 0
+
+/-- The finite lattice points of mesh 1/m in the closed coordinate box from zero to two. -/
+def gridPoints (d m : ℕ) : Finset (Fin d → ℝ) := by
+  classical
+  exact Finset.univ.image (fun a : Fin d → Fin (2*m+1) => fun i => (a i : ℝ) / m)
+
+/-- Every body in the tuple is a convex hull of a nonempty finite set of grid points. -/
+def IsGridTuple {n d : ℕ} (m : ℕ) (P : Fin n → Body d) : Prop :=
+  ∀ i, ∃ V : Finset (Space d), V.Nonempty ∧ V ⊆ gridPoints d m ∧
+    (P i : Set (Space d)) = convexHull ℝ (V : Set (Space d))
+
+/-- The multiplicative volume rounding factor for mesh 1/m. -/
+def meshRho (n d m : ℕ) : ℝ := (1 + Nat.cast (R := ℝ) 2 * (d : ℝ) * n / m)^d
+
+/-- Normalize every nonzero ordinary coefficient array of a tuple of grid polytopes. -/
+def ordinaryGridSlice (n d m : ℕ) : Set (Coefficients n d) :=
+  {q | ∃ (P : Fin n → Body d) (e : Coefficients n d),
+    IsGridTuple m P ∧ Realizes P e ∧ 0 < ∑ α, e α ∧ q = (∑ α, e α)⁻¹ • e}
+
+/-- There is an exponent vector when the number of variables is positive. -/
+theorem positive_labels_index_nonempty (n d : ℕ) (hn : 0 < n) :
+    Nonempty (MultiIndex n d) := by
+  classical
+  let i : Fin n := ⟨0, hn⟩
+  let f : Fin n → Fin (d+1) := fun j => if i = j then ⟨d, Nat.lt_succ_self _⟩ else 0
+  refine ⟨⟨f, ?_⟩⟩
+  have he (j) : (f j : ℕ) = if i = j then d else 0 := by
+    by_cases h : i = j <;> simp [f, h]
+  simp [he]
+
+/-- The largest weighted ratio on normalized arrays arising from the finite grid. -/
+def gridConstant (n d m : ℕ) (J : Finset (MultiIndex n d)) (w : Coefficients n d) : ℝ :=
+  GridBounds.best (meshWeight w) (meshNumerator J) (ordinaryGridSlice n d m)
+
+/-- The grid lower bound inflated by the explicit error coefficient. -/
+def upperGridConstant {n d : ℕ} (hn : 0 < n) (m : ℕ) (J : Finset (MultiIndex n d))
+    (w : Coefficients n d) : ℝ :=
+  letI := positive_labels_index_nonempty n d hn
+  (1 + (GridBounds.errorCoefficient (meshWeight w) : ℝ) * (meshRho n d m - 1))^2 *
+    gridConstant n d m J w
+
+/-- The polynomial agrees with Minkowski volume on every nonnegative weight vector. -/
+def IsVolumePolynomial {n d : ℕ} (p : MvPolynomial (Fin n) ℝ) : Prop :=
+  ∃ K : Fin n → Body d, ∀ t : Fin n → ℝ, (∀ i, 0 ≤ t i) →
+    MvPolynomial.eval t p = bodyVolume (weightedSum K t)
+
+/-- The normalized mixed-volume entries of the polynomial. -/
+def mixedEntries {n : ℕ} (d : ℕ) (p : MvPolynomial (Fin n) ℝ) : Coefficients n d :=
+  fromOrdinary (coefficientsOfPolynomial p)
+
+/-- Theorem 1: all sharp diagonal inequalities and nonnegative mixed entries characterize realizability. -/
+theorem polynomial_iff_sharp {n d : ℕ} (hn : 0 < n) (hd : 0 < d)
+    (p : MvPolynomial (Fin n) ℝ) (hp : p.IsHomogeneous d) :
+    IsVolumePolynomial (d := d) p ↔
+      (∀ α, 0 ≤ mixedEntries d p α) ∧
+      ∀ (J : Finset (MultiIndex n d)) (w : MultiIndex n d → ℚ), (∀ i, 0 < w i) →
+        (∑ i ∈ J, mixedEntries d p i)^2 ≤ sharpConstant n d J (fun i => (w i : ℝ)) *
+          Separation.energy (fun i => (w i : ℝ)) (mixedEntries d p) := by sorry
+
+/-- Theorem 1: a realizable mixed array attains the sharp constant. -/
+theorem sharpConstant_attained (n d : ℕ) (hn : 0 < n) (hd : 0 < d)
+    (J : Finset (MultiIndex n d)) {w : Coefficients n d} (hw : ∀ α, 0 < w α) :
+    ∃ z ∈ mixedSlice n d, sharpConstant n d J w = ratio J w z ∧
+      ∀ y ∈ mixedSlice n d, ratio J w y ≤ ratio J w z := by sorry
+
+/-- Theorem 1: the inequalities with the full numerator already characterize the mixed locus. -/
+theorem mixedLocus_iff_full_sharp {n d : ℕ} (hn : 0 < n) (hd : 0 < d)
+    (v : Coefficients n d) :
+    v ∈ mixedLocus n d ↔ (∀ α, 0 ≤ v α) ∧
+      ∀ w : MultiIndex n d → ℚ, (∀ α, 0 < w α) →
+        (∑ α, v α)^2 ≤ sharpConstant n d Finset.univ (fun α => (w α : ℝ)) *
+          energy (fun α => (w α : ℝ)) v := by sorry
+
+/-- The finite lower estimate and the explicit inflated upper estimate bound the sharp constant. -/
+theorem geometric_grid_bracket {n d m : ℕ} (hn : 0 < n) (hd : 0 < d) (hm : 0 < m)
+    (J : Finset (MultiIndex n d)) {w : Coefficients n d} (hw : ∀ i, 0 < w i) :
+    gridConstant n d m J w ≤ sharpConstant n d J w ∧
+      sharpConstant n d J w ≤ upperGridConstant hn m J w := by sorry
+
+/-- Both estimates converge to the sharp constant as the mesh tends to zero. -/
+theorem geometric_grid_limits {n d : ℕ} (hn : 0 < n) (hd : 0 < d)
+    (J : Finset (MultiIndex n d)) {w : Coefficients n d} (hw : ∀ i, 0 < w i) :
+    Tendsto (fun m => gridConstant n d (m+1) J w) atTop (𝓝 (sharpConstant n d J w)) ∧
+    Tendsto (fun m => upperGridConstant hn (m+1) J w) atTop (𝓝 (sharpConstant n d J w)) := by sorry
+
+/-- Replacing the sharp constants by their finite-grid upper bounds preserves the characterization. -/
+theorem realizes_iff_upper_grid_tests {n d : ℕ} (hn : 0 < n) (hd : 0 < d)
+    (v : Coefficients n d) :
+    (∃ K : Fin n → Body d, Realizes K (ordinary v)) ↔ (∀ i, 0 ≤ v i) ∧
+      ∀ (J : Finset (MultiIndex n d)) (w : MultiIndex n d → ℚ), (∀ i, 0 < w i) →
+        ∀ m : ℕ, (∑ i ∈ J, v i)^2 ≤ upperGridConstant hn (m+1) J (fun i => (w i : ℝ)) *
+          Separation.energy (fun i => (w i : ℝ)) v := by sorry
+
+/-- The rational test family characterizes realizability, including zero degree and zero variables. -/
+theorem polynomial_iff {n d : ℕ} (p : MvPolynomial (Fin n) ℝ) (hp : p.IsHomogeneous d) :
+    IsVolumePolynomial (d := d) p ↔
+      if d = 0 then p = 1 else if n = 0 then p = 0 else
+        (∀ i, 0 ≤ mixedEntries d p i) ∧
+        ∀ (k : ℕ) (J : Finset (MultiIndex n d)) (w : MultiIndex n d → ℚ) (a : ℚ) (l : ℕ),
+          RationalTests.enumerate n d k = some (J,w,a,l) →
+          (∑ i ∈ J, mixedEntries d p i)^2 ≤ (a : ℝ) *
+            Separation.energy (fun i => (w i : ℝ)) (mixedEntries d p) := by sorry
+end Diagonal.Geometry
+end
+end
+
+end DiagonalUpdate

@@ -5,7 +5,9 @@ project:
     In dimension d at least three the n-body coefficient locus is semialgebraic exactly for n at most
     two; the entry includes the polytope clause, forced nonsemialgebraic shapes, and the countable rational
     quadratic characterization with strict separation, finite certificates, rejection termination and
-    rational polytope reconstruction.
+    rational polytope reconstruction. This version also compares the characterization by sharp
+    diagonal mixed-volume inequalities, attainment of the sharp constants, the lower and upper
+    lattice-grid bounds and their convergence, and the equivalent enumerable rational tests.
   authors:
   - Caius Folkerts
   responsible_maintainers:
@@ -26,6 +28,13 @@ sources:
   location: paper.pdf
   notes: Included paper at the reviewed snapshot. This is a source-based account; the packaging does not
     assert novelty or independent human review.
+- title: Volume polynomials and the Heine–Shephard problem (characterization manuscript)
+  type: paper
+  authors:
+  - Caius Folkerts
+  relationship: formalizes
+  location: characterization.pdf
+  notes: This manuscript is the source of the additional sharp diagonal and finite-grid statements.
 - title: Supporting polytope proofs adapted from openai/math
   type: other
   relationship: adapts
@@ -38,8 +47,18 @@ sources:
   relationship: background
   notes: Canonical dependency revisions are pinned in lake-manifest.json. Vendored supporting modules
     retain their source copyright headers and licences. These libraries supply background formal mathematics.
+related_formalizations:
+- title: Standalone diagonal mixed-volume characterization
+  relationship: repackages
+  id: https://github.com/caiusdfolkerts/research/tree/25bb62321065cd96dee34bd33d002843862639ef/diagonal_mixed_volumes
+  note: The substantive proof development is included under a separate namespace to preserve both versions' geometric definitions.
 automation:
   methods:
+  - method: agent
+    tool_setup: >-
+      The author's note on page 12 of characterization.pdf reports AI assistance in developing
+      the mathematical proofs and preparing the manuscript. It does not identify which tools
+      assisted with that work or specify how it was divided between the author and the tools.
   - method: agent
     tool_setup: The included paper discloses assistance from GPT-6 Astra, GPT-5.6 Sol and Kimi K3 in developing
       its proofs. The supplied project snapshot contains the substantive Lean development; exact division
@@ -49,33 +68,19 @@ automation:
       new wrappers and metadata require fresh verification.
 review:
   status: unchecked
-  notes: 'Verification record updated on 2026-11-19. Commit 870831c623aca75b7579240dd49084370e0f1869 passed
-    the complete pinned full workflow (run 44372255179, report dated 2026-11-18T18:57:21Z), including
-    Source and Solution builds, Comparator and mandatory independent kernel checks. This revision changes
-    formalization.yaml only: every Lean file and theorem selection is byte-identical to that verified
-    snapshot. The historical preparation notes below do not describe the subsequent mechanical verification
-    outcome. Mathematical scope exclusions remain in force. Fresh verification and editorial decisions
-    for this metadata revision are recorded separately; a clean editorial review is still required before
-    registration. Source statements and paper were inspected during packaging. No independent human review,
-    new complete build, Comparator success, NanoDa success or Palomar registration is claimed by this
-    metadata.'
+  notes: This combined snapshot requires a fresh complete mechanical verification and editorial review.
 status:
-  notes: Prepared from caiusdfolkerts/research at commit e0696fddcd3d10b5d6461e62e9b2f02c4195be37, project
-    volume_polynomials. See the source README for the original theorem mapping.
+  notes: >-
+    This version retains all fourteen comparisons from PALOMAR-2026-11-20-000005 v1
+    and adds seven declarations for the sharp diagonal characterization, attainment,
+    normalized mixed-locus criterion, grid bracket and limits, upper grid tests, and
+    enumerable rational characterization.
 fidelity:
-  notes: 'Historical preparation note, written before the complete mechanical verification of commit 870831c623aca75b7579240dd49084370e0f1869:
-    All geometric notions and the forced infinite segment sum are explicit in Challenge. Three algorithm
-    values are supplied by Solution through the Comparator definition_names mechanism and constrained
-    by the all-input characterization, certificate and reconstruction statements. All 415 mathematical
-    assembly blocks are retained in ten modules. Two blocks use named genuine Fin bounds or the canonical
-    Nat eliminator; original and prepared hashes are retained. Independent normalized real geometry is
-    literal in both Challenge and Solution. Explicit scalar identities, coefficient maps, range equality
-    and predicate/angle bridges transport the complete shape theorem to the original source geometry.
-    The exact 817-line Challenge and a separate genuine 521-line canonical-only bridge probe both elaborated
-    successfully in diagnostic run 44368529809; this does not certify the complete source build, imported
-    Solution, Comparator or independent kernel replays, which remain pending for this snapshot. The source
-    map records provenance. The former monolithic stage2 ownership audit is preserved as readable text,
-    while the active private-declaration audit inventories every split module.'
+  notes: >-
+    Both comparison surfaces state realizability using compact convex sets, Minkowski sums,
+    and Lebesgue volume at nonnegative weights. The new comparison surface is
+    namespaced independently. Its rational test enumeration is supplied by the
+    Solution and constrained by the exact characterization theorem.
 limitations:
   notes: The Challenge records the semantic correctness and convergence properties of the source rational
     procedures. Supplied function values are not by themselves a machine-level computability assertion.

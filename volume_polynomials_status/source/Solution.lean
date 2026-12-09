@@ -1,6 +1,7 @@
 module
 
 public import volume_polynomials
+public import diagonal_mixed_volumes
 
 /-! # Volume polynomials and the Heine-Shephard problem
 The geometric semantics are literal convex sets, Lebesgue volume, and equality
