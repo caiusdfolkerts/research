@@ -610,10 +610,16 @@ end VolumePolynomials.Main
 open VolumePolynomials VolumePolynomials.Main VolumePolynomials.ShapeConditions
 open VolumePolynomials.Holonomy
 namespace PalomarVolumePolynomials
-/-- Theorem 1.2 of paper.pdf. -/
+/-- Theorem 1.1 of paper.pdf. The ordinary coefficient of the monomial with two copies of A and one copy of E₃ equals three times the normalized mixed entry. -/
 theorem shape_forcing :
     ∃ P Q : List RationalPolynomial,
       P.length = 39 ∧ Q.length = 8 ∧
+      (∀ lam : ℝ, 0 < lam → lam < 1 →
+        volume.real (PalomarForcedSet lam) = realAreaSeries VolumePolynomials.PalomarGeometry.angle lam) ∧
+      (∀ (lam a : ℝ) (c : Coefficients 9 3), c ∈ VolumeLocus 9 3 →
+        SatisfiesShapeSystem P Q lam a c → ∀ β : MultiIndex 9 3,
+        (∀ i, (β.val i : ℕ) = if i = bodyA then 2 else if i = (2 : Fin 9) then 1 else 0) →
+        volume.real (PalomarForcedSet lam) = c β) ∧
       (∀ lam a : ℝ,
         (∃ c ∈ VolumeLocus 9 3, SatisfiesShapeSystem P Q lam a c) ↔
           0 < lam ∧ lam < 1 ∧ a = realAreaSeries VolumePolynomials.PalomarGeometry.angle lam) ∧

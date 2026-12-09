@@ -34,6 +34,7 @@ automation:
   methods:
     - method: agent
       tool_setup: >-
+        The paper credits GPT-6 Astra, GPT-5.6 Sol, and Kimi K3 collectively with assistance in developing its mathematical proofs.
         OpenAI Codex prepared these standalone modules and Comparator packaging.
         The pinned project contains the substantive Lean development.
         The materials inspected do not identify the complete division of earlier work among tools.

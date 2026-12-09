@@ -7,12 +7,12 @@ permissions:
   contents: read
 jobs:
   preflight:
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@14aa8d6b3c2f14a8540605e37144560b9a00e7e7
     with:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
-      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
-      request_id: "a20cf6a80498"
+      pipeline_commit: 14aa8d6b3c2f14a8540605e37144560b9a00e7e7
+      request_id: "6c9ac2bd401f"
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"project_path": "mixed_volume_shape_forcing", "comparator_config_path": "mixed_volume_shape_forcing/comparator.json", "authorization_relationship": "I am a responsible author or maintainer"}'
