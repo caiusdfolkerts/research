@@ -2,8 +2,6 @@ module
 
 public import diagonal_mixed_volumes.geometry_foundations
 
-namespace DiagonalUpdate
-
 
 /- BEGIN SOURCE: volume_polynomials/polytope_cone_first_variation.lean -/
 section
@@ -28,7 +26,7 @@ open scoped Pointwise Topology BigOperators
 -- Give that projection priority over the inherited ambient subtype instance.
 attribute [local instance 1100] MeasureSpace.toMeasurableSpace
 
-namespace VolumePolynomials.PolytopeConeFirstVariation
+namespace DiagonalVolumePolynomials.PolytopeConeFirstVariation
 
 open HalfspacePyramids LinearFrame FacetAlmostEverywhere PolytopeRadialGeometry
 open RadialSectorDecomposition ClippedConeVolume ConeDerivative
@@ -191,7 +189,7 @@ theorem tendsto_facet_integral_quotient
       smul_eq_mul, mul_comm] using h
 
 end Measure
-end VolumePolynomials.PolytopeConeFirstVariation
+end DiagonalVolumePolynomials.PolytopeConeFirstVariation
 end -- closes the original EOF section from source line 16
 end -- closes the original EOF section from source line 5
 end -- closes the synthetic per-file scope
@@ -220,11 +218,11 @@ open scoped Pointwise Topology BigOperators
 -- measurable space when the facet is presented as an ambient subtype.
 attribute [local instance 1100] MeasureSpace.toMeasurableSpace
 
-namespace VolumePolynomials.PolytopeFirstVariation
+namespace DiagonalVolumePolynomials.PolytopeFirstVariation
 
 open HalfspacePyramids LinearFrame FacetAlmostEverywhere PolytopeRadialGeometry
 open RadialSectorDecomposition ClippedConeVolume PolytopeConeFirstVariation
-open OAI.Paper092
+open DiagonalOAI.Paper092
 
 variable {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Nontrivial E] [Fintype ι]
@@ -485,7 +483,7 @@ theorem first_variation (l : ι → E →L[ℝ] ℝ)
       fun _ => by change Measure.IsAddHaarMeasure Measure.addHaar; infer_instance
     exact hasDerivWithinAt_volume l hl hS v hv hAcompact hA hAne
 
-end VolumePolynomials.PolytopeFirstVariation
+end DiagonalVolumePolynomials.PolytopeFirstVariation
 end -- closes the original EOF section from source line 17
 end -- closes the original EOF section from source line 6
 end -- closes the synthetic per-file scope
@@ -514,7 +512,7 @@ noncomputable section
 open Set Filter Module
 open scoped Topology Pointwise BigOperators
 
-namespace VolumePolynomials.PolyhedralSupport
+namespace DiagonalVolumePolynomials.PolyhedralSupport
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -779,7 +777,7 @@ theorem generic_active_card (l : ι → E →L[ℝ] ℝ) (h : ι → ℝ)
     simpa only [Module.finrank_pi, Module.finrank_self, Finset.sum_const,
       Finset.card_univ, smul_eq_mul, mul_one, Fintype.card_coe] using he.symm
 
-end VolumePolynomials.PolyhedralSupport
+end DiagonalVolumePolynomials.PolyhedralSupport
 end -- closes the original EOF section from source line 25
 end -- closes the original EOF section from source line 10
 end -- closes the synthetic per-file scope
@@ -811,10 +809,10 @@ open scoped Pointwise BigOperators
 -- structure before the generic measurable-space instance for a subtype.
 attribute [local instance 1100] MeasureSpace.toMeasurableSpace
 
-namespace VolumePolynomials.FacetWeightPyramid
+namespace DiagonalVolumePolynomials.FacetWeightPyramid
 
 open HalfspacePyramids LinearFrame FacetAlmostEverywhere PolytopeFirstVariation
-open OAI.Paper092
+open DiagonalOAI.Paper092
 
 variable {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Nontrivial E] [Fintype ι]
@@ -980,7 +978,7 @@ theorem first_variation_fixed_heights
     exact hd
 
 end FixedMeasures
-end VolumePolynomials.FacetWeightPyramid
+end DiagonalVolumePolynomials.FacetWeightPyramid
 end -- closes the original EOF section from source line 22
 end -- closes the original EOF section from source line 8
 end -- closes the synthetic per-file scope
@@ -1005,9 +1003,9 @@ noncomputable section
 open Set Filter MeasureTheory Module MvPolynomial
 open scoped BigOperators Pointwise Topology
 
-namespace VolumePolynomials.PolytopeGeometry
+namespace DiagonalVolumePolynomials.PolytopeGeometry
 
-open OAI.Paper092
+open DiagonalOAI.Paper092
 open LinearFrame FacetWeightPyramid
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1172,7 +1170,7 @@ theorem mixedVolume_mono_first_of_finite_polytopes {n : ℕ}
     choose v hv using fun i => LinearFrame.exists_unit_value (D.normal i) (D.normal_ne_zero i)
     exact mixedVolume_mono_first_of_fixedFacets K D h0 hint v hv A B hAB
 
-end VolumePolynomials.PolytopeGeometry
+end DiagonalVolumePolynomials.PolytopeGeometry
 end -- closes the original EOF section from source line 18
 end -- closes the original EOF section from source line 7
 end -- closes the synthetic per-file scope
@@ -1197,7 +1195,7 @@ the algebraic additivity step for actual mixed volume.
 open MvPolynomial
 open scoped BigOperators
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 
 theorem coeff_rename_two_preimages {σ τ : Type*}
     (f : σ → τ) (a b : σ →₀ ℕ) (e : τ →₀ ℕ) (hab : a ≠ b)
@@ -1360,7 +1358,7 @@ theorem newSquarefreeLift_eq_mapDomain {d : ℕ} (i : Fin d) :
           Finsupp.mapDomain_apply_of_injective (replaceIndex_injective i),
           squarefreeExponent_apply]
 
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 9
 end -- closes the original EOF section from source line 7
 end -- closes the synthetic per-file scope
@@ -1385,7 +1383,7 @@ proves additivity directly from the full volume-polynomial theorem.
 open Set MeasureTheory Module MvPolynomial
 open scoped BigOperators Pointwise
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 
 def extendedWeights {m n : ℕ} (f : Fin m → Fin n) (hf : Function.Injective f)
     (t : Fin m → ℝ) (j : Fin n) : ℝ :=
@@ -1616,7 +1614,7 @@ theorem mixedVolume_smul {d : ℕ} (K : Fin d → ConvexBody E) (i : Fin d)
     simpa only [f, one_smul] using h
 
 end Generic
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 9
 end -- closes the original EOF section from source line 7
 end -- closes the synthetic per-file scope
@@ -1640,7 +1638,7 @@ noncomputable section
 open Set Filter MeasureTheory Module
 open scoped BigOperators Pointwise Topology
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 
 open PolytopeGeometry
 
@@ -1790,7 +1788,7 @@ theorem mixedVolume_mono_first_all {n : ℕ}
         exact mixedVolume_mono_first μ K (Nat.succ_pos n) hdim A B hAB
 
 end Measure
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 19
 end -- closes the original EOF section from source line 9
 end -- closes the synthetic per-file scope
@@ -1812,7 +1810,7 @@ differences of convex bodies and no negative dilations are introduced. -/
 open MeasureTheory Module
 open scoped NNReal BigOperators Pointwise
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
@@ -1855,7 +1853,7 @@ theorem mixedVolume_add_all {d : ℕ} (K L : Fin d → ConvexBody E) :
     rw [he] at h
     exact h
 
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 9
 end -- closes the original EOF section from source line 6
 end -- closes the synthetic per-file scope
@@ -1877,7 +1875,7 @@ dimension-matched mixed volume. -/
 open Set MeasureTheory Module
 open scoped BigOperators Pointwise
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
@@ -1955,7 +1953,7 @@ theorem mixedVolume_pos_of_common_body {n : ℕ} (hdim : finrank ℝ E = n + 1)
     0 < mixedVolume μ K :=
   hS.trans_le (mixedVolume_ge_common_body μ hdim K S p hcontain)
 
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 9
 end -- closes the original EOF section from source line 6
 end -- closes the synthetic per-file scope
@@ -1979,7 +1977,7 @@ noncomputable section
 open Set MeasureTheory Finset
 open scoped Pointwise BigOperators
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 
 def oneIndex (d : ℕ) : MultiIndex 1 d :=
   ⟨fun _ => ⟨d, Nat.lt_succ_self d⟩, by simp⟩
@@ -2040,7 +2038,7 @@ theorem oneBody_realizable_iff_coefficients_nonneg {d : ℕ} (hd : 0 < d)
   rw [oneBody_realizable_iff hd]
   exact ⟨fun h α => oneIndex_unique α ▸ h, fun h => h _⟩
 
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 15
 end -- closes the original EOF section from source line 5
 end -- closes the synthetic per-file scope
@@ -2062,7 +2060,7 @@ The planar seven-term specialization is a consequence of zero pure volumes. -/
 open Set MeasureTheory Module
 open scoped BigOperators Pointwise
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
@@ -2204,7 +2202,7 @@ theorem trivariate_volume_formula_planar (hdim : finrank ℝ E = 3)
   | simpa only [hA, hB, hC, mul_zero, zero_add] using
       trivariate_volume_formula μ hdim A B C ha hb hc
 
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 10
 end -- closes the original EOF section from source line 7
 end -- closes the synthetic per-file scope
@@ -2228,7 +2226,7 @@ no numerical tolerance or linear-programming oracle is used.
 
 open scoped BigOperators
 
-namespace VolumePolynomials.RationalElimination
+namespace DiagonalVolumePolynomials.RationalElimination
 
 /-- A closed rational halfspace in a coordinate space. -/
 structure Inequality (n : ℕ) where
@@ -2473,7 +2471,7 @@ theorem eliminateAll_correct {n : ℕ} (S : List (Inequality n)) :
           exact ⟨Fin.init x, (eliminate_correct S (Fin.init x)).mpr
             ⟨x (Fin.last n), by simpa only [Fin.snoc_init_self] using hx⟩⟩
 
-end VolumePolynomials.RationalElimination
+end DiagonalVolumePolynomials.RationalElimination
 end -- closes the original EOF section from source line 12
 end -- closes the synthetic per-file scope
 /- END SOURCE: volume_polynomials/rational_elimination.lean -/
@@ -2497,7 +2495,7 @@ set is exactly the convex hull, including empty and lower-dimensional hulls.
 open Set
 open scoped BigOperators
 
-namespace VolumePolynomials.RationalElimination
+namespace DiagonalVolumePolynomials.RationalElimination
 
 theorem convexHull_range_finiteWeights {ι E : Type*} [Fintype ι]
     [AddCommGroup E] [Module ℝ E] (v : ι → E) :
@@ -2663,7 +2661,7 @@ theorem hullHalfspaces_correct {n m : ℕ} (v : Fin m → Fin n → ℚ) (x : Fi
   | rw [hullHalfspaces, eliminateSuffix_correct, convexHull_range_finiteWeights]
     simp only [Set.mem_setOf_eq, barycentricSystem_correct]
 
-end VolumePolynomials.RationalElimination
+end DiagonalVolumePolynomials.RationalElimination
 end -- closes the original EOF section from source line 7
 end -- closes the synthetic per-file scope
 /- END SOURCE: volume_polynomials/rational_polytope_representation.lean -/
@@ -2688,7 +2686,7 @@ rational gap test therefore gives a terminating executable approximation.
 open Set Filter Metric MeasureTheory
 open scoped BigOperators Topology
 
-namespace VolumePolynomials.RationalElimination
+namespace DiagonalVolumePolynomials.RationalElimination
 
 namespace Inequality
 
@@ -3089,7 +3087,7 @@ theorem approximateVolume_correct {n : ℕ} (S : List (Inequality n)) (R : ℕ)
     rw [abs_of_nonpos (sub_nonpos.mpr hb.1)]
     linarith
 
-end VolumePolynomials.RationalElimination
+end DiagonalVolumePolynomials.RationalElimination
 end -- closes the original EOF section from source line 13
 end -- closes the synthetic per-file scope
 /- END SOURCE: volume_polynomials/rational_box_volume.lean -/
@@ -3114,7 +3112,7 @@ any unproved multivariate interpolation theorem.
 open Finset Polynomial
 open scoped BigOperators
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 
 def coefficientCode {n d : ℕ} (α : MultiIndex n d) : ℕ :=
   Nat.ofDigits (d + 2) (List.ofFn fun i => (α.1 i : ℕ))
@@ -3349,7 +3347,7 @@ theorem abs_coefficient_sub_le_of_samples {n d : ℕ} (c c' : Coefficients n d)
             abs_nonneg (coefficientExtractionWeight β j : ℝ)))
           (Finset.mem_univ α)
 
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 12
 end -- closes the synthetic per-file scope
 /- END SOURCE: volume_polynomials/rational_interpolation.lean -/
@@ -3374,7 +3372,7 @@ box-counting search.
 open Set Finset MeasureTheory
 open scoped Pointwise BigOperators
 
-namespace VolumePolynomials.RationalHulls
+namespace DiagonalVolumePolynomials.RationalHulls
 
 abbrev RationalPoint (d : ℕ) := Fin d → ℚ
 
@@ -3611,7 +3609,7 @@ theorem approximateCoefficients_correct {n d : ℕ} (L : Fin n → List (Rationa
           (fun β _ => Finset.sum_nonneg (fun j _ => abs_nonneg (coefficientExtractionWeight β j : ℝ)))
           (Finset.mem_univ α)
 
-end VolumePolynomials.RationalHulls
+end DiagonalVolumePolynomials.RationalHulls
 end -- closes the original EOF section from source line 10
 end -- closes the synthetic per-file scope
 /- END SOURCE: volume_polynomials/rational_hull_sampling.lean -/
@@ -3635,7 +3633,7 @@ containing the origin has a listed convex hull at Hausdorff distance at most
 open Set Metric
 open scoped BigOperators Pointwise
 
-namespace VolumePolynomials.RationalHulls
+namespace DiagonalVolumePolynomials.RationalHulls
 
 def coordinateGrid (R k : ℕ) : List ℚ :=
   List.ofFn (fun i : Fin (2 * R * (k + 1) + 1) =>
@@ -3786,7 +3784,7 @@ def candidateTuples (n d R k : ℕ) : List (Fin n → List (RationalPoint d)) :=
 theorem mem_candidateTuples {n d R k : ℕ} (L : Fin n → List (RationalPoint d)) :
     L ∈ candidateTuples n d R k ↔ ∀ i, L i ∈ candidates d R k := mem_selections _ _
 
-end VolumePolynomials.RationalHulls
+end DiagonalVolumePolynomials.RationalHulls
 end -- closes the original EOF section from source line 9
 end -- closes the synthetic per-file scope
 /- END SOURCE: volume_polynomials/rational_grid_bodies.lean -/
@@ -3812,7 +3810,7 @@ polynomiality was established independently by dominated convergence.
 open Set MeasureTheory Finset Metric
 open scoped Pointwise BigOperators
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 
 def coordinateCube (d : ℕ) : Body d where
   carrier := Icc (fun _ => (-1 : ℝ)) (fun _ => (1 : ℝ))
@@ -3944,7 +3942,7 @@ theorem abs_bodyVolume_sub_le_of_dist_le {d : ℕ} (K L : Body d) {R h : ℝ}
             mul_le_mul_of_nonneg_left (bodyVolume_add_coordinateCube_le K hR hK) hh0
     exact abs_le.mpr ⟨by linarith, hforward⟩
 
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 12
 end -- closes the original EOF section from source line 9
 end -- closes the synthetic per-file scope
@@ -3969,7 +3967,7 @@ modulus is inferred merely from qualitative compactness or continuity.
 open Set Finset MeasureTheory Metric
 open scoped Pointwise BigOperators
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 
 section Geometry
 
@@ -4133,7 +4131,7 @@ theorem Realizes.coefficient_sub_le_of_dist_le {n d : ℕ}
     dsimp [T]
     ring
 
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 6
 end -- closes the synthetic per-file scope
 /- END SOURCE: volume_polynomials/coefficient_modulus.lean -/
@@ -4161,7 +4159,7 @@ target. Proving these inputs for convex bodies is a separate obligation.
 open scoped BigOperators Topology
 open Filter Metric
 
-namespace VolumePolynomials.QuadraticSeparation
+namespace DiagonalVolumePolynomials.QuadraticSeparation
 
 variable {ι : Type*} [Fintype ι]
 
@@ -4617,7 +4615,7 @@ theorem exists_strict_certificate [Encodable ι]
     · exact Or.inr (h hn)
     · exact Or.inl (by simpa only [not_forall, not_le] using hn)
 
-end VolumePolynomials.QuadraticSeparation
+end DiagonalVolumePolynomials.QuadraticSeparation
 end -- closes the original EOF section from source line 13
 end -- closes the synthetic per-file scope
 /- END SOURCE: volume_polynomials/quadratic_separation.lean -/
@@ -4642,7 +4640,7 @@ This constructs the geometric/computational Model required by Section 8.
 open Set Filter Metric
 open scoped BigOperators Topology
 
-namespace VolumePolynomials.RationalCoefficientNets
+namespace DiagonalVolumePolynomials.RationalCoefficientNets
 
 open RationalHulls
 
@@ -4830,7 +4828,7 @@ def model (n d R : ℕ) : QuadraticSeparation.Model (MultiIndex n d) where
   net_near := coefficientNet_near n d R
   covers := coefficientNet_covers n d R
 
-end VolumePolynomials.RationalCoefficientNets
+end DiagonalVolumePolynomials.RationalCoefficientNets
 end -- closes the original EOF section from source line 10
 end -- closes the synthetic per-file scope
 /- END SOURCE: volume_polynomials/rational_coefficient_nets.lean -/
@@ -4853,7 +4851,7 @@ to compute the actual coefficients of the certificates.
 
 open scoped BigOperators
 
-namespace VolumePolynomials.QuadraticSeparation
+namespace DiagonalVolumePolynomials.QuadraticSeparation
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] [Encodable ι]
 
@@ -4900,7 +4898,7 @@ theorem countable_matrix_characterization
   | simp only [enumeratedRationalMatrix_eval]
     exact countable_coefficient_characterization M V hzero hnonneg hnormalize hrealize c
 
-end VolumePolynomials.QuadraticSeparation
+end DiagonalVolumePolynomials.QuadraticSeparation
 end -- closes the original EOF section from source line 4
 end -- closes the synthetic per-file scope
 /- END SOURCE: volume_polynomials/enumerated_quadratic_matrices.lean -/
@@ -4925,7 +4923,7 @@ is added to the final characterization.
 open Set
 open scoped BigOperators Pointwise
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 
 theorem normalized_mem_explicit_boundedLocus {n d : ℕ} (hd : 0 < d)
     {c : Coefficients n d} (hc : c ∈ VolumeLocus n d) (hs : 0 < ∑ α, c α) :
@@ -5026,7 +5024,7 @@ theorem countable_characterization (n d : ℕ) (hd : 0 < d) :
     volumeLocus_iff_enumeratedPolynomials n d hd⟩
 
 end Main
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 7
 end -- closes the synthetic per-file scope
 /- END SOURCE: volume_polynomials/main_quadratic_characterization.lean -/
@@ -5050,7 +5048,7 @@ open scoped BigOperators
 
 namespace Diagonal.Geometry
 
-open VolumePolynomials
+open DiagonalVolumePolynomials
 
 /-- Number of ordered lists of labels with the multiplicities prescribed by `α`. -/
 def multiplicity {n d : ℕ} (α : MultiIndex n d) : ℕ :=
@@ -5375,7 +5373,7 @@ The proof of sufficiency uses only the full numerator, via rational diagonal
 separation. The arbitrary numerators give the remaining sharp inequalities.
 -/
 
-open Set VolumePolynomials
+open Set DiagonalVolumePolynomials
 open scoped BigOperators
 
 noncomputable section
@@ -5798,7 +5796,7 @@ Grid dominance controls ordinary coefficients. The numerator and diagonal energy
 both transform exactly, including on faces where entries vanish.
 -/
 
-open Set VolumePolynomials
+open Set DiagonalVolumePolynomials
 open scoped BigOperators
 
 noncomputable section
@@ -5881,7 +5879,7 @@ retains a finite sum of mixed volumes with the indicated multiplicities.
 Thus pointwise inclusion of the bodies increases every coefficient separately.
 -/
 
-open Set VolumePolynomials MeasureTheory MvPolynomial
+open Set DiagonalVolumePolynomials MeasureTheory MvPolynomial
 open scoped BigOperators
 
 noncomputable section
@@ -5945,7 +5943,7 @@ bounding box for the individual summands and the inscribed coordinate cube
 for their sum. Each original coefficient acquires the same positive factor.
 -/
 
-open Set MeasureTheory VolumePolynomials
+open Set MeasureTheory DiagonalVolumePolynomials
 open scoped BigOperators Pointwise
 
 namespace Diagonal.Geometry
@@ -6293,7 +6291,7 @@ section
 
 /-! # The volume distortion of an outer lattice approximation -/
 
-open Set VolumePolynomials
+open Set DiagonalVolumePolynomials
 open scoped BigOperators Pointwise
 
 namespace Diagonal.Geometry
@@ -6340,7 +6338,7 @@ section
 
 /-! # A single outer grid tuple dominates every normalized ordinary coefficient -/
 
-open Set VolumePolynomials
+open Set DiagonalVolumePolynomials
 open scoped BigOperators
 
 noncomputable section
@@ -6405,7 +6403,7 @@ section
 
 /-! # The finite geometric grid maxima and their explicit error bounds -/
 
-open Set Filter VolumePolynomials
+open Set Filter DiagonalVolumePolynomials
 open scoped BigOperators Topology
 
 noncomputable section
@@ -6530,7 +6528,7 @@ Zero arrays are omitted on normalization. Both sides of the bracket converge
 without nesting the grids.
 -/
 
-open Set Filter VolumePolynomials
+open Set Filter DiagonalVolumePolynomials
 open scoped BigOperators Topology
 
 noncomputable section
@@ -6650,7 +6648,7 @@ section
 
 /-! # The zero-dimensional and empty-tuple conventions -/
 
-open Set VolumePolynomials
+open Set DiagonalVolumePolynomials
 open scoped BigOperators
 
 namespace Diagonal.Geometry
@@ -6851,7 +6849,7 @@ previously verified finite nets. Every rational bound strictly above the geometr
 optimum receives a certificate by finitely many rational comparisons.
 -/
 
-open VolumePolynomials Set Filter
+open DiagonalVolumePolynomials Set Filter
 open scoped BigOperators Topology
 
 namespace Diagonal.Geometry.RationalTests
@@ -7034,7 +7032,7 @@ section
 
 /-! # The polynomial formulation, with literal evaluation at all nonnegative weights -/
 
-open VolumePolynomials
+open DiagonalVolumePolynomials
 open scoped BigOperators
 
 noncomputable section
@@ -7138,7 +7136,7 @@ section
 
 /-! # Finite precision on the simplex of mixed entries -/
 
-open Set Filter VolumePolynomials
+open Set Filter DiagonalVolumePolynomials
 open scoped BigOperators Topology
 
 noncomputable section
@@ -7424,5 +7422,3 @@ end -- closes the original EOF section from source line 13
 end -- closes the original EOF section from source line 6
 end -- closes the synthetic per-file scope
 /- END SOURCE: diagonal_mixed_volumes/geometry/finite_precision.lean -/
-
-end DiagonalUpdate

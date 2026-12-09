@@ -113,8 +113,6 @@ public import Mathlib.Tactic
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
-namespace DiagonalUpdate
-
 
 /- BEGIN SOURCE: volume_polynomials/definitions.lean -/
 section
@@ -135,7 +133,7 @@ noncomputable section
 open Set MeasureTheory Finset
 open scoped Pointwise BigOperators ENNReal
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 
 abbrev Space (d : ℕ) := Fin d → ℝ
 abbrev Body (d : ℕ) := ConvexBody (Space d)
@@ -265,7 +263,7 @@ theorem Realizes.unique {n d : ℕ} {K : Fin n → Body d} {c e : Coefficients n
   intro t ht
   exact (hc t ht).trans (he t ht).symm
 
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 20
 end -- closes the original EOF section from source line 9
 end -- closes the synthetic per-file scope
@@ -282,7 +280,7 @@ noncomputable section
 open Set MeasureTheory Finset
 open scoped Pointwise BigOperators
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 
 section General
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -506,7 +504,7 @@ theorem Realizes.map_of_abs_det_one {n d : ℕ} {K : Fin n → Body d}
   rw [h t ht]
   simp only [volumeFunction, weightedSum_map, bodyVolume_map, hf, one_mul]
 
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 11
 end -- closes the original EOF section from source line 7
 end -- closes the synthetic per-file scope
@@ -529,7 +527,7 @@ noncomputable section
 open Set MeasureTheory Finset
 open scoped Pointwise BigOperators NNReal
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 
 theorem evaluate_smul {n d : ℕ} (r : ℝ) (c : Coefficients n d) (t : Fin n → ℝ) :
     evaluate (r • c) t = r * evaluate c t := by
@@ -619,7 +617,7 @@ theorem zero_mem_volumeLocus {n d : ℕ} (hd : 0 < d) :
   change 0 = (volume {(0 : Space d)}).toReal
   simp
 
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 15
 end -- closes the original EOF section from source line 5
 end -- closes the synthetic per-file scope
@@ -639,21 +637,21 @@ Authors: The Tau Ceti contributors
 
 Two affine bases indexed by the same type are related by an affine equivalence: there is an affine
 equivalence sending the points of one basis to the corresponding points of the other
-(`AffineBasis.exists_affineEquiv_apply_eq`), and every affine map that does so preserves
-barycentric coordinates (`AffineBasis.coord_apply_of_forall_apply_eq`). This is how a statement
+(`AffineBasis.exists_affineEquiv_apply_eq_diagonal`), and every affine map that does so preserves
+barycentric coordinates (`AffineBasis.coord_apply_of_forall_apply_eq_diagonal`). This is how a statement
 about barycentric coordinates relative to an arbitrary affine basis is reduced to one about a
 fixed reference basis.
 
 The file also computes the barycentric coordinates of a point after a homothety about the centroid
-of an affine basis (`AffineBasis.coord_homothety_centroid`), which describes the homothetic images
+of an affine basis (`AffineBasis.coord_homothety_centroid_diagonal`), which describes the homothetic images
 of the simplex spanned by the basis.
 
 ## Main statements
 
-* `AffineBasis.coord_apply_of_forall_apply_eq`: an affine map sending the affine basis `b` to the
+* `AffineBasis.coord_apply_of_forall_apply_eq_diagonal`: an affine map sending the affine basis `b` to the
   affine basis `b₂` carries barycentric coordinates relative to `b` to those relative to `b₂`;
-* `AffineBasis.exists_affineEquiv_apply_eq`: there is an affine equivalence sending `b` to `b₂`;
-* `AffineBasis.coord_homothety_centroid`: the barycentric coordinates of the image of a point under
+* `AffineBasis.exists_affineEquiv_apply_eq_diagonal`: there is an affine equivalence sending `b` to `b₂`;
+* `AffineBasis.coord_homothety_centroid_diagonal`: the barycentric coordinates of the image of a point under
   a homothety about the centroid of an affine basis.
 -/
 
@@ -667,7 +665,7 @@ variable {ι k V P V₂ P₂ : Type*} [Ring k] [AddCommGroup V] [Module k V] [Ad
 
 /-- An affine map sending each point `b i` of an affine basis to the point `b₂ i` of another affine
 basis preserves barycentric coordinates. -/
-theorem coord_apply_of_forall_apply_eq {f : P →ᵃ[k] P₂} (hf : ∀ i, f (b i) = b₂ i) (i : ι)
+theorem coord_apply_of_forall_apply_eq_diagonal {f : P →ᵃ[k] P₂} (hf : ∀ i, f (b i) = b₂ i) (i : ι)
     (x : P) : b₂.coord i (f x) = b.coord i x := by
   have h : (b₂.coord i).comp f = b.coord i := by
     refine AffineMap.ext_on b.tot ?_
@@ -679,7 +677,7 @@ theorem coord_apply_of_forall_apply_eq {f : P →ᵃ[k] P₂} (hf : ∀ i, f (b 
 
 /-- Two affine bases indexed by the same type are related by an affine equivalence sending each
 point of the first basis to the corresponding point of the second. -/
-theorem exists_affineEquiv_apply_eq : ∃ T : P ≃ᵃ[k] P₂, ∀ i, T (b i) = b₂ i := by
+theorem exists_affineEquiv_apply_eq_diagonal : ∃ T : P ≃ᵃ[k] P₂, ∀ i, T (b i) = b₂ i := by
   obtain ⟨i₀⟩ := b.nonempty
   -- Translate `b i₀` to the origin, map the linear basis `b.basisOf i₀` to `b₂.basisOf i₀`, and
   -- translate the origin to `b₂ i₀`.
@@ -703,7 +701,7 @@ variable {ι k V P : Type*} [Fintype ι] [Field k] [CharZero k] [AddCommGroup V]
 /-- The barycentric coordinates relative to an affine basis `b` of the image of a point `z` under
 the homothety of ratio `t` about the centroid of `b`: the homothety moves each coordinate
 `b.coord i z` towards the centroid's coordinate `1 / card ι` by the factor `t`. -/
-theorem coord_homothety_centroid (t : k) (z : P) (i : ι) :
+theorem coord_homothety_centroid_diagonal (t : k) (z : P) (i : ι) :
     b.coord i (AffineMap.homothety (Finset.univ.centroid k b) t z) =
       (1 - t) / Fintype.card ι + t * b.coord i z := by
   rw [AffineMap.homothety_eq_lineMap, AffineMap.apply_lineMap,
@@ -734,16 +732,16 @@ Fix an affine basis `b` of an affine space `P`. For a family `q` of points of `P
 
 Replacing the vertex `q i` of an affine basis `q` by a point `x` scales this determinant by the
 barycentric coordinate of `x` at `i` with respect to `q`
-(`AffineBasis.det_toMatrix_update`). This is Cramer's rule for barycentric coordinates
+(`AffineBasis.det_toMatrix_update_diagonal`). This is Cramer's rule for barycentric coordinates
 (`AffineBasis.det_smul_coords_eq_cramer_coords`) read as a statement about volumes, and it is the
 reason a simplex of maximal volume inside a set controls the barycentric coordinates of all points
 of the set.
 
 ## Main statements
 
-* `AffineBasis.toMatrix_update`: replacing a point of the family replaces the corresponding row by
+* `AffineBasis.toMatrix_update_diagonal`: replacing a point of the family replaces the corresponding row by
   its barycentric coordinates;
-* `AffineBasis.det_toMatrix_update`: replacing the vertex `q i` of an affine basis `q` by `x`
+* `AffineBasis.det_toMatrix_update_diagonal`: replacing the vertex `q i` of an affine basis `q` by `x`
   multiplies the determinant by `q.coord i x`.
 -/
 
@@ -762,7 +760,7 @@ variable [Ring k] [Module k V] (b : AffineBasis ι k P)
 /-- Replacing the point `q i` of a family by `x` replaces the `i`-th row of the matrix of
 barycentric coordinates by the coordinates of `x`. -/
 @[simp]
-theorem toMatrix_update [DecidableEq ι'] (q : ι' → P) (i : ι') (x : P) :
+theorem toMatrix_update_diagonal [DecidableEq ι'] (q : ι' → P) (i : ι') (x : P) :
     b.toMatrix (Function.update q i x) = (b.toMatrix q).updateRow i (b.coords x) := by
   ext j l
   rcases eq_or_ne j i with rfl | hj
@@ -778,12 +776,12 @@ variable [CommRing k] [Module k V] [Fintype ι] [DecidableEq ι] (b b₂ : Affin
 /-- Replacing the vertex `b₂ i` of the affine basis `b₂` by a point `x` multiplies the determinant
 of the matrix of barycentric coordinates relative to `b` by the barycentric coordinate of `x` at
 `i` with respect to `b₂`. -/
-theorem det_toMatrix_update (i : ι) (x : P) :
+theorem det_toMatrix_update_diagonal (i : ι) (x : P) :
     (b.toMatrix (Function.update b₂ i x)).det = (b.toMatrix b₂).det * b₂.coord i x := by
   have h := congr_fun (b.det_smul_coords_eq_cramer_coords b₂ x) i
   rw [Pi.smul_apply, coords_apply, smul_eq_mul, cramer_apply, updateCol_transpose,
     det_transpose] at h
-  rw [toMatrix_update, h]
+  rw [toMatrix_update_diagonal, h]
 
 end CommRing
 
@@ -815,7 +813,7 @@ span is the whole `n`-dimensional space, and choose `n + 1` points of `K` spanni
 maximal volume, where volume is measured by the absolute value of the determinant of the matrix of
 barycentric coordinates relative to a fixed affine basis (the determinant itself is the signed
 volume). Replacing the vertex `b i` by a point `x` multiplies this determinant by the barycentric
-coordinate `b.coord i x` (`AffineBasis.det_toMatrix_update`), so maximality of its absolute value
+coordinate `b.coord i x` (`AffineBasis.det_toMatrix_update_diagonal`), so maximality of its absolute value
 forces `|b.coord i x| ≤ 1` for every `x ∈ K`
 (`IsCompact.exists_affineBasis_abs_coord_le_one`).
 
@@ -825,7 +823,7 @@ coordinates are all at most `1` form the image of `Δ` under the homothety of ra
 vertices of a simplex `Δ` and lies inside its homothetic image of ratio `-n`
 (`IsCompact.exists_affineBasis_subset_image_homothety_convexHull`); when `K` is convex it contains
 `Δ` itself. Mapping `Δ` to a fixed reference simplex by an affine equivalence then gives the
-normalization by balls (`TauCeti.exists_affineEquiv_ball_subset_image_subset_ball`).
+normalization by balls (`DiagonalTauCeti.exists_affineEquiv_ball_subset_image_subset_ball`).
 
 John's theorem gives the sharper statement in which the simplex is replaced by the ellipsoid of
 maximal volume and the ratio `-n` by `n`, or by `√n` for centrally symmetric bodies. For the
@@ -842,7 +840,7 @@ normalization, a ratio depending only on the dimension suffices.
 * `IsCompact.exists_affineBasis_subset_image_homothety_convexHull`: a compact spanning set contains
   the vertices of a simplex and lies in the image of that simplex under the homothety of ratio `-n`
   about its centroid;
-* `TauCeti.exists_affineEquiv_ball_subset_image_subset_ball`: in a finite-dimensional real normed
+* `DiagonalTauCeti.exists_affineEquiv_ball_subset_image_subset_ball`: in a finite-dimensional real normed
   space there is `r > 0` such that every bounded convex set with nonempty interior is mapped by
   some affine equivalence to a set between the balls of radii `r` and `1` about `0`.
 
@@ -913,7 +911,7 @@ theorem IsCompact.exists_affineBasis_abs_coord_le_one {K : Set P} (hK : IsCompac
     · simpa using hx
     · simpa [hj, hbq] using hbK j
   have hupdate : f (Function.update b i x) = f b * |b.coord i x| := by
-    simp only [f, b₁.det_toMatrix_update b, abs_mul]
+    simp only [f, b₁.det_toMatrix_update_diagonal b, abs_mul]
   rw [hupdate] at hle
   exact (mul_le_iff_le_one_right (hbq ▸ hfq)).1 hle
 
@@ -937,7 +935,7 @@ theorem AffineBasis.mem_image_homothety_convexHull_iff {x : E} :
   constructor
   · rintro ⟨z, hz, rfl⟩ i
     rw [b.convexHull_eq_nonneg_coord] at hz
-    rw [b.coord_homothety_centroid, b.card_eq_finrank_add_one, Nat.cast_add_one,
+    rw [b.coord_homothety_centroid_diagonal, b.card_eq_finrank_add_one, Nat.cast_add_one,
       div_eq_one_iff_eq hn1 |>.2 (by ring)]
     nlinarith [hz i]
   · intro hx
@@ -951,7 +949,7 @@ theorem AffineBasis.mem_image_homothety_convexHull_iff {x : E} :
     · refine ⟨AffineMap.homothety (Finset.univ.centroid k b) (-(finrank k E : k)⁻¹) x, ?_, ?_⟩
       · rw [b.convexHull_eq_nonneg_coord]
         intro i
-        rw [b.coord_homothety_centroid, b.card_eq_finrank_add_one, Nat.cast_add_one]
+        rw [b.coord_homothety_centroid_diagonal, b.card_eq_finrank_add_one, Nat.cast_add_one]
         have := hx i
         field_simp
         nlinarith
@@ -982,7 +980,7 @@ end CompactHomothety
 
 /-! ### Normalization by balls -/
 
-namespace TauCeti
+namespace DiagonalTauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -1025,9 +1023,9 @@ theorem exists_affineEquiv_ball_subset_image_subset_ball :
       (affineSpan_mono ℝ (interior_subset.trans subset_closure))
   obtain ⟨b, hbs, hb⟩ := hsb.isCompact_closure.exists_affineBasis_abs_coord_le_one hspan hι
   -- Move it onto the reference simplex, then recentre at `0` and rescale by `R⁻¹`.
-  obtain ⟨T₀, hT₀⟩ := b.exists_affineEquiv_apply_eq b₁
+  obtain ⟨T₀, hT₀⟩ := b.exists_affineEquiv_apply_eq_diagonal b₁
   have hcoord : ∀ x i, b₁.coord i (T₀ x) = b.coord i x := fun x i =>
-    b.coord_apply_of_forall_apply_eq b₁ (f := T₀.toAffineMap) hT₀ i x
+    b.coord_apply_of_forall_apply_eq_diagonal b₁ (f := T₀.toAffineMap) hT₀ i x
   let T : E ≃ᵃ[ℝ] E := (T₀.trans (AffineEquiv.constVAdd ℝ E (-c))).trans
     (AffineEquiv.homothetyUnitsMulHom (0 : E) (Units.mk0 R⁻¹ (inv_ne_zero hR.ne')))
   have hT : ∀ x, T x = R⁻¹ • (T₀ x - c) := fun x => by
@@ -1061,7 +1059,7 @@ theorem exists_affineEquiv_ball_subset_image_subset_ball :
       inv_mul_lt_iff₀ hR, mul_one]
     linarith [norm_sub_le (T₀ x) c]
 
-end TauCeti
+end DiagonalTauCeti
 end -- closes the original EOF section from source line 70
 end -- closes the synthetic per-file scope
 /- END SOURCE: tau_ceti/analysis/convex/affine_normalization.lean -/
@@ -1089,8 +1087,8 @@ the whole space
 
 For the same reason, convex sets with disjoint interiors are almost everywhere disjoint
 (`Convex.aedisjoint_of_disjoint_interior`), and so are unions of countably many of them
-(`TauCeti.aedisjoint_iUnion_of_convex`). Hence Haar measure is additive over countable families of
-convex sets with pairwise disjoint interiors (`TauCeti.addHaar_iUnion_of_convex`), and finitely
+(`DiagonalTauCeti.aedisjoint_iUnion_of_convex`). Hence Haar measure is additive over countable families of
+convex sets with pairwise disjoint interiors (`DiagonalTauCeti.addHaar_iUnion_of_convex`), and finitely
 many interior-disjoint translates of a convex set `K` have total measure `card ι * μ K`
 (`Convex.addHaar_iUnion_vadd`). These are the volume computations for packings of lattice
 translates of a convex body in the proof of the upper half of Minkowski's second theorem by
@@ -1257,7 +1255,7 @@ theorem Convex.aedisjoint_of_disjoint_interior (hs : Convex ℝ s) {t : Set E} (
   h.aedisjoint.congr (interior_ae_eq_of_null_frontier (hs.addHaar_frontier μ)).symm
     (interior_ae_eq_of_null_frontier (ht.addHaar_frontier μ)).symm
 
-namespace TauCeti
+namespace DiagonalTauCeti
 
 /-- **Unions of convex sets with disjoint interiors.** If every interior of a member of the
 countable family `A` is disjoint from every interior of a member of the countable family `B`, and
@@ -1280,7 +1278,7 @@ theorem addHaar_iUnion_of_convex {ι : Type*} [Countable ι] {A : ι → Set E}
   measure_iUnion₀ (fun _ _ hij ↦ (hA _).aedisjoint_of_disjoint_interior (hA _) (h hij))
     fun i ↦ (hA i).nullMeasurableSet μ
 
-end TauCeti
+end DiagonalTauCeti
 
 /-- **Volume of interior-disjoint translates.** If the translates `v i +ᵥ interior K` of the
 interior of a convex set `K` are pairwise disjoint, then the union of the finitely many translates
@@ -1290,7 +1288,7 @@ theorem Convex.addHaar_iUnion_vadd {K : Set E} (hK : Convex ℝ K) {ι : Type*} 
     {v : ι → E} (h : Pairwise (Disjoint on fun i ↦ v i +ᵥ interior K)) :
     μ (⋃ i, v i +ᵥ K) = Fintype.card ι * μ K := by
   first
-  | rw [TauCeti.addHaar_iUnion_of_convex (fun i ↦ hK.vadd (v i))
+  | rw [DiagonalTauCeti.addHaar_iUnion_of_convex (fun i ↦ hK.vadd (v i))
       (by simpa only [interior_vadd] using h)]
     simp
 
@@ -1304,7 +1302,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-- A convex set with nonempty interior has finite Haar measure if and only if it is bounded.
 The interior hypothesis is essential: an unbounded proper subspace has zero ambient measure. -/
-theorem isBounded_iff_measure_ne_top_of_convex (hs : Convex ℝ s)
+theorem isBounded_iff_measure_ne_top_of_convex_diagonal (hs : Convex ℝ s)
     (hi : (interior s).Nonempty) : IsBounded s ↔ μ s ≠ ∞ := by
   first
   | refine ⟨fun hb ↦ hb.measure_lt_top.ne, fun hfin ↦ ?_⟩
@@ -1329,7 +1327,7 @@ theorem isBounded_iff_measure_ne_top_of_convex (hs : Convex ℝ s)
 /-- Every positive finite-measure set that agrees almost everywhere with a convex set
 has a compact convex representative with nonempty interior. In particular, this applies
 to convex sets themselves. Equality is with respect to the given additive Haar measure. -/
-theorem exists_isCompact_convex_ae_eq (hpos : 0 < μ s) (hfin : μ s ≠ ∞)
+theorem exists_isCompact_convex_ae_eq_diagonal (hpos : 0 < μ s) (hfin : μ s ≠ ∞)
     (hc : ∃ C : Set E, Convex ℝ C ∧ s =ᵐ[μ] C) :
     ∃ K : Set E, IsCompact K ∧ Convex ℝ K ∧ (interior K).Nonempty ∧ s =ᵐ[μ] K := by
   first
@@ -1341,7 +1339,7 @@ theorem exists_isCompact_convex_ae_eq (hpos : 0 < μ s) (hfin : μ s ≠ ∞)
         rw [← measure_interior_of_null_frontier (hC.addHaar_frontier μ),
           Set.not_nonempty_iff_eq_empty.1 hempty, measure_empty]
       exact (hpos.ne' (hvol.symm.trans hz))
-    have hb := (isBounded_iff_measure_ne_top_of_convex μ hC hi).2 (hvol.trans_ne hfin)
+    have hb := (isBounded_iff_measure_ne_top_of_convex_diagonal μ hC hi).2 (hvol.trans_ne hfin)
     exact ⟨closure C, isCompact_of_isClosed_isBounded isClosed_closure hb.closure, hC.closure,
       hi.mono (interior_mono subset_closure),
       heq.trans (closure_ae_eq_of_null_frontier (hC.addHaar_frontier μ)).symm⟩
@@ -1370,7 +1368,7 @@ noncomputable section
 open Set MeasureTheory Finset Metric
 open scoped Pointwise BigOperators
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 
 theorem affine_image_eq_translate_linear_image {d : ℕ}
     (T : Space d ≃ᵃ[ℝ] Space d) (K : Body d) :
@@ -1409,7 +1407,7 @@ theorem exists_uniform_normalization (d : ℕ) (hd : 0 < d) :
   first
   | classical
     obtain ⟨r, hr, hnormal⟩ :=
-      TauCeti.exists_affineEquiv_ball_subset_image_subset_ball (Space d)
+      DiagonalTauCeti.exists_affineEquiv_ball_subset_image_subset_ball (Space d)
     let m : ℝ := volume.real (ball (0 : Space d) r)
     have hm : 0 < m := ENNReal.toReal_pos (measure_ball_pos volume 0 hr).ne' measure_ball_ne_top
     let q : ℝ := m ^ (-((d : ℝ)⁻¹))
@@ -1494,7 +1492,7 @@ theorem exists_uniform_normalization (d : ℕ) (hd : 0 < d) :
         _ ≤ q * 2 := mul_le_mul_of_nonneg_right haq zero_le_two
         _ = 2 * q := mul_comm _ _
 
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 19
 end -- closes the original EOF section from source line 7
 end -- closes the synthetic per-file scope
@@ -1518,7 +1516,7 @@ noncomputable section
 open Set TopologicalSpace Metric Filter
 open scoped Topology Pointwise
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -1661,7 +1659,7 @@ theorem isCompact_bodies_in_compact {C : Set E} (hC : IsCompact C) :
   simp only [mem_ofPred_eq, mem_preimage, coe_bodyToNonemptyCompacts]
   exact ⟨fun hK => ⟨K.convex, hK⟩, fun hK => hK.2⟩
 
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 19
 end -- closes the original EOF section from source line 9
 end -- closes the synthetic per-file scope
@@ -1686,7 +1684,7 @@ noncomputable section
 open Set Metric Filter MeasureTheory
 open scoped Topology Pointwise
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 namespace BodySupport
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1827,7 +1825,7 @@ theorem continuous_convexBody_realMeasure :
     ((continuous_convexBody_measure μ).tendsto K)
 
 end MeasureContinuity
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 22
 end -- closes the original EOF section from source line 11
 end -- closes the synthetic per-file scope
@@ -1851,7 +1849,7 @@ noncomputable section
 open Set MeasureTheory Finset Topology
 open scoped Pointwise BigOperators
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 
 abbrev NonnegativeWeights (n : ℕ) := {t : Fin n → ℝ // ∀ i, 0 ≤ t i}
 
@@ -1984,7 +1982,7 @@ theorem boundedVolumeLocus_subset (n d : ℕ) (C : Set (Space d)) :
   rintro c ⟨K, _, hK⟩
   exact ⟨K, hK⟩
 
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 18
 end -- closes the original EOF section from source line 7
 end -- closes the synthetic per-file scope
@@ -2009,7 +2007,7 @@ noncomputable section
 open Set MeasureTheory Finset Metric Filter Topology
 open scoped Pointwise BigOperators
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 
 theorem continuous_coefficientSum (n d : ℕ) :
     Continuous (fun c : Coefficients n d => ∑ α, c α) := by fun_prop
@@ -2077,7 +2075,7 @@ theorem isClosed_volumeLocus (n d : ℕ) (hd : 0 < d) : IsClosed (VolumeLocus n 
         (boundedVolumeLocus_subset n d _ hnormalized) hspos.le
       simpa only [smul_smul, mul_inv_cancel₀ hs0, one_smul] using hmem
 
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 18
 end -- closes the original EOF section from source line 6
 end -- closes the synthetic per-file scope
@@ -2102,7 +2100,7 @@ noncomputable section
 open Set MeasureTheory Finset Metric
 open scoped Pointwise BigOperators ENNReal
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 
 def droppedCoordinateMap {d : ℕ} (b : AffineBasis (Fin (d + 1)) ℝ (Space d)) :
     Space d →ᵃ[ℝ] Space d := AffineMap.pi (fun i => b.coord i.succ)
@@ -2290,7 +2288,7 @@ theorem explicit_normalization {n d : ℕ} (hd : 0 < d) (K : Fin n → Body d)
           exact (mul_le_of_le_one_right ha.le hc).trans had
       exact ⟨fun j => (abs_le.mp (hbound j)).1, fun j => (abs_le.mp (hbound j)).2⟩
 
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 18
 end -- closes the original EOF section from source line 6
 end -- closes the synthetic per-file scope
@@ -2312,7 +2310,7 @@ noncomputable section
 open scoped BigOperators
 open Finset
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 
 def multiIndexOfDegree {n d : ℕ} (e : Fin n →₀ ℕ) (he : e.degree = d) : MultiIndex n d := by
   have hle : ∀ i, e i ≤ d := by
@@ -2374,7 +2372,7 @@ theorem realizes_of_homogeneous_polynomial {n d : ℕ} (K : Fin n → Body d)
   rw [evaluate_eq_polynomial_eval, coefficientPolynomial_coefficientsOfPolynomial p hp]
   exact hvol t ht
 
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 13
 end -- closes the original EOF section from source line 4
 end -- closes the synthetic per-file scope
@@ -2401,7 +2399,7 @@ nonnegative weights; it does not assume or assert that facet data exist.
 open Set MeasureTheory Module MvPolynomial
 open scoped BigOperators Topology Pointwise
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 
 def PolynomialNonnegativeCoefficients {σ : Type*} (p : MvPolynomial σ ℝ) : Prop :=
   ∀ m, 0 ≤ p.coeff m
@@ -2562,7 +2560,7 @@ theorem HasPositiveVolumePolynomial.exists_realizes {n d : ℕ}
       (fun α => hn (exponent α)), realizes_of_homogeneous_polynomial K p hd ?_⟩
     exact hv
 
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 12
 end -- closes the original EOF section from source line 9
 end -- closes the synthetic per-file scope
@@ -2590,7 +2588,7 @@ noncomputable section
 open Set
 open scoped Pointwise BigOperators
 
-namespace VolumePolynomials.PolytopeFaces
+namespace DiagonalVolumePolynomials.PolytopeFaces
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -2740,7 +2738,7 @@ theorem vectorSpan_exposed_weighted_sum (l : E →L[ℝ] ℝ) (s : Finset ι)
     exact vectorSpan_weighted_sum s (fun i => l.toExposed (A i)) t
       (fun i hi => exposed_nonempty l (hA i hi) (hne i hi)) ht
 
-end VolumePolynomials.PolytopeFaces
+end DiagonalVolumePolynomials.PolytopeFaces
 end -- closes the original EOF section from source line 24
 end -- closes the original EOF section from source line 10
 end -- closes the synthetic per-file scope
@@ -2766,7 +2764,7 @@ noncomputable section
 open Set MeasureTheory MeasureTheory.Measure
 open scoped Pointwise BigOperators
 
-namespace VolumePolynomials.PolytopeGeometry
+namespace DiagonalVolumePolynomials.PolytopeGeometry
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -2868,7 +2866,7 @@ theorem volume_eq_zero_of_empty_interior {C : Set E} (hc : Convex ℝ C)
       (Measure.addHaar_affineSubspace volume _ hspan)
 
 end Volume
-end VolumePolynomials.PolytopeGeometry
+end DiagonalVolumePolynomials.PolytopeGeometry
 end -- closes the original EOF section from source line 21
 end -- closes the original EOF section from source line 9
 end -- closes the synthetic per-file scope
@@ -2895,7 +2893,7 @@ in the eventual polynomiality theorem.
 open Set MeasureTheory Module
 open scoped Pointwise BigOperators
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 open PolytopeGeometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -3006,7 +3004,7 @@ theorem hasPositiveVolumePolynomial_of_centered_case {n : ℕ}
     simpa only [L, translateBody_translate, add_neg_cancel, translateBody_zero] using hback
 
 end Measure
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 8
 end -- closes the original EOF section from source line 5
 end -- closes the synthetic per-file scope
@@ -3033,7 +3031,7 @@ premise of the transfer lemma and must be proved separately.
 open Set Metric Topology
 open scoped Topology BigOperators
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 open PolytopeGeometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -3122,7 +3120,7 @@ theorem exists_nonnegative_realizes_of_all_finiteHulls (n d : ℕ)
     exact closure_minimal hsub (isClosed_tuples_with_nonnegative_volume_polynomial n d)
       (dense_finiteHullBodyTuples (E := Space d) n K)
 
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 9
 end -- closes the original EOF section from source line 6
 end -- closes the synthetic per-file scope
@@ -3144,7 +3142,7 @@ Regenerate with scripts/bundle-polytope-foundation.py. No checked status is impl
 /- UPSTREAM SOURCE: vendor/openai-math/ProjectionVolume/Model.lean -/
 noncomputable section
 
-namespace OAI
+namespace DiagonalOAI
 
 noncomputable section
 
@@ -3190,13 +3188,13 @@ end Paper092
 
 end
 
-end OAI
+end DiagonalOAI
 end
 
 /- UPSTREAM SOURCE: vendor/openai-math/ProjectionVolume/Basic.lean -/
 noncomputable section
 
-namespace OAI
+namespace DiagonalOAI
 
 noncomputable section
 
@@ -3220,13 +3218,13 @@ end Paper092
 
 end
 
-end OAI
+end DiagonalOAI
 end
 
 /- UPSTREAM SOURCE: vendor/openai-math/ProjectionVolume/PolytopeDefinitions.lean -/
 noncomputable section
 
-namespace OAI
+namespace DiagonalOAI
 
 universe uι
 
@@ -3259,13 +3257,13 @@ end Paper092
 
 end
 
-end OAI
+end DiagonalOAI
 end
 
 /- UPSTREAM SOURCE: vendor/openai-math/ProjectionVolume/PolytopeOperations.lean -/
 noncomputable section
 
-namespace OAI
+namespace DiagonalOAI
 
 universe uι uκ
 
@@ -3353,13 +3351,13 @@ end Paper092.HPolytope
 
 end
 
-end OAI
+end DiagonalOAI
 end
 
 /- UPSTREAM SOURCE: vendor/openai-math/ProjectionVolume/FiniteVertices.lean -/
 noncomputable section
 
-namespace OAI
+namespace DiagonalOAI
 
 universe uι
 
@@ -3437,13 +3435,13 @@ theorem halfspaces_are_finite_convex_hull {d : ℕ} {ι : Type uι} [Fintype ι]
   exact ⟨P.finite_extremePoints.toFinset, by simpa using P.eq_convexHull_extremePoints⟩
 end Paper092
 
-end OAI
+end DiagonalOAI
 end
 
 /- UPSTREAM SOURCE: vendor/openai-math/ProjectionVolume/SupportGeometry.lean -/
 noncomputable section
 
-namespace OAI
+namespace DiagonalOAI
 
 universe uE uF uι uH
 
@@ -3617,13 +3615,13 @@ end InnerProduct
 
 end Paper092.SupportGeometry
 
-end OAI
+end DiagonalOAI
 end
 
 /- UPSTREAM SOURCE: vendor/openai-math/ProjectionVolume/PolarRepresentation.lean -/
 noncomputable section
 
-namespace OAI
+namespace DiagonalOAI
 
 open Set MeasureTheory
 open scoped RealInnerProductSpace Pointwise
@@ -3796,7 +3794,7 @@ end Paper092
 
 end
 
-end OAI
+end DiagonalOAI
 end
 end -- closes the original EOF section from source line 24
 end -- closes the synthetic per-file scope
@@ -3821,7 +3819,7 @@ noncomputable section
 open Set
 open scoped RealInnerProductSpace Pointwise
 
-namespace OAI.Paper092
+namespace DiagonalOAI.Paper092
 
 def exposedFace {n : ℕ} (K : Set (Euclidean n)) (u : Euclidean n) : Set (Euclidean n) :=
   (innerSL ℝ u).toExposed K
@@ -4135,11 +4133,11 @@ theorem unit_normal_mem_of_exposed_finrank {u : Euclidean d}
     simpa only [hc1, one_smul] using hc.symm
 
 end HPolytope
-end OAI.Paper092
+end DiagonalOAI.Paper092
 
-namespace VolumePolynomials.PolytopeGeometry
+namespace DiagonalVolumePolynomials.PolytopeGeometry
 
-open OAI.Paper092
+open DiagonalOAI.Paper092
 
 /-- Every positive weighted sum uses only the finite facet-normal directions of
 its unweighted total. The constituent sets may be lower dimensional. -/
@@ -4159,7 +4157,7 @@ theorem positive_sum_facet_normals {d : ℕ} {ι κ : Type*} [Fintype ι] [Finty
     rw [← heq]
     exact hdim
 
-end VolumePolynomials.PolytopeGeometry
+end DiagonalVolumePolynomials.PolytopeGeometry
 end -- closes the original EOF section from source line 19
 end -- closes the original EOF section from source line 16
 end -- closes the synthetic per-file scope
@@ -4184,7 +4182,7 @@ noncomputable section
 open Set
 open scoped RealInnerProductSpace
 
-namespace OAI.Paper092.HPolytope
+namespace DiagonalOAI.Paper092.HPolytope
 
 variable {d : ℕ} {ι : Type*} [Fintype ι] (P : HPolytope d ι)
 
@@ -4344,7 +4342,7 @@ theorem exists_irredundant :
       apply hx (e j)
       exact fun h => hji (e.injective h)
 
-end OAI.Paper092.HPolytope
+end DiagonalOAI.Paper092.HPolytope
 end -- closes the original EOF section from source line 17
 end -- closes the original EOF section from source line 6
 end -- closes the synthetic per-file scope
@@ -4370,9 +4368,9 @@ noncomputable section
 open Set
 open scoped Pointwise RealInnerProductSpace BigOperators
 
-namespace VolumePolynomials.PolytopeGeometry
+namespace DiagonalVolumePolynomials.PolytopeGeometry
 
-open OAI.Paper092
+open DiagonalOAI.Paper092
 
 theorem IsFiniteHull.has_halfspaces {d : ℕ} {C : Set (Euclidean d)}
     (hC : IsFiniteHull C) (hint : (interior C).Nonempty) :
@@ -4482,11 +4480,11 @@ theorem positive_sum_eq_fixed_halfspaces
     apply propext
     simp_rw [support_positive_sum A (fun i => (hA i).isCompact) hne t ht]
 
-end VolumePolynomials.PolytopeGeometry
+end DiagonalVolumePolynomials.PolytopeGeometry
 
-namespace OAI.Paper092.HPolytope
+namespace DiagonalOAI.Paper092.HPolytope
 
-open VolumePolynomials.PolytopeGeometry
+open DiagonalVolumePolynomials.PolytopeGeometry
 
 theorem normal_injective_of_essential {d : ℕ} {ι : Type*} [Fintype ι]
     (P : HPolytope d ι) (he : ∀ i, P.IsEssential i) : Function.Injective P.normal := by
@@ -4503,7 +4501,7 @@ theorem normal_injective_of_essential {d : ℕ} {ι : Type*} [Fintype ι]
     change P.offset i = P.offset j
     rw [P.offset_eq_support i hnei, P.offset_eq_support j hnej, hij]
 
-end OAI.Paper092.HPolytope
+end DiagonalOAI.Paper092.HPolytope
 end -- closes the original EOF section from source line 18
 end -- closes the original EOF section from source line 6
 end -- closes the synthetic per-file scope
@@ -4528,7 +4526,7 @@ needed, and no change of measure is left as an unproved hypothesis.
 noncomputable section
 open Set MeasureTheory MeasureTheory.Measure Module
 
-namespace VolumePolynomials.LinearFrame
+namespace DiagonalVolumePolynomials.LinearFrame
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -4636,7 +4634,7 @@ theorem realVolume_eq_factor_mul_image (T : E ≃L[ℝ] F) (S : Set E) :
     simpa only [ENNReal.coe_toReal, measureReal_def] using h
 
 end Measure
-end VolumePolynomials.LinearFrame
+end DiagonalVolumePolynomials.LinearFrame
 end -- closes the original EOF section from source line 22
 end -- closes the original EOF section from source line 10
 end -- closes the synthetic per-file scope
@@ -4662,9 +4660,9 @@ noncomputable section
 open Set Module
 open scoped Pointwise RealInnerProductSpace BigOperators
 
-namespace VolumePolynomials.PolytopeGeometry
+namespace DiagonalVolumePolynomials.PolytopeGeometry
 
-open OAI.Paper092
+open DiagonalOAI.Paper092
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -4791,7 +4789,7 @@ theorem exists_fixedFacets [FiniteDimensional ℝ E]
           ContinuousLinearEquiv.coe_coe,
           ContinuousLinearEquiv.apply_symm_apply, innerSL_apply_apply, hheight] using hstrict j hji
 
-end VolumePolynomials.PolytopeGeometry
+end DiagonalVolumePolynomials.PolytopeGeometry
 end -- closes the original EOF section from source line 18
 end -- closes the original EOF section from source line 6
 end -- closes the synthetic per-file scope
@@ -4817,7 +4815,7 @@ noncomputable section
 open Set MeasureTheory
 open scoped Pointwise ENNReal
 
-namespace VolumePolynomials.PlanarExtrusion
+namespace DiagonalVolumePolynomials.PlanarExtrusion
 
 variable {E : Type*} [NormedAddCommGroup E]
 
@@ -4960,7 +4958,7 @@ theorem area_add_horizontal {C : Set (ℝ × ℝ)}
     volume.real (C + horizontal t) = volume.real C + t * volume.real (projection C) :=
   realVolume_add_horizontal hC hc ht
 
-end VolumePolynomials.PlanarExtrusion
+end DiagonalVolumePolynomials.PlanarExtrusion
 end -- closes the original EOF section from source line 23
 end -- closes the original EOF section from source line 11
 end -- closes the synthetic per-file scope
@@ -4985,7 +4983,7 @@ noncomputable section
 open Set MeasureTheory
 open scoped Pointwise
 
-namespace VolumePolynomials.ProductExtrusion
+namespace DiagonalVolumePolynomials.ProductExtrusion
 
 open PlanarExtrusion
 
@@ -5127,7 +5125,7 @@ theorem realVolume_add_centered_segment
   simpa only [one_mul, measureReal_def] using
     realVolume_add_origin_segment T hT hC hc hv (by norm_num : (0 : ℝ) ≤ 1)
 
-end VolumePolynomials.ProductExtrusion
+end DiagonalVolumePolynomials.ProductExtrusion
 end -- closes the original EOF section from source line 19
 end -- closes the original EOF section from source line 8
 end -- closes the synthetic per-file scope
@@ -5152,7 +5150,7 @@ noncomputable section
 open Set MeasureTheory MeasureTheory.Measure Module
 open scoped Pointwise ENNReal
 
-namespace VolumePolynomials.PyramidVolume
+namespace DiagonalVolumePolynomials.PyramidVolume
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -5386,7 +5384,7 @@ theorem frame_pyramid_constant_pos
     · positivity
 
 end Measure
-end VolumePolynomials.PyramidVolume
+end DiagonalVolumePolynomials.PyramidVolume
 end -- closes the original EOF section from source line 24
 end -- closes the original EOF section from source line 13
 end -- closes the synthetic per-file scope
@@ -5413,7 +5411,7 @@ noncomputable section
 open Set MeasureTheory MeasureTheory.Measure
 open scoped Pointwise BigOperators
 
-namespace VolumePolynomials.HalfspacePyramids
+namespace DiagonalVolumePolynomials.HalfspacePyramids
 
 open PyramidVolume
 
@@ -5571,7 +5569,7 @@ theorem realVolume_body_eq_sum_radialHull
       (fun i _ => (radialHull_compact (face_compact l hC i)).measure_ne_top)
 
 end Measure
-end VolumePolynomials.HalfspacePyramids
+end DiagonalVolumePolynomials.HalfspacePyramids
 end -- closes the original EOF section from source line 20
 end -- closes the original EOF section from source line 7
 end -- closes the synthetic per-file scope
@@ -5597,9 +5595,9 @@ noncomputable section
 open Set MeasureTheory Module
 open scoped Pointwise BigOperators
 
-namespace VolumePolynomials.PolytopeGeometry
+namespace DiagonalVolumePolynomials.PolytopeGeometry
 
-open OAI.Paper092
+open DiagonalOAI.Paper092
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -5776,7 +5774,7 @@ theorem image_exposed_positive_sum {ι : Type*} [Fintype ι]
     rfl
 
 end KernelBody
-end VolumePolynomials.PolytopeGeometry
+end DiagonalVolumePolynomials.PolytopeGeometry
 end -- closes the original EOF section from source line 20
 end -- closes the original EOF section from source line 8
 end -- closes the synthetic per-file scope
@@ -5802,9 +5800,9 @@ noncomputable section
 open Set MeasureTheory MeasureTheory.Measure Module
 open scoped Pointwise BigOperators
 
-namespace VolumePolynomials.PolytopeGeometry
+namespace DiagonalVolumePolynomials.PolytopeGeometry
 
-open OAI.Paper092
+open DiagonalOAI.Paper092
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasureSpace E] [BorelSpace E]
@@ -5945,7 +5943,7 @@ theorem exists_centeredDecomposition [Nontrivial E] {n : ℕ}
       volume_identity := fun t ht => D.volume_decomposition K h0 hint v hv t ht
     }⟩
 
-end VolumePolynomials.PolytopeGeometry
+end DiagonalVolumePolynomials.PolytopeGeometry
 end -- closes the original EOF section from source line 17
 end -- closes the original EOF section from source line 5
 end -- closes the synthetic per-file scope
@@ -5971,7 +5969,7 @@ compact convex bodies. Degenerate bodies and zero weights are included.
 open Set MeasureTheory Module
 open scoped Pointwise BigOperators
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 open PolytopeGeometry
 
 theorem finiteHull_hasPositiveVolumePolynomial
@@ -6058,7 +6056,7 @@ theorem volumeLocus_coefficients_nonnegative {n d : ℕ} {c : Coefficients n d}
   | obtain ⟨K, hK⟩ := hc
     exact hK.coefficients_nonnegative
 
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 9
 end -- closes the original EOF section from source line 6
 end -- closes the synthetic per-file scope
@@ -6084,7 +6082,7 @@ polynomial theorem for every specified additive Haar measure.
 open Set MeasureTheory Module MvPolynomial
 open scoped BigOperators Pointwise
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 
 theorem polynomialNonnegativeCoefficients_coefficientPolynomial {n d : ℕ}
     {c : Coefficients n d} (hc : ∀ α, 0 ≤ c α) :
@@ -6231,7 +6229,7 @@ theorem volumePolynomial_translate {n : ℕ} (K : Fin n → ConvexBody E) (v : F
     simp only [measureReal_def, measure_vadd]
 
 end Generic
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 10
 end -- closes the original EOF section from source line 8
 end -- closes the synthetic per-file scope
@@ -6257,7 +6255,7 @@ It is not an abstract functional supplied with assumed mixed-volume laws.
 open Set MeasureTheory Module MvPolynomial
 open scoped BigOperators Pointwise
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 
 def squarefreeExponent (d : ℕ) : Fin d →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm (fun _ => 1)
@@ -6396,7 +6394,7 @@ theorem mixedVolume_common_smul {d : ℕ} (K : Fin d → ConvexBody E)
     ring
 
 end Generic
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 10
 end -- closes the original EOF section from source line 8
 end -- closes the synthetic per-file scope
@@ -6422,7 +6420,7 @@ noncomputable section
 open Set Filter MeasureTheory Module MvPolynomial
 open scoped BigOperators Pointwise Topology
 
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 
 def firstVariableCoefficient {n : ℕ} (p : MvPolynomial (Fin (n + 1)) ℝ) :
     MvPolynomial (Fin n) ℝ := (MvPolynomial.finSuccEquiv ℝ n p).coeff 1
@@ -6500,7 +6498,7 @@ theorem eval_firstVariableCoefficient_eq_of_volume_derivative {n : ℕ}
     exact tendsto_nhds_unique h₁ h₂
 
 end Volume
-end VolumePolynomials
+end DiagonalVolumePolynomials
 end -- closes the original EOF section from source line 20
 end -- closes the original EOF section from source line 8
 end -- closes the synthetic per-file scope
@@ -6526,7 +6524,7 @@ noncomputable section
 open Set Filter
 open scoped Pointwise Topology BigOperators
 
-namespace VolumePolynomials.PolytopeRadialGeometry
+namespace DiagonalVolumePolynomials.PolytopeRadialGeometry
 
 open HalfspacePyramids
 
@@ -6654,7 +6652,7 @@ theorem exists_uniform_normal_bound
       _ ≤ (∑ j, ‖l j‖) * R := mul_le_mul_of_nonneg_right hnorm hR.le
       _ = _ := mul_comm _ _
 
-end VolumePolynomials.PolytopeRadialGeometry
+end DiagonalVolumePolynomials.PolytopeRadialGeometry
 end -- closes the original EOF section from source line 20
 end -- closes the original EOF section from source line 8
 end -- closes the synthetic per-file scope
@@ -6679,7 +6677,7 @@ noncomputable section
 open Set MeasureTheory Module
 open scoped Pointwise
 
-namespace VolumePolynomials.FacetAlmostEverywhere
+namespace DiagonalVolumePolynomials.FacetAlmostEverywhere
 
 open HalfspacePyramids LinearFrame
 
@@ -6803,7 +6801,7 @@ theorem ae_strict_other_facets
     exact lt_of_le_of_ne (hy j) (hyne j hji)
 
 end FiniteDimensional
-end VolumePolynomials.FacetAlmostEverywhere
+end DiagonalVolumePolynomials.FacetAlmostEverywhere
 end -- closes the original EOF section from source line 19
 end -- closes the original EOF section from source line 8
 end -- closes the synthetic per-file scope
@@ -6826,7 +6824,7 @@ noncomputable section
 open Set MeasureTheory Module
 open scoped ENNReal Pointwise
 
-namespace VolumePolynomials.ClippedConeVolume
+namespace DiagonalVolumePolynomials.ClippedConeVolume
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -6935,7 +6933,7 @@ theorem volume_clippedCone {R : ℝ} {A : Set E} (hA : IsCompact A)
       _ = _ := lintegral_lintegral_swap (measurable_radialWeight _ hK.measurableSet).aemeasurable
 
 end Measure
-end VolumePolynomials.ClippedConeVolume
+end DiagonalVolumePolynomials.ClippedConeVolume
 end -- closes the original EOF section from source line 15
 end -- closes the original EOF section from source line 6
 end -- closes the synthetic per-file scope
@@ -6959,7 +6957,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped Topology
 
-namespace VolumePolynomials.ConeDerivative
+namespace DiagonalVolumePolynomials.ConeDerivative
 
 theorem radialPower_hasDerivAt (k : ℕ) (c : ℝ) :
     HasDerivAt (fun t : ℝ => (1 + t * c) ^ (k + 1) / ((k + 1 : ℕ) : ℝ)) c 0 := by
@@ -7026,7 +7024,7 @@ theorem tendsto_integral_difference_quotient
     filter_upwards [hF] with t ht
     rw [integral_div, integral_sub ht hF0]
 
-end VolumePolynomials.ConeDerivative
+end DiagonalVolumePolynomials.ConeDerivative
 end -- closes the original EOF section from source line 20
 end -- closes the original EOF section from source line 10
 end -- closes the synthetic per-file scope
@@ -7050,7 +7048,7 @@ noncomputable section
 open Set MeasureTheory Module
 open scoped ENNReal Topology
 
-namespace VolumePolynomials.ClippedConeVolume
+namespace DiagonalVolumePolynomials.ClippedConeVolume
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -7196,7 +7194,7 @@ theorem realVolume_clippedCone {R : ℝ} (hR : 0 ≤ R) {A : Set E} (hA : IsComp
       (Filter.Eventually.of_forall fun x => lintegral_radialWeight_lt_top _ hR K x)).symm
 
 end Measurable
-end VolumePolynomials.ClippedConeVolume
+end DiagonalVolumePolynomials.ClippedConeVolume
 end -- closes the original EOF section from source line 16
 end -- closes the original EOF section from source line 6
 end -- closes the synthetic per-file scope
@@ -7220,7 +7218,7 @@ noncomputable section
 open Set MeasureTheory Module
 open scoped Pointwise BigOperators
 
-namespace VolumePolynomials.RadialSectorDecomposition
+namespace DiagonalVolumePolynomials.RadialSectorDecomposition
 
 open HalfspacePyramids LinearFrame FacetAlmostEverywhere ClippedConeVolume
 
@@ -7401,10 +7399,8 @@ theorem image_sector_intersection_frame
     exact Set.inter_comm _ _
 
 end Frame
-end VolumePolynomials.RadialSectorDecomposition
+end DiagonalVolumePolynomials.RadialSectorDecomposition
 end -- closes the original EOF section from source line 16
 end -- closes the original EOF section from source line 6
 end -- closes the synthetic per-file scope
 /- END SOURCE: volume_polynomials/radial_sector_decomposition.lean -/
-
-end DiagonalUpdate

@@ -756,7 +756,6 @@ theorem rational_polytope_reconstruction (n d : ℕ) (hd : 0 < d)
 end PalomarVolumePolynomials
 end
 end
-namespace DiagonalUpdate
 /-! # Volume polynomials and the Heine–Shephard problem
 
 A homogeneous real polynomial is a volume polynomial if it is the volume of a
@@ -769,7 +768,7 @@ returned by the executable enumerator.
 noncomputable section
 open Set MeasureTheory Finset Filter
 open scoped Pointwise BigOperators ENNReal Topology
-namespace VolumePolynomials
+namespace DiagonalVolumePolynomials
 /-- The Euclidean coordinate space of dimension d. -/
 abbrev Space (d : ℕ) := Fin d → ℝ
 /-- A nonempty compact convex set in the coordinate space. -/
@@ -803,7 +802,7 @@ def VolumeLocus (n d : ℕ) : Set (Coefficients n d) := {c | ∃ K, Realizes K c
 /-- The coefficients of the homogeneous monomials. -/
 def coefficientsOfPolynomial {n d : ℕ} (p : MvPolynomial (Fin n) ℝ) : Coefficients n d :=
   fun α => p.coeff (exponent α)
-end VolumePolynomials
+end DiagonalVolumePolynomials
 namespace Diagonal.Separation
 variable {ι : Type*} [Fintype ι]
 /-- The sum of weights times the squares of the mixed entries. -/
@@ -831,7 +830,7 @@ noncomputable def best (h ℓ : ι → ℝ) (S : Set (ι → ℝ)) : ℝ :=
   sSup (ratio h ℓ '' S)
 end Diagonal.GridBounds
 namespace Diagonal.Geometry.RationalTests
-open _root_.DiagonalUpdate.VolumePolynomials
+open DiagonalVolumePolynomials
 /-- Exponent vectors indexing the mixed volumes. -/
 abbrev Labels (n d : ℕ) := MultiIndex n d
 
@@ -844,7 +843,7 @@ The recognition theorem constrains its output in positive degree with at least o
 def enumerate (n d : ℕ) (k : ℕ) : Option (Descriptor n d) := by sorry
 end Diagonal.Geometry.RationalTests
 namespace Diagonal.Geometry
-open _root_.DiagonalUpdate.VolumePolynomials
+open DiagonalVolumePolynomials
 open Diagonal.Separation (energy)
 /-- The multinomial coefficient that converts a mixed entry to an ordinary coefficient. -/
 def multiplicity {n d : ℕ} (α : MultiIndex n d) : ℕ :=
@@ -987,4 +986,3 @@ end Diagonal.Geometry
 end
 end
 
-end DiagonalUpdate
