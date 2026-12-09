@@ -208,7 +208,7 @@ abbrev Descriptor (n d : ℕ) := Finset (Labels n d) × (Labels n d → ℚ) × 
 
 /-- The executable rational test enumerator, supplied in the Solution and compared as a definition.
 It decodes a descriptor and accepts it only if its finite rational certificate bounds the sharp constant.
-The recognition theorem constrains its output for every homogeneous polynomial and every exponent. -/
+The recognition theorem constrains its output in positive degree with at least one variable, for every homogeneous polynomial and every exponent. -/
 def enumerate (n d : ℕ) (k : ℕ) : Option (Descriptor n d) := by sorry
 end Diagonal.Geometry.RationalTests
 namespace Diagonal.Geometry

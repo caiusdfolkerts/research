@@ -23,3 +23,7 @@ Here's a guide to help you navigate this repo! The table below lists the Lean4 d
 | Theorem 1, attainment and sufficiency of the full numerator | `sharpConstant_attained`, `mixedLocus_iff_full_sharp` |
 | Theorem 1, finite-grid bounds and convergence | `geometric_grid_bracket`, `geometric_grid_limits`, `realizes_iff_upper_grid_tests` |
 | Enumerable rational characterization, including degree zero and zero variables | `polynomial_iff` |
+
+For positive degree and at least one variable, recognition uses nonnegative mixed entries and the enumerated rational quadratic inequalities. In degree zero the polynomial must equal 1. In positive degree with zero variables it must equal 0.
+
+The grid theorems bound the sharp constants using geometric mixed volumes of lattice polytopes and prove convergence. The executable rational enumerator has its own compared recognition theorem. The paper also describes an exact rational calculation of the finite grid bounds. The comparison does not identify the output of an exact rational grid evaluator with those geometric bounds.

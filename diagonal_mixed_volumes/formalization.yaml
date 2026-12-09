@@ -2,7 +2,7 @@ version: v0.4
 project:
   name: Volume polynomials and the Heine–Shephard problem
   description: >-
-    A homogeneous polynomial is the volume polynomial of compact convex sets
+    In positive degree with at least one variable, a homogeneous polynomial is the volume polynomial of compact convex sets
     exactly when its mixed entries are nonnegative and satisfy an explicitly
     enumerable family of rational quadratic inequalities. The sharp diagonal
     constants are attained on the normalized mixed-volume locus. Finite lattice
@@ -25,16 +25,23 @@ sources:
     type: paper
     relationship: formalizes
     location: paper.pdf
-  - title: Standalone diagonal mixed volumes Lean development
-    type: other
-    relationship: adapts
-    url: https://github.com/caiusdfolkerts/research/tree/11beff3470b779931dd29e9087edd156ad136fd5/diagonal_mixed_volumes
-    notes: The proof development is pinned here. Module boundaries were restored for the Palomar package.
+related_formalizations:
+  - title: Standalone Lean development
+    relationship: repackages
+    id: https://github.com/caiusdfolkerts/research/tree/11beff3470b779931dd29e9087edd156ad136fd5/diagonal_mixed_volumes
+    note: Substantive Lean proofs repackaged into modules for Comparator.
   - title: Earlier combined volume-polynomials formalization
-    type: other
-    relationship: background
-    url: https://palomar-registry.org/entry?id=PALOMAR-2026-11-20-000005
-    notes: This submission concerns the standalone diagonal characterization and its finite grid estimates.
+    relationship: other
+    id: https://palomar-registry.org/entry?id=PALOMAR-2026-11-20-000005
+    note: Earlier combined proof development and registry comparison layer from which the standalone package was prepared.
+  - title: Tau Ceti affine normalization
+    relationship: other
+    id: https://github.com/caiusdfolkerts/research/tree/11beff3470b779931dd29e9087edd156ad136fd5/diagonal_mixed_volumes/reading/tau_ceti
+    note: Bundled affine normalization, affine basis, and measure lemmas used in the geometric bounds.
+  - title: OpenAI math, ProjectionVolume
+    relationship: other
+    id: https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a
+    note: Polytope foundations and facet geometry adapted for the geometric grid bounds.
 automation:
   methods:
     - method: agent
@@ -50,7 +57,7 @@ status:
   scope: >-
     The sharp and enumerable rational characterizations, attainment, the
     full-numerator criterion, the finite grid bracket and limit, and
-    completeness of the upper grid tests.
+    completeness of the upper grid tests. In degree zero the realizable locus consists of the constant 1. In positive degree with zero variables it consists of the zero polynomial.
 limitations:
   notes: >-
     This submission excludes the separately published nonsemialgebraicity
