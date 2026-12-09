@@ -46,6 +46,12 @@ automation:
   methods:
     - method: agent
       tool_setup: >-
+        The author's note on page 12 of the paper reports that AI assistance
+        was used in developing the mathematical proofs and preparing the
+        manuscript. The note does not identify the tools used for that work
+        or specify how it was divided between the author and the tools.
+    - method: agent
+      tool_setup: >-
         OpenAI Codex prepared the independently stated Challenge and packaged
         the existing proofs for Comparator. The pinned repository contains the
         substantive Lean development. The project materials inspected for this
