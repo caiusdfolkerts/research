@@ -17,7 +17,7 @@ The declarations are in the namespace `ProjectiveRigidity`. Start with [Main.lea
 | Theorem 1.2 | [`theorem_1_2`](source/Rigidity/Main.lean) | Both the orbit and component statements for every $d\ge 3$. |
 | Dimension four | [`component_nullity_ten`](source/Rigidity/Main.lean) | Generic nullity ten on each real irreducible component. |
 
-[System.lean](source/Rigidity/System.lean) defines the motion space using the vertex velocities and the unit-normal velocities of (1.1)–(1.3). [Statements.lean](source/Rigidity/Statements.lean) defines convex realisations and admissible images. [Components.lean](source/Rigidity/Components.lean) defines the real algebraic closure, its components and the principal open sets used for genericity.
+[System.lean](source/Rigidity/System.lean) defines the motion space using the vertex velocities and the unit-normal velocities of system (1.1). [Statements.lean](source/Rigidity/Statements.lean) defines convex realisations and admissible images. [Components.lean](source/Rigidity/Components.lean) defines the real algebraic closure, its components and the principal open sets used for genericity.
 
 The more explicit results work with arbitrary finite label types.
 
@@ -45,11 +45,11 @@ lake build
 
 The default build includes [verification/check.lean](source/verification/check.lean). It checks the expanded statements, prints the axioms of the main results, and rejects any dependency of a local library declaration on an axiom other than `propext`, `Classical.choice` and `Quot.sound`.
 
-The [verification notes](VERIFICATION.md) give the commands for exporting the main proofs and replaying them with Lean and Lean4Lean. The [paper](paper.pdf) is included in this package.
+The [verification notes](VERIFICATION.md) give the commands for exporting the main proofs and replaying them with Lean and Lean4Lean. The [paper](paper.pdf) is the revised preprint ([Zenodo version 2](https://doi.org/10.5281/zenodo.25211463)).
 
 ## Further correspondence with the paper
 
-The following files also formalise individual ingredients of the manuscript's argument. Some lemmas take local geometric or algebraic hypotheses. The proofs of the two main results above start from the stated convex realisation assumptions.
+The following table uses the numbering of the [original preprint](https://doi.org/10.5281/zenodo.25210854) to identify individual ingredients of the manuscript's argument. The main theorem numbers above are unchanged in version 2. Some lemmas take local geometric or algebraic hypotheses. The proofs of the two main results above start from the stated convex realisation assumptions.
 
 | Paper | Lean declaration | Scope |
 |---|---|---|
