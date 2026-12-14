@@ -2,9 +2,7 @@
 
 [![All projects verified](https://github.com/caiusdfolkerts/research/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/caiusdfolkerts/research/actions/workflows/lean.yml)
 
-**Updates:**
-
-My formalizations of the minimum-vertex questions for nonrational four-polytopes were recently merged into Google DeepMind’s Formal Conjectures project. [Pull request #9564](https://github.com/google-deepmind/formal-conjectures/pull/9564)
+**Updates:** My formalizations of the minimum-vertex questions for nonrational four-polytopes were recently merged into Google DeepMind’s Formal Conjectures project. [Pull request #9564](https://github.com/google-deepmind/formal-conjectures/pull/9564)
 
 My paper *A counterexample to Smilansky’s conjecture* was also cited by Guillermo Pineda-Villavicencio in his paper *Indecomposable polytopes with decomposable faces*. See [§1.1 of the preprint](https://arxiv.org/html/2612.14887v1#S1.SS1).
 
