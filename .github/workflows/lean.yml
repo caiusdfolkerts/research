@@ -19,6 +19,7 @@ on:
       - Lean mixed_volume_shape_forcing
       - Lean nonrat
       - Lean polymatroidal_ideals
+      - Lean projective_generic_rigidity
       - Lean projection_areas
       - Lean rank_three_projection_volumes
       - Lean singular_vector_spans

@@ -1,0 +1,25 @@
+name: Lean projective_generic_rigidity
+
+on:
+  push:
+    paths:
+      - 'projective_generic_rigidity/**'
+      - '!projective_generic_rigidity/**/*.md'
+      - '!projective_generic_rigidity/**/*.pdf'
+      - '.github/workflows/build-project.yml'
+      - '.github/workflows/project-projective_generic_rigidity.yml'
+  pull_request:
+    paths:
+      - 'projective_generic_rigidity/**'
+      - '!projective_generic_rigidity/**/*.md'
+      - '!projective_generic_rigidity/**/*.pdf'
+      - '.github/workflows/build-project.yml'
+      - '.github/workflows/project-projective_generic_rigidity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    uses: ./.github/workflows/build-project.yml
+    with:
+      project: projective_generic_rigidity
