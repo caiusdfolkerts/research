@@ -12,7 +12,7 @@ Most formalisations have been verified independently via the Palomar registry, i
 
 If you find any improvements, please raise an issue or contact me at [caiusfolkerts@gmail.com](mailto:caiusfolkerts@gmail.com).
 
-## Updates
+**Updates:**
 
 My formalizations of the minimum-vertex questions for nonrational four-polytopes were recently merged into Google DeepMind’s Formal Conjectures project. [Pull request #9564](https://github.com/google-deepmind/formal-conjectures/pull/9564)
 
