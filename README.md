@@ -12,7 +12,11 @@ Most formalisations have been verified independently via the Palomar registry, i
 
 If you find any improvements, please raise an issue or contact me at [caiusfolkerts@gmail.com](mailto:caiusfolkerts@gmail.com).
 
-You'll need to install Elan and Git to run the verification.
+## Updates
+
+My formalizations of the minimum-vertex questions for nonrational four-polytopes were recently merged into Google DeepMind’s Formal Conjectures project. [Pull request #9564](https://github.com/google-deepmind/formal-conjectures/pull/9564)
+
+My paper *A counterexample to Smilansky’s conjecture* was also cited by Guillermo Pineda-Villavicencio in his paper *Indecomposable polytopes with decomposable faces*. See [§1.1 of the preprint](https://arxiv.org/html/2612.14887v1#S1.SS1).
 
 | Project | Build | Result |
 | --- | --- | --- |
@@ -43,8 +47,3 @@ You'll need to install Elan and Git to run the verification.
 | [`nonrat`](nonrat/) | [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-nonrat.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-nonrat.yml) | We construct a nonrational four-polytope with fifteen vertices whose face lattice is realizable over a real subfield exactly when it contains $\sqrt{5}$. |
 | [`wishart`](wishart/) | [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-wishart.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-wishart.yml) | We prove the Wishart analogue of the Gaussian product inequality conjectured by Genest, Ouimet and Richards for arbitrarily many disjoint principal minors. |
 | [`projective_generic_rigidity`](projective_generic_rigidity/) | [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-projective_generic_rigidity.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-projective_generic_rigidity.yml) | We prove that every convex polytope of dimension at least three has an infinitesimally rigid realisation arbitrarily close to the original polytope in its projective orbit. |
-
-## Updates
-
-- **December 10, 2026** — [Formal Conjectures PR #9564](https://github.com/google-deepmind/formal-conjectures/pull/9564) added my Lean formalisation of Firsching’s question on the minimum number of vertices of a nonrational four-polytope. The entry records my [15-vertex construction](nonrat/) as an upper bound.
-- **December 9, 2026** — Guillermo Pineda-Villavicencio cites my [cubical counterexample to Smilansky’s conjecture](cubical_indecomposability/) in §1.1 of [*Indecomposable polytopes with decomposable faces*](https://arxiv.org/html/2612.14887v1#S1.SS1).
