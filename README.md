@@ -2,6 +2,10 @@
 
 [![All projects verified](https://github.com/caiusdfolkerts/research/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/caiusdfolkerts/research/actions/workflows/lean.yml)
 
+**Updates:** My formalizations of the minimum-vertex questions for nonrational four-polytopes were recently merged into Google DeepMind’s Formal Conjectures project. [Pull request #9564](https://github.com/google-deepmind/formal-conjectures/pull/9564)
+
+My paper *A counterexample to Smilansky’s conjecture* was also cited by Guillermo Pineda-Villavicencio in his paper *Indecomposable polytopes with decomposable faces*. See [§1.1 of the preprint](https://arxiv.org/html/2612.14887v1#S1.SS1).
+
 This repo is home to the Lean formalisations for all my mathematics research. I've written 27 papers with Lean formalisations, mostly in convex geometry, representation theory, and commutative algebra. Some of the results: I've resolved the [Heine–Shephard problem](diagonal_mixed_volumes/), studied since the 1930s; I've also proved [Jockusch's 1993 cubical lower bound conjecture](cubical_lower_bound/), the [Hivert–Thiéry conjecture](deformed_coinvariants/) and found a counterexample to [Smilansky's conjecture](cubical_indecomposability/) (recently cited by Pineda-Villavicencio [here](https://arxiv.org/html/2612.14887v1#S1.SS1)). 
 
 Descriptions of the papers and their corresponding formalisations are listed in the table below. I've also included an index that links all verified statements to their corresponding Lean4 declarations.
@@ -11,12 +15,6 @@ Each project builds independently with Github actions. If the badge is green, th
 Most formalisations have been verified independently via the Palomar registry, including comparator and editorial checks.  
 
 If you find any improvements, please raise an issue or contact me at [caiusfolkerts@gmail.com](mailto:caiusfolkerts@gmail.com).
-
-**Updates:**
-
-My formalizations of the minimum-vertex questions for nonrational four-polytopes were recently merged into Google DeepMind’s Formal Conjectures project. [Pull request #9564](https://github.com/google-deepmind/formal-conjectures/pull/9564)
-
-My paper *A counterexample to Smilansky’s conjecture* was also cited by Guillermo Pineda-Villavicencio in his paper *Indecomposable polytopes with decomposable faces*. See [§1.1 of the preprint](https://arxiv.org/html/2612.14887v1#S1.SS1).
 
 | Project | Build | Result |
 | --- | --- | --- |
