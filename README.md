@@ -2,7 +2,7 @@
 
 [![All projects verified](https://github.com/caiusdfolkerts/research/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/caiusdfolkerts/research/actions/workflows/lean.yml)
 
-This repo is home to the Lean formalisations for all my mathematics research. I've written 27 papers with Lean formalisations, mostly in convex geometry, representation theory, and commutative algebra. Some of the results: I've resolved the [Heine–Shephard problem](diagonal_mixed_volumes/), studied since the 1930s; I've also proved [Jockusch's 1993 cubical lower bound conjecture](cubical_lower_bound/), the [Hivert–Thiéry conjecture](deformed_coinvariants/) and found a counterexample to [Smilansky's conjecture](cubical_indecomposability/).
+This repo is home to the Lean formalisations for all my mathematics research. I've written 27 papers with Lean formalisations, mostly in convex geometry, representation theory, and commutative algebra. Some of the results: I've resolved the [Heine–Shephard problem](diagonal_mixed_volumes/), studied since the 1930s; I've also proved [Jockusch's 1993 cubical lower bound conjecture](cubical_lower_bound/), the [Hivert–Thiéry conjecture](deformed_coinvariants/) and found a counterexample to [Smilansky's conjecture](cubical_indecomposability/) (recently cited by Pineda-Villavicencio [here](https://arxiv.org/html/2612.14887v1#S1.SS1)). 
 
 Descriptions of the papers and their corresponding formalisations are listed in the table below. I've also included an index that links all verified statements to their corresponding Lean4 declarations.
 
