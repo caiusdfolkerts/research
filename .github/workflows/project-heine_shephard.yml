@@ -1,0 +1,46 @@
+name: Lean heine_shephard
+
+on:
+  push:
+    paths:
+      - 'heine_shephard/**'
+      - 'diagonal_mixed_volumes/**'
+      - 'volume_polynomials/**'
+      - '.github/scripts/heine_shephard_pages.py'
+      - '.github/workflows/build-project.yml'
+      - '.github/workflows/project-heine_shephard.yml'
+  pull_request:
+    paths:
+      - 'heine_shephard/**'
+      - 'diagonal_mixed_volumes/**'
+      - 'volume_polynomials/**'
+      - '.github/scripts/heine_shephard_pages.py'
+      - '.github/workflows/build-project.yml'
+      - '.github/workflows/project-heine_shephard.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sources:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts
+            heine_shephard
+            diagonal_mixed_volumes
+            volume_polynomials
+      - name: Check both historical URLs against the project
+        run: python3 .github/scripts/heine_shephard_pages.py
+      - name: Check the paper, source hashes, statement coverage and pinned dependencies
+        working-directory: heine_shephard
+        run: python3 scripts/preflight.py --release --owners verification/evidence/modules.txt
+  build:
+    needs: sources
+    uses: ./.github/workflows/build-project.yml
+    with:
+      project: heine_shephard

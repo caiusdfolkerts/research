@@ -1,0 +1,54 @@
+name = "volume_polynomials"
+version = "0.1.0"
+defaultTargets = ["proof", "verification"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-Ddebug.skipKernelTC=false"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "proof"
+srcDir = "source"
+roots = ["HeineShephard"]
+
+[[lean_lib]]
+name = "Challenge"
+srcDir = "source"
+
+[[lean_lib]]
+name = "Solution"
+srcDir = "source"
+
+[[lean_lib]]
+name = "matrix_mortality"
+srcDir = "source"
+globs = ["matrix_mortality.+"]
+
+[[lean_lib]]
+name = "mixed_volume"
+srcDir = "source"
+globs = ["mixed_volume.+"]
+
+[[lean_lib]]
+name = "PaperLib"
+srcDir = "source"
+globs = ["PaperLib.+"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "TauCeti"
+srcDir = "source"
+globs = ["TauCeti.+"]
+leanOptions = { weak.linter.mathlibStandardSet = true, weak.linter.unusedVariables.analyzeTactics = true, weak.linter.style.longFile = 1500, weak.linter.style.longFileDefValue = 1500, weak.linter.style.header = true, warningAsError = true }
+
+[[lean_lib]]
+name = "VolumePolynomials"
+srcDir = "source"
+globs = ["VolumePolynomials.+"]
+
+[[lean_lib]]
+name = "verification"
+srcDir = "source"
+roots = ["verification.Assertions", "verification.Examples"]

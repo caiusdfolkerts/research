@@ -1,0 +1,63 @@
+Extract from the fresh Lake builds in the source layout
+
+✔ [21540/21639] Built verification.Examples (1.4s)
+✔ [21635/21639] Built Solution (3.4s)
+ℹ [21637/21639] Built verification.Assertions (2.2s)
+Build completed successfully (21639 jobs).
+real	4m53.479s
+DEFAULT_OK
+
+⚠ [21635/21637] Built Challenge (3.2s)
+warning: source/Challenge.lean:134:8: declaration uses `sorry`
+warning: source/Challenge.lean:138:8: declaration uses `sorry`
+warning: source/Challenge.lean:142:8: declaration uses `sorry`
+warning: source/Challenge.lean:149:8: declaration uses `sorry`
+warning: source/Challenge.lean:153:8: declaration uses `sorry`
+warning: source/Challenge.lean:158:8: declaration uses `sorry`
+warning: source/Challenge.lean:163:8: declaration uses `sorry`
+warning: source/Challenge.lean:319:8: declaration uses `sorry`
+warning: source/Challenge.lean:323:8: declaration uses `sorry`
+warning: source/Challenge.lean:329:8: declaration uses `sorry`
+warning: source/Challenge.lean:335:8: declaration uses `sorry`
+warning: source/Challenge.lean:340:8: declaration uses `sorry`
+warning: source/Challenge.lean:347:8: declaration uses `sorry`
+warning: source/Challenge.lean:384:8: declaration uses `sorry`
+warning: source/Challenge.lean:392:8: declaration uses `sorry`
+warning: source/Challenge.lean:396:8: declaration uses `sorry`
+warning: source/Challenge.lean:515:8: declaration uses `sorry`
+warning: source/Challenge.lean:521:8: declaration uses `sorry`
+warning: source/Challenge.lean:524:8: declaration uses `sorry`
+warning: source/Challenge.lean:529:8: declaration uses `sorry`
+warning: source/Challenge.lean:533:8: declaration uses `sorry`
+warning: source/Challenge.lean:537:8: declaration uses `sorry`
+warning: source/Challenge.lean:543:8: declaration uses `sorry`
+warning: source/Challenge.lean:547:8: declaration uses `sorry`
+warning: source/Challenge.lean:550:8: declaration uses `sorry`
+warning: source/Challenge.lean:891:8: declaration uses `sorry`
+warning: source/Challenge.lean:918:8: declaration uses `sorry`
+warning: source/Challenge.lean:923:8: declaration uses `sorry`
+warning: source/Challenge.lean:927:8: declaration uses `sorry`
+Build completed successfully (21637 jobs).
+EXPLICIT_OK
+
+Separate certificate check
+
+real	0m1.988s
+user	0m1.024s
+sys	0m1.037s
+EXAMPLES_OK
+
+Verso output sizes in bytes
+1343149 .lake/build/render22/Challenge/index.html
+276701 .lake/build/render22/katex/katex.js
+219957 .lake/build/render22/-verso-search/searchIndex.js
+138998 .lake/build/render22/-verso-docs.json
+68650 .lake/build/render22/-verso-search/elasticlunr.min.js
+63632 .lake/build/render22/katex/fonts/KaTeX_AMS-Regular.ttf
+53580 .lake/build/render22/katex/fonts/KaTeX_Main-Regular.ttf
+52542 .lake/build/render22/-verso-search/search-box.js
+51336 .lake/build/render22/katex/fonts/KaTeX_Main-Bold.ttf
+39946 .lake/build/render22/xref.json
+38316 .lake/build/render22/-verso-search/unicode-input.min.js
+33580 .lake/build/render22/katex/fonts/KaTeX_Main-Italic.ttf
+render_OK

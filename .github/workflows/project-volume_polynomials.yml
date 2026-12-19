@@ -1,0 +1,26 @@
+# This workflow URL is linked from the paper page. The only build is Lean heine_shephard.
+name: Heine–Shephard (volume_polynomials)
+run-name: 'Heine–Shephard · Lean build #${{ github.event.workflow_run.run_number }} · ${{ github.event.workflow_run.conclusion }}'
+
+on:
+  workflow_run:
+    workflows: [Lean heine_shephard]
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  result:
+    if: github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Report the result and link to the full verification logs
+        env:
+          BUILD_URL: ${{ github.event.workflow_run.html_url }}
+          REVISION: ${{ github.event.workflow_run.head_sha }}
+          RESULT: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          printf '[Heine–Shephard verification logs](%s) for `%s` · **%s**\n' \
+            "$BUILD_URL" "$REVISION" "$RESULT" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$RESULT" = success

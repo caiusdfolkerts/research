@@ -1,0 +1,14 @@
+python3 scripts/compare.py
+
+Extract after the 29 expected statement warnings
+
+Direct Challenge.olean e5788177cbf3576b23aae8b823e939a8ba048d2e8a5685d0677b7420714167a1
+Solution export 6a9ccaed0c6812d48a1bb243bef52fde3303823c75c0d142c501e5ecc67bfafd
+Lake Challenge export 47314eeb8e7b943698806659d959ddd04031b39dff3ab3c540d31f4f74ecb009
+Equal theorem types: 29.
+Equal supporting declarations: 35741.
+The solution export has no placeholder dependency.
+Direct Challenge export f40a215925f32ad35f8f4c3336114650d8e8f90e06b53ad78a781114f185267c
+Equal theorem types: 29.
+Equal supporting declarations: 35741.
+The solution export has no placeholder dependency.

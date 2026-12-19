@@ -1,0 +1,41 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HeineShephard.Entry.Results.minkowski",
+    "HeineShephard.Entry.Results.elementary",
+    "HeineShephard.Entry.Results.binary",
+    "HeineShephard.Entry.Results.simplex_witness",
+    "HeineShephard.Entry.Results.planar",
+    "HeineShephard.Entry.Results.planar_array",
+    "HeineShephard.Entry.Results.fifteen",
+    "HeineShephard.Entry.Results.semialgebraic",
+    "HeineShephard.Entry.Results.ordered_field",
+    "HeineShephard.Entry.Results.predicate_alone",
+    "HeineShephard.Entry.Results.analytic_threshold",
+    "HeineShephard.Entry.Results.one_function",
+    "HeineShephard.Entry.Results.obstruction",
+    "HeineShephard.Entry.Results.convolution_and_exp",
+    "HeineShephard.Entry.Results.leading_root",
+    "HeineShephard.Entry.Results.oscillatory_term",
+    "HeineShephard.Entry.Results.quadratics",
+    "HeineShephard.Entry.Results.uniform_enumeration",
+    "HeineShephard.Entry.Results.covers_all_balls",
+    "HeineShephard.Entry.Results.covers_all_arrays",
+    "HeineShephard.Entry.Results.small_decision",
+    "HeineShephard.Entry.Results.membership",
+    "HeineShephard.Entry.Results.cubic_threshold",
+    "HeineShephard.Entry.Results.covers_all_polynomials",
+    "HeineShephard.Entry.Results.hilbert",
+    "HeineShephard.Entry.Results.hierarchy",
+    "HeineShephard.Entry.Results.linear_positivity",
+    "HeineShephard.Entry.Results.linear_ball",
+    "HeineShephard.Entry.Results.linear_rejection"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

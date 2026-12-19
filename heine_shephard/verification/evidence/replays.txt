@@ -1,0 +1,112 @@
+Public proof export
+===================
+
+leanchecker
+Lean default kernel accepts the solution
+
+real	4m10.660s
+user	4m1.487s
+sys	0m8.802s
+kernel_OK
+
+leanchecker-paranoid
+Lean default kernel accepts the solution
+
+real	4m42.765s
+user	4m41.767s
+sys	0m0.690s
+paranoid_OK
+
+lean4lean
+[anonymous]:thmDecl IntermediateField.algHomAdjoinIntegralEquiv_symm_apply_gen: lean4lean took 50602
+checked 109983 declarations
+
+real	5m34.176s
+user	5m33.145s
+sys	0m0.683s
+lean4lean_OK
+
+con-ron (bundled)
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: parse done: 110012 fold records — 110004 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=3.171s (parse 3.171s)
+con-ron: install 0/110012 basis t=3.171s
+con-ron: install 50000/110012 thm Polynomial.natDegree_multiset_prod_le t=12.428s
+con-ron: install 100000/110012 thm ProbabilityTheory.hasLaw_smul_dirac_of_ae_eq t=36.125s
+con-ron: install done: 110012/110012 declarations installed, 108426 checks pending t=49.587s (install 46.416s)
+con-ron: check 50000/108426 theorem _private.Mathlib.Analysis.Calculus.LagrangeMultipliers.0.IsLocalExtrOn.exists_multipliers_of_hasStrictFDerivAt_1d._simp_1_1 t=56.793s
+con-ron: check 100000/108426 theorem Fin.prod_univ_getElem._proof_2 t=76.543s
+con-ron: check done: 108426/108426 t=80.657s (check 31.070s)
+con-ron: done: parse 3.171s, install 46.416s, check 31.070s, 10 workers t=80.657s
+con-ron: accepted 109982 declarations (--verified)
+
+real	1m22.206s
+user	5m59.941s
+sys	0m1.344s
+conron_OK
+
+con-ron (Palomar pin)
+lean-4.37.0-rc2-linux/bin/con-ron: OK
+con-ron: accepted 109986 declarations (--verified)
+
+real	0m27.153s
+user	0m48.136s
+sys	0m0.263s
+PINNED_PASS
+
+Nanoda
+real	0m47.553s
+user	2m35.051s
+sys	0m0.740s
+nanoda_OK
+
+Full logical export
+===================
+
+leanchecker
+Lean default kernel accepts the solution
+
+real	5m52.325s
+user	5m51.260s
+sys	0m1.041s
+kernel_OK
+
+leanchecker-paranoid
+Lean default kernel accepts the solution
+
+real	6m51.656s
+user	6m50.276s
+sys	0m1.360s
+paranoid_OK
+
+lean4lean
+[anonymous]:thmDecl IntermediateField.algHomAdjoinIntegralEquiv_symm_apply_gen: lean4lean took 43415
+[anonymous]:thmDecl Polynomial.iterate_derivative_map: lean4lean took 11741
+checked 159536 declarations
+
+real	7m9.984s
+user	7m9.126s
+sys	0m0.849s
+lean4lean_OK
+
+con-ron (bundled)
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 159535 declarations (--verified)
+
+real	1m48.545s
+user	9m4.252s
+sys	0m2.493s
+conron_OK
+
+con-ron (Palomar pin)
+con-ron: accepted 159539 declarations (--verified)
+
+real	0m18.569s
+user	1m34.410s
+sys	0m0.467s
+PINNED_PASS
+
+Nanoda
+real	1m7.707s
+user	3m38.172s
+sys	0m1.242s
+nanoda_OK

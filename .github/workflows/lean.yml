@@ -12,8 +12,8 @@ on:
       - Lean cubical_indecomposability
       - Lean cubical_lower_bound
       - Lean deformed_coinvariants
-      - Lean diagonal_mixed_volumes
       - Lean graphical_zonotopes
+      - Lean heine_shephard
       - Lean higher_specht_bases
       - Lean homological_shifts
       - Lean mixed_volume_shape_forcing
