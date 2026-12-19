@@ -1,0 +1,15 @@
+{
+  "MixedVolume/Computability/CoRE.lean": "8a13562d6a058bdc3c45b10b0547119bfbdf693245fa5dea852e6b3821c51f7d",
+  "MixedVolume/Computability/CoefficientCoding.lean": "c7029b1c2e8713d9713e83321632f88289f7c479e11314d4ee19ae0feaf6c0d9",
+  "MixedVolume/Computability/Completeness.lean": "b85fce7777db4a85851ac0b0e534e3b259ed971f52a641090fa12e596b7b95e1",
+  "MixedVolume/Computability/EffectiveElimination.lean": "f814cb13b15f8fbb3154c50a4c514c665f68741b835ca26aff1021c90975fb1f",
+  "MixedVolume/Computability/EffectiveGrids.lean": "4fd5552c78113095bbdf1c07c5b432b5cc9b6d18824b085ccd2be6c23e12d27d",
+  "MixedVolume/Computability/EffectiveNets.lean": "6be8a7123de1e3aa8717edf8dcc5f47917972c204825b6bfdd5f826852c51c11",
+  "MixedVolume/Computability/EffectiveSigns.lean": "682804775028b2a7a0b99c017e798724f70500119e10559f3ad138474040999e",
+  "MixedVolume/Computability/EliminationCorrectness.lean": "8ba4d5bd552e2672c66e3dac54c6128a510ea753c5740c4b2cce5d2adaf89d8e",
+  "MixedVolume/Computability/GridCorrectness.lean": "7b2a13a248579e6ecf471cb66ac57b8672beedd90cd7b209e0d9a6329be76fbb",
+  "MixedVolume/Computability/PrimitiveFunProp.lean": "37e68f5bcc84eb98356c54a5009dbbf50231dd4f5be4904a90c4ff1d2a847e0a",
+  "MixedVolume/Computability/Represented.lean": "8f4963dc0b71f9a68d9cdeb63f2961ff465517cefcefbb1f2cfecded0166b5c7",
+  "MixedVolume/Computability/RepresentedLists.lean": "b58bc4f2f2bc96a497c3ed4fb6239471c99ef222ffdb494e38be5566d0a8799c",
+  "MixedVolume/Computability/RepresentedSearch.lean": "ead85b7bd1443871d535cf9251ff213d2730799012b34b31802b7fd889e113b2"
+}

@@ -1,0 +1,10 @@
+{
+  "commit": "06d5bb4e3ebb737dc6538567f5c53bf8800b9362",
+  "files": {
+    "TauCeti/Analysis/Fourier/ExpNegAbs.lean": "fc9fa99588625f1091c60dc6ea5213b6d7fc3d2fa35cbc0ae12b484e3942e723",
+    "TauCeti/MeasureTheory/Integral/Bochner/Basic.lean": "be3b3f335ab199a1843dddd88ec43d6c49bb3fe434d281e92e67d6af18807faf",
+    "TauCeti/MeasureTheory/Integral/ExpDecay.lean": "3034b4163e73781d126ac8079cd424c17693306c369640d35d8495719d46bf68"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/TauCetiProject/TauCeti.git"
+}

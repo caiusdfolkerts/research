@@ -1,0 +1,40 @@
+Offline guest transcript (terminal control codes removed)
+
+Built cmpDel12.cpio 60 1595422208
+05dbb9c631068678f97153d173e5ff03d9afe2357e6ad9c8b2ce61d6e5d528d4 cmpDel12-config.json
+0d362f1a7e94f567669127f5a024ee0f6f77dda563d21319bf80e3a9fea55a97 cmpDel12-C.ndjson
+6a9ccaed0c6812d48a1bb243bef52fde3303823c75c0d142c501e5ecc67bfafd cmpDel12-S.ndjson
+42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2 lake
+2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798 leanchecker
+e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71 bwrap
+SeaBIOS (version 1.13.0-1ubuntu1.1)
+Booting from ROM...
+Linux (none) 5.4.0-216-generic #236-Ubuntu SMP Fri Apr 11 19:53:21 UTC 2025 x86_64 GNU/Linux
+Disposable verification guest. No external network or disks.
+bubblewrap 0.9.0
+BWRAP_SMOKE_OK
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+7.69 7.34
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+GUEST_COMPARATOR_EXIT=0
+2084.16 2083.76
+[ 2084.177330] reboot: Power down
+
+Fresh exports from the GitHub layout
+
+real	0m8.498s
+user	0m6.653s
+sys	0m1.641s
+
+real	0m40.870s
+user	0m44.773s
+sys	0m4.211s
+   3474733  187764694 ../../logs/cmp16-C.ndjson
+  21017322 1144541646 ../../logs/cmp16-S.ndjson
+  24492055 1332306340 total
+0d362f1a7e94f567669127f5a024ee0f6f77dda563d21319bf80e3a9fea55a97  ../../logs/cmp16-C.ndjson
+6a9ccaed0c6812d48a1bb243bef52fde3303823c75c0d142c501e5ecc67bfafd  ../../logs/cmp16-S.ndjson
+EXPORTS_IDENTICAL

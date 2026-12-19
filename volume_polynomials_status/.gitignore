@@ -1,5 +1,9 @@
-.lake/
-__pycache__/
+/.lake/
 .DS_Store
+__pycache__/
+*.pyc
 *.olean
+*.olean.*
 *.ilean
+*.trace
+*.ndjson

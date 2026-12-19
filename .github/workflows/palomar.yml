@@ -1,18 +1,18 @@
 name: Palomar full preflight
 on:
   push:
-    branches: ["palomar/**"]
+    branches: ["palomar/volume_polynomials_status_revised"]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   preflight:
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@14aa8d6b3c2f14a8540605e37144560b9a00e7e7
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@376657d4d8127a301358b3f10bbcf535307ef954
     with:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
-      pipeline_commit: 14aa8d6b3c2f14a8540605e37144560b9a00e7e7
-      request_id: "0256d7469f89"
+      pipeline_commit: 376657d4d8127a301358b3f10bbcf535307ef954
+      request_id: "a0e5587e47f5"
       mode: full
       execution_profile: palomar-standard-v1
-      options: '{"project_path": "volume_polynomials_status", "comparator_config_path": "volume_polynomials_status/comparator.json", "authorization_relationship": "I am a responsible author or maintainer"}'
+      options: '{"project_path":"volume_polynomials_status","comparator_config_path":"volume_polynomials_status/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

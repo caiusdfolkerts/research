@@ -1,4 +1,13 @@
-Copyright 2026 Caius Folkerts. Original code and documentation are licensed under the Apache License, Version 2.0. The included paper retains its existing copyright. Third-party source headers and license terms remain in force.
+The Heine–Shephard problem
+Copyright 2026 Caius Folkerts
 
+The original Lean development and its documentation use the Apache
+License, Version 2.0. The manuscript paper.pdf retains its original
+copyright. Reused software retains its own authorship and notices.
 
-Publication preparation, 5 November 2026: module filenames and imports were normalised, verification output paths were moved under .lake, and the documentation was adapted to Markdown. Existing third-party copyright and attribution notices are retained in the source and licenses directory.
+This package includes parts of the earlier Folkerts volume-polynomial
+and mixed-volume projects, selected Google DeepMind PaperLib sources,
+Tau Ceti sources and adapted supporting work credited to OpenAI.
+The source headers, docs/Provenance.md and licenses/ record credits,
+modifications, revisions and source digests. The imported mathematical
+results are proved in Lean. No third-party endorsement is implied.

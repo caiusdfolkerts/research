@@ -1,84 +1,293 @@
 version: v0.4
 project:
-  name: Volume polynomials and the Heine–Shephard problem
-  description: The principal results of the included paper characterize volume-polynomial realizability.
-    In dimension d at least three the n-body coefficient locus is semialgebraic exactly for n at most
-    two; the entry includes the polytope clause, forced nonsemialgebraic shapes, and the countable rational
-    quadratic characterization with strict separation, finite certificates, rejection termination and
-    rational polytope reconstruction.
-  authors:
-  - Caius Folkerts
-  responsible_maintainers:
-  - Caius Folkerts
+  name: The Heine–Shephard problem
+  description: >-
+    Which real homogeneous polynomials give the volume of a weighted
+    Minkowski sum of n nonempty compact convex sets in dimension d?
+    For positive n and d the locus is semialgebraic exactly when
+    min(n,d) ≤ 2, also the exact threshold for definability in the
+    restricted analytic field with exponentiation. These cases admit
+    primitive recursive tests on rational inputs at each fixed size.
+    In the plane an ordered Gram criterion yields polygons with at most
+    (r+2 choose 2) common oriented edge directions for rank r > 0.
+    In every dimension, nonnegativity and a uniformly enumerable family
+    of rational homogeneous quadratic inequalities characterize the
+    locus. Finite rational certificates characterize strict positivity
+    on its normalized slice. For d ≥ 2 compatible curvature moments
+    recover the support functions. An oscillatory asymptotic for a
+    convolution extremum gives a single restricted analytic function
+    which, together with the locus, defines the integers for n,d ≥ 3.
+    For n ≥ 4 and d ≥ 3 the locus suffices over the ordered field.
+    For n ≥ 17 and d ≥ 3 rational membership is complete for the
+    co-recursively enumerable sets under computable many-one reductions, and
+    nonmembership is equivalent under these reductions to Hilbert’s
+    tenth problem over the integers. The least number of bodies giving
+    undecidability for cubics lies between 3 and 17.
+  authors: [Caius Folkerts]
+  responsible_maintainers: [Caius Folkerts]
   license: Apache-2.0
 classification:
-  arxiv:
-  - math.MG
-  msc2020:
-  - 52A38
-  - 14P10
+  arxiv: [math.MG, math.LO, math.CA]
+  msc2020: ["52A39", "52A38", "03C64", "14P10", "03D25", "44A35"]
 sources:
-- title: Volume polynomials and the Heine–Shephard problem
-  type: paper
-  authors:
-  - Caius Folkerts
-  relationship: formalizes
-  location: paper.pdf
-  notes: Included paper at the reviewed snapshot. This is a source-based account; the packaging does not
-    assert novelty or independent human review.
-- title: Supporting polytope proofs adapted from openai/math
-  type: other
-  relationship: adapts
-  url: https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a
-  notes: Source headers identify supporting polytope geometry adapted from this Apache-2.0 snapshot. Original
-    attribution and applicable licence notices are retained. This credit concerns supporting formal code,
-    rather than a claim that the paper's principal results appeared in that source.
-- title: Mathlib and Tau Ceti supporting formal libraries
-  type: other
-  relationship: background
-  notes: Canonical dependency revisions are pinned in lake-manifest.json. Vendored supporting modules
-    retain their source copyright headers and licences. These libraries supply background formal mathematics.
+  - title: The Heine-Shephard problem
+    authors: [Caius Folkerts]
+    id: "urn:sha256:3184cfe7056eaf0b26020127087cb0c5a14e5dc3845e4e1413a36d78051d2fe4"
+    type: paper
+    relationship: formalizes
+    location: "paper.pdf, §§1–6.1, particularly Theorems 1, 2 and 3 on pp. 2–3"
+    note: >-
+      The included manuscript fixes the version and the numbering.
+      See reading/Concordance.md for the correspondence, changes in proofs
+      and the two open questions.
+related_formalizations:
+  - id: https://github.com/caiusdfolkerts/research/tree/e0696fddcd3d10b5d6461e62e9b2f02c4195be37/volume_polynomials
+    relationship: adapts
+    note: >-
+      Earlier volume-polynomial work by Caius Folkerts. The historical
+      repository identifies the related development. For the original
+      local files used here see licenses/previous-source.json.
+  - id: https://github.com/caiusdfolkerts/research/tree/e0696fddcd3d10b5d6461e62e9b2f02c4195be37/mixed_volume_realization/source
+    relationship: adapts
+    note: >-
+      Source for the reused matrix_mortality and mixed_volume Lean modules.
+      See licenses/automata-source.json for file hashes and docs/Provenance.md
+      for the separate computability port.
+  - id: https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819
+    relationship: builds-on
+    note: >-
+      Selected PaperLib modules supply background theorems including
+      o-minimality, integer Diophantine representation, harmonic analysis,
+      Haar integration, convex geometry and analytic tools.
+  - id: https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+    relationship: builds-on
+    note: >-
+      Supporting library and dependencies of the selected PaperLib results.
+      The rational projection argument also adapts Tau Ceti's real algebra.
+  - id: https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a
+    relationship: adapts
+    note: >-
+      Earlier polytope geometry in the author's supporting libraries
+      credits this source. See the source headers and licenses directory.
 automation:
   methods:
-  - method: agent
-    tool_setup: The included paper discloses assistance from GPT-6 Astra, GPT-5.6 Sol and Kimi K3 in developing
-      its proofs. The supplied project snapshot contains the substantive Lean development; exact division
-      of prior formalization work among systems is not reconstructed here.
-  - method: agent
-    tool_setup: Palomar Challenge/Solution packaging and source inspection prepared with OpenAI Codex;
-      new wrappers and metadata require fresh verification.
+    - method: agent
+      models: ["GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        A lead agent and three subagents prepared the Lean formalization
+        from Caius Folkerts' manuscript. They wrote Lean definitions,
+        statements and proofs, adapted existing Lean code and developed
+        alternative derivations for some steps of the formal proofs.
+    - method: agent
+      models: ["GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        The agents compared the statements and proof interfaces with the
+        manuscript, cross-checked one another's work and prepared the
+        documentation, verification scripts and metadata.
+    - method: other
+      tool_setup: >-
+        Lean, Lake, Comparator, declaration audits, independent proof
+        checkers and Verso. See verification/REPORT.md for the checks run.
+  notes: >-
+    Caius Folkerts is the author of the paper and its mathematical results.
+    The AI assistance described above concerns the formalization and its
+    verification. The author set the scope and quality requirements and
+    identified existing work to use. For prior code see docs/Provenance.md.
 review:
-  status: unchecked
-  notes: 'Verification record updated on 2026-11-19. Commit 870831c623aca75b7579240dd49084370e0f1869 passed
-    the complete pinned full workflow (run 44372255179, report dated 2026-11-18T18:57:21Z), including
-    Source and Solution builds, Comparator and mandatory independent kernel checks. This revision changes
-    formalization.yaml only: every Lean file and theorem selection is byte-identical to that verified
-    snapshot. The historical preparation notes below do not describe the subsequent mechanical verification
-    outcome. Mathematical scope exclusions remain in force. Fresh verification and editorial decisions
-    for this metadata revision are recorded separately; a clean editorial review is still required before
-    registration. Source statements and paper were inspected during packaging. No independent human review,
-    new complete build, Comparator success, NanoDa success or Palomar registration is claimed by this
-    metadata.'
-status:
-  notes: Prepared from caiusdfolkerts/research at commit e0696fddcd3d10b5d6461e62e9b2f02c4195be37, project
-    volume_polynomials. See the source README for the original theorem mapping.
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex (GPT-6), project agents"]
+  notes: >-
+    Agents in the same project compared the manuscript with the formal
+    statements and checked the Lean proofs. This records internal review
+    and makes no claim of independent human review or registry approval.
 fidelity:
-  notes: 'Historical preparation note, written before the complete mechanical verification of commit 870831c623aca75b7579240dd49084370e0f1869:
-    All geometric notions and the forced infinite segment sum are explicit in Challenge. Three algorithm
-    values are supplied by Solution through the Comparator definition_names mechanism and constrained
-    by the all-input characterization, certificate and reconstruction statements. All 415 mathematical
-    assembly blocks are retained in ten modules. Two blocks use named genuine Fin bounds or the canonical
-    Nat eliminator; original and prepared hashes are retained. Independent normalized real geometry is
-    literal in both Challenge and Solution. Explicit scalar identities, coefficient maps, range equality
-    and predicate/angle bridges transport the complete shape theorem to the original source geometry.
-    The exact 817-line Challenge and a separate genuine 521-line canonical-only bridge probe both elaborated
-    successfully in diagnostic run 44368529809; this does not certify the complete source build, imported
-    Solution, Comparator or independent kernel replays, which remain pending for this snapshot. The source
-    map records provenance. The former monolithic stage2 ownership audit is preserved as readable text,
-    while the active private-declaration audit inventories every split module.'
-limitations:
-  notes: The Challenge records the semantic correctness and convergence properties of the source rational
-    procedures. Supplied function values are not by themselves a machine-level computability assertion.
-    The source includes concrete executable implementations and finite code-generation smoke checks, but
-    no separate universally quantified Partrec/Computable bridge for the principal enumerator and reconstruction
-    functions is claimed here.
+  divergences: >-
+    Realizations use ordinary monomial coefficients and Lebesgue volume
+    for all nonnegative weights. The proof uses alternative derivations
+    for several intermediate steps, particularly the compact factorization
+    and comparison of optima in §5.4. Array and polynomial inputs use
+    explicit finite codes with coverage proofs. The integer definitions
+    are parameter-free in the specified languages. The exact threshold
+    asked for in Question 2 and the short formula in Question 1 remain
+    open here. See reading/Concordance.md.
+status:
+  scope: >-
+    One entry for Theorems 1–3 and the numbered supporting results.
+    The compared statements are listed below. The proof library contains
+    the finer intermediate claims. Deliberate Challenge placeholders
+    are excluded from proof counts.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: HeineShephard.Entry.Results.minkowski
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.elementary
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.binary
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.simplex_witness
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.planar
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.planar_array
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.fifteen
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.semialgebraic
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.ordered_field
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.predicate_alone
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.analytic_threshold
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.one_function
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.obstruction
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.convolution_and_exp
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.leading_root
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.oscillatory_term
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.quadratics
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.uniform_enumeration
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.covers_all_balls
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.covers_all_arrays
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.small_decision
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.membership
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.cubic_threshold
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.covers_all_polynomials
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.hilbert
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.hierarchy
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.linear_positivity
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.linear_ball
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: HeineShephard.Entry.Results.linear_rejection
+      file: source/Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+alignment:
+  paper_to_lean: reading/Concordance.md
+  declaration_index: reading/Index.md
+  standalone_statements: source/Challenge.lean
+  details: >-
+    Bodies may have empty interior. Binary coefficients are divided by the
+    binomial coefficients, and planar off-diagonal terms occur twice.
+    Curvature feasibility is tested on c/S(c) when c is nonnegative and
+    nonzero. A completion determines its centered tuple. Uniqueness of a
+    completion for c alone is not asserted. The all-dimensional quadratic
+    test includes the zero array. Enumeration gives a semidecision for
+    rational nonmembers, with no time bound for members. The asymptotic
+    uses the additive o(1) inside the oscillatory braces. For a detailed
+    account of the alternative factorization and comparison of the two
+    optima see reading/Concordance.md. The paper and this version of the
+    proof replace the earlier project scope. Claims specific to the earlier
+    manuscript about forced shapes, polytopes and reconstruction are not
+    targets of this comparison. Priority has not been assessed.
+  results:
+    minkowski: "(1.1) (p. 2). Every tuple has a unique real coefficient array for all nonnegative weights. Its entries are nonnegative."
+    elementary: "1(i) (p. 2). For one body or in dimension one, precisely the nonnegative arrays occur."
+    binary: "1(i), 3.1 (p. 5). Divide the binary coefficients by the binomial coefficients. Require nonnegativity and all the inequalities for 1 ≤ i ≤ j < d."
+    simplex_witness: "1(i), 3.1 (p. 5). Two hulls of d+1 points suffice. Repetition and affine dependence include lower-dimensional simplices and the zero form."
+    planar: "1(i), 3.2 (p. 6). For symmetric B, the ordered Gram equations characterize realizability. At rank r > 0, polygons need at most (r+2 choose 2) common oriented directions."
+    planar_array: "3.2 (p. 6). If c represents the symmetric form tᵀBt, its membership is equivalent to the same factorization."
+    fifteen: "3.2 (p. 6). Fifteen oriented directions suffice jointly for four bodies, including B = 0."
+    semialgebraic: "1(ii), 5.2 (p. 3). Finite Boolean combinations of real polynomial signs characterize the locus exactly when min(n,d) ≤ 2."
+    ordered_field: "§1 (p. 2). Allowing quantification over auxiliary real variables and arbitrary real parameters gives the same threshold."
+    predicate_alone: "2, 6.1 (p. 28). At n ≥ 4 and d ≥ 3 the ordered field with just the locus predicate defines ℤ without parameters."
+    analytic_threshold: "1(ii), 5.8 (p. 27). Definability with real parameters in the field with all restricted analytic functions and exp holds exactly when min(n,d) ≤ 2."
+    one_function: "2, 5.7 (p. 27). A single restricted analytic unary function works for every n,d ≥ 3. Together with the predicate it defines ℤ without parameters."
+    obstruction: "2, 5.7 (p. 27). For n,d ≥ 3 every o-minimal expansion defining the ordered field and the restricted analytic functions fails to define the locus, even with parameters."
+    convolution_and_exp: "5.3, 5.4 (p. 20). For n,d ≥ 3 definability of the locus gives Λ on positive pairs, λ on positive inputs and exp on all reals, over the same parameters."
+    leading_root: "5.5 (p. 22). There is a unique first-quadrant root of sin z = −z with smallest imaginary part."
+    oscillatory_term: "5.5 (p. 22). The residual after subtracting the analytic part of λ(L/2) has the stated exponentially small sinusoid with nonzero amplitude and a vanishing error inside the braces."
+    quadratics: "3, (1.2) (p. 3). For every real array, membership is equivalent to nonnegativity and all the homogeneous inequalities from exterior balls."
+    uniform_enumeration: "3 (p. 3). The positive-radius rational closed balls missing the normalized slice form one recursively enumerable family with n and d among the inputs."
+    covers_all_balls: "3 (p. 3). Every rational center and radius can be used as input to that procedure."
+    covers_all_arrays: "2, 6.4 (p. 30). The fixed-size decoding covers every rational array, including arrays with negative entries."
+    small_decision: "§3 (p. 10). At each fixed positive pair with min(n,d) ≤ 2, a primitive recursive predicate decides rational membership."
+    membership: "2, 6.4 (p. 30). For each fixed n ≥ 17 and d ≥ 3 rational membership has recursively enumerable complement, is many-one hard for all such predicates, and is undecidable."
+    cubic_threshold: "Question 2 (p. 34). Cubic undecidability starts at a single integer m with 3 ≤ m ≤ 17 and persists for all larger n. Its exact value remains open."
+    covers_all_polynomials: "After 3 (p. 3). Finite sums of monomials with integer coefficients encode every polynomial in finitely many indexed variables."
+    hilbert: "After 3 (p. 3). For n ≥ 17 and d ≥ 3 rational nonrealizability and solvability of integer polynomial equations over ℤ reduce computably to one another."
+    hierarchy: "1(iii), 3, 4.2–4.3 (p. 13). In d ≥ 2 a computable family of finite systems characterizes normalized membership. Every compatible completion recovers a unique centered tuple. Rational certificates characterize strict positivity and exterior balls and detect rational rejection."
+    linear_positivity: "3, 4.3 (p. 14). In dimension one a polynomial is strictly positive on the unit-sum slice exactly when it has a rational certificate on the simplex."
+    linear_ball: "3 (p. 14). In dimension one exterior balls are exactly those with positive radius and a certificate for the squared-distance polynomial."
+    linear_rejection: "3 (p. 15). In dimension one nonrealizability of a rational input is exactly a negative entry or strict violation of a certified quadratic."
+acknowledgements: >-
+  This work builds on Caius Folkerts' earlier formalizations, Lean and
+  Mathlib, the Google DeepMind formal-papers project, Tau Ceti and
+  prior supporting code from OpenAI. Source-level credits and license
+  notices accompany the files.

@@ -1,0 +1,20 @@
+Generated constructor or recursion implementations: 129.
+Solution: 1 modules, 123 declarations
+HeineShephard: 590 modules, 10431 declarations
+VolumePolynomials: 221 modules, 4820 declarations
+matrix_mortality: 37 modules, 2378 declarations
+mixed_volume: 4 modules, 135 declarations
+TauCeti: 736 modules, 16347 declarations
+PaperLib: 102 modules, 10542 declarations
+Auditing 44776 local declarations, including 11175 private names.
+Theorem declarations among these: 37306.
+Transitive closure: 162448 declarations.
+Axioms: [Quot.sound, Classical.choice, propext].
+Audit passed.
+Exporting 44647 logical roots with all dependencies.
+Complete logical export written.
+
+real	8m3.988s
+user	7m59.053s
+sys	0m4.491s
+AUDIT_ALL
