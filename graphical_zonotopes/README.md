@@ -2,9 +2,11 @@
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-graphical_zonotopes.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-graphical_zonotopes.yml)
 
+[Paper (PDF)](paper.pdf) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/graphical_zonotopes/source/verified/parts/part023.lean#L900-L904) · [Result index](#main-results)
+
 [Paper on my website](https://caiusfolkerts.com/research/papers/graphical-zonotopes/)
 
-This project contains the full Lean4 formalisation for all principal results in my paper *Indecomposable generalized permutahedra*. I've included the paper as paper.pdf.
+This project contains the full Lean4 formalisation for all principal results in my paper *Indecomposable generalized permutahedra*.
 
 ## Palomar
 
@@ -32,8 +34,8 @@ Here's a guide to help you navigate this repo! All verified theorems/proposition
 
 | Paper result | Lean statement |
 | --- | --- |
-| **Theorem 3.1**, p. 8 | `Path.principal_path_theorem`, `Path.PrincipalPathClaim` |
-| **Theorem 4.1**, p. 11 | `sharp_direction_bounds`, `direction_bounds_polytopal` |
-| **Lemma 5.1**, p. 15 | `Separator.induced_separator_capacity_finite` |
-| **Theorem 5.4**, p. 18 | `Separator.positive_response_gluing_finite`, `Separator.PositiveResponseGluingConclusion`, `Separator.assembled_boundary_lift_transfer` |
-| **Theorem 6.1**, p. 22 | `threeTree_classification_polytopal`, `threeTree_classification_literal`, `admissible_threeTree_lattice_witness`, `admissible_threeTree_construction` |
+| **Theorem 3.1**, p. 8 | [`Path.principal_path_theorem`](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/graphical_zonotopes/source/verified/parts/part019.lean#L1463), [`Path.PrincipalPathClaim`](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/graphical_zonotopes/source/verified/parts/part019.lean#L1447-L1459) |
+| **Theorem 4.1**, p. 11 | [`sharp_direction_bounds`](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/graphical_zonotopes/source/verified/parts/part023.lean#L1003) ([`SharpDirectionBounds`](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/graphical_zonotopes/source/verified/parts/part023.lean#L988-L999)), [`direction_bounds_polytopal`](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/graphical_zonotopes/source/verified/parts/part023.lean#L900-L904) |
+| **Lemma 5.1**, p. 15 | [`Separator.induced_separator_capacity_finite`](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/graphical_zonotopes/source/verified/parts/part014.lean#L564-L572) |
+| **Theorem 5.4**, p. 18 | [`Separator.positive_response_gluing_finite`](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/graphical_zonotopes/source/verified/parts/part014.lean#L653-L665), [`Separator.PositiveResponseGluingConclusion`](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/graphical_zonotopes/source/verified/parts/part014.lean#L609-L624), [`Separator.assembled_boundary_lift_transfer`](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/graphical_zonotopes/source/verified/parts/part014.lean#L596-L602) |
+| **Theorem 6.1**, p. 22 | [`threeTree_classification_polytopal`](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/graphical_zonotopes/source/verified/parts/part023.lean#L2253-L2265), [`threeTree_classification_literal`](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/graphical_zonotopes/source/verified/parts/part008.lean#L2401-L2409), [`admissible_threeTree_lattice_witness`](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/graphical_zonotopes/source/verified/parts/part008.lean#L2419-L2427), [`admissible_threeTree_construction`](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/graphical_zonotopes/source/verified/parts/part007.lean#L1038-L1045) |
