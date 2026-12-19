@@ -2,63 +2,55 @@
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-heine_shephard.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-heine_shephard.yml)
 
-[Paper (PDF)](../heine_shephard/paper.pdf) · [Lean project](../heine_shephard/) · [Lean statement](../heine_shephard/source/Solution.lean#L216) · [Result index](#main-results)
+[Paper (PDF)](../heine_shephard/paper.pdf) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L216-L217) · [Result index](#main-results)
 
-This project contains the Lean4 formalisation of the principal results and numbered supporting results in my paper *The Heine–Shephard problem*.
+This project contains the full Lean4 formalisation for all principal results in my paper *The Heine–Shephard problem*.
 
 ## Verification
 
-With Elan and Git installed, run the following commands from the [project directory](../heine_shephard/).
+If you have Elan and Git installed, run below commands from [this directory](../heine_shephard/).
 
 ```sh
 lake exe cache get
 lake build
 ```
 
-The default build includes the proofs, [axiom checks](../heine_shephard/source/verification/Assertions.lean) and [certificate tests](../heine_shephard/source/verification/Examples.lean). For Comparator and the full audit see the [verification record](../heine_shephard/verification/REPORT.md) and [reproduction guide](../heine_shephard/docs/Reproduce.md).
-
 ## Main results
 
-The table links the paper to the corresponding Lean4 declarations. The 29 compared names use the prefix `HeineShephard.Entry.Results`.
+Here's a guide to help you navigate this repo! All verified theorems/propositions/corollaries are linked to their corresponding Lean4 declarations in the table below. Note declaration names use `HeineShephard`.
 
 | Paper result | Lean statement |
 | --- | --- |
-| Equation (1.1) | [`minkowski`](../heine_shephard/source/Solution.lean#L114) |
-| Theorem 1(i) | [`elementary`](../heine_shephard/source/Solution.lean#L120), [`binary`](../heine_shephard/source/Solution.lean#L124), [`simplex_witness`](../heine_shephard/source/Solution.lean#L131), [`planar`](../heine_shephard/source/Solution.lean#L135), [`fifteen`](../heine_shephard/source/Solution.lean#L145) |
-| Theorem 1(ii) | [`semialgebraic`](../heine_shephard/source/Solution.lean#L216), [`ordered_field`](../heine_shephard/source/Solution.lean#L220), [`analytic_threshold`](../heine_shephard/source/Solution.lean#L232) |
-| Theorem 1(iii) | [`hierarchy`](../heine_shephard/source/Solution.lean#L560) |
-| Theorem 2 | [`one_function`](../heine_shephard/source/Solution.lean#L237), [`obstruction`](../heine_shephard/source/Solution.lean#L244), [`predicate_alone`](../heine_shephard/source/Solution.lean#L226), [`membership`](../heine_shephard/source/Solution.lean#L433) |
-| Theorem 3 | [`hierarchy`](../heine_shephard/source/Solution.lean#L560), [`linear_positivity`](../heine_shephard/source/Solution.lean#L665), [`linear_ball`](../heine_shephard/source/Solution.lean#L670), [`linear_rejection`](../heine_shephard/source/Solution.lean#L674) |
-| Equation (1.2) | [`quadratics`](../heine_shephard/source/Solution.lean#L411), [`uniform_enumeration`](../heine_shephard/source/Solution.lean#L417), [`covers_all_balls`](../heine_shephard/source/Solution.lean#L420) |
-| Corollary on Hilbert’s tenth problem | [`hilbert`](../heine_shephard/source/Solution.lean#L448), [`covers_all_polynomials`](../heine_shephard/source/Solution.lean#L445), [`hilbert_and_rejection_complete`](../heine_shephard/source/HeineShephard/Diophantine/Equivalence.lean#L47) |
-| Lemma 2.1 | [`normalize_summands`](../heine_shephard/source/HeineShephard/Foundations/Normalization.lean#L143) |
-| Lemma 2.2 | [`block_degree`](../heine_shephard/source/HeineShephard/Foundations/Normalization.lean#L159) |
-| Theorem 3.1 | [`binary`](../heine_shephard/source/Solution.lean#L124), [`simplex_witness`](../heine_shephard/source/Solution.lean#L131) |
-| Theorem 3.2 | [`planar`](../heine_shephard/source/Solution.lean#L135), [`planar_array`](../heine_shephard/source/Solution.lean#L140), [`fifteen`](../heine_shephard/source/Solution.lean#L145) |
-| Lemma 3.3 | [`cumulative_lengths`](../heine_shephard/source/HeineShephard/Planar/SlopeIntegral.lean#L156) |
-| Proposition 3.4 | [`heine`](../heine_shephard/source/HeineShephard/Planar/Heine.lean#L127), [`heine_three`](../heine_shephard/source/HeineShephard/Planar/HeineDeterminant.lean#L107) |
-| Proposition 3.5 | [`four_singular`](../heine_shephard/source/HeineShephard/Planar/Four.lean#L115), [`four_equality`](../heine_shephard/source/HeineShephard/Planar/Equality.lean#L46), [`signature_test`](../heine_shephard/source/HeineShephard/Planar/SignatureTest.lean#L76) |
-| Decidability in the small cases | [`four_sign_table`](../heine_shephard/source/HeineShephard/Planar/Decision.lean#L66), [`small_decision`](../heine_shephard/source/Solution.lean#L429) |
-| Lemma 4.1 | [`average_harmonic`](../heine_shephard/source/HeineShephard/Curvature/Spectrum.lean#L82), [`Valid.rotation_error`](../heine_shephard/source/HeineShephard/Curvature/RecoveryUniform.lean#L49), [`multiplier_computable`](../heine_shephard/source/HeineShephard/Curvature/EffectiveTables.lean#L59) |
-| Theorem 4.2 | [`curvature_completion`](../heine_shephard/source/HeineShephard/Curvature/CurvatureCompletion.lean#L103), [`Compatible.recovery`](../heine_shephard/source/HeineShephard/Curvature/RecoveryUniform.lean#L116) |
-| Lemma 4.3 | [`basis_certificate_iff`](../heine_shephard/source/HeineShephard/Certificates/Characterization.lean#L50), [`linear_positivity`](../heine_shephard/source/Solution.lean#L665) |
-| Lemma 5.1 | [`interaction_law`](../heine_shephard/source/HeineShephard/Planar/InteractionLaw.lean#L102) |
-| Corollary 5.2 | [`semialgebraic`](../heine_shephard/source/Solution.lean#L216) |
-| Proposition 5.3 | [`scaling_limit`](../heine_shephard/source/HeineShephard/Planar/ScalingLimit.lean#L27), [`Λ_definable`](../heine_shephard/source/HeineShephard/Planar/DefinableLambda.lean#L72) |
-| Proposition 5.4 | [`convolution_and_exp`](../heine_shephard/source/Solution.lean#L279) |
-| Theorem 5.5 | [`leading_root`](../heine_shephard/source/Solution.lean#L288), [`oscillatory_term`](../heine_shephard/source/Solution.lean#L292) |
-| Lemma 5.6 | [`lemma_5_6`](../heine_shephard/source/HeineShephard/Spectral/Lemma56.lean#L44) |
-| Proposition 5.7 | [`one_function`](../heine_shephard/source/Solution.lean#L237), [`obstruction`](../heine_shephard/source/Solution.lean#L244) |
-| Corollary 5.8 | [`analytic_threshold`](../heine_shephard/source/Solution.lean#L232) |
-| Proposition 6.1 | [`predicate_alone`](../heine_shephard/source/Solution.lean#L226) |
-| Lemma 6.2 | [`section_iff`](../heine_shephard/source/HeineShephard/Arithmetic/Shear.lean#L127) |
-| Lemma 6.3 | [`stabilization`](../heine_shephard/source/HeineShephard/Arithmetic/Stabilization.lean#L113) |
-| Theorem 6.4 | [`membership`](../heine_shephard/source/Solution.lean#L433), [`covers_all_arrays`](../heine_shephard/source/Solution.lean#L425) |
-| State recovery on p. 33 | [`recover_realization`](../heine_shephard/source/HeineShephard/Arithmetic/General/StateRecovery.lean#L134) |
-| Bounds following Question 2 | [`cubic_threshold`](../heine_shephard/source/Solution.lean#L441) |
-
-## Some notes
-
-The [statement file](../heine_shephard/source/Challenge.lean) imports only Mathlib. Its 29 proof placeholders specify exactly the theorems selected by [Comparator](../heine_shephard/comparator.json). All definitions are supplied. The [solution](../heine_shephard/source/Solution.lean) and its imports contain no placeholders or project axioms. The [verification record](../heine_shephard/verification/REPORT.md) covers the private declarations as well.
-
-Questions 1 and 2 remain open here.
+| Equation (1.1), existence and uniqueness | [`minkowski`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L114-L115) |
+| Theorem 1(i), the elementary, binary and planar cases | [`elementary`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L120-L121), [`binary`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L124-L128), [`simplex_witness`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L131-L132), [`planar`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L135-L137), [`fifteen`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L145-L146) |
+| Theorem 1(ii), the semialgebraicity threshold | [`semialgebraic`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L216-L217), [`ordered_field`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L220-L223), [`analytic_threshold`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L232-L234) |
+| Theorem 1(iii), curvature conditions at every order | [`hierarchy`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L560-L584) |
+| Theorem 2, definability of the integers and undecidability | [`one_function`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L237-L241), [`obstruction`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L244-L246), [`predicate_alone`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L226-L229), [`membership`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L433-L436) |
+| Theorem 3, finite certificates for strict positivity | [`hierarchy`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L560-L584), [`linear_positivity`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L665-L667), [`linear_ball`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L670-L671), [`linear_rejection`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L674-L677) |
+| Equation (1.2), uniformly enumerable quadratic inequalities | [`quadratics`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L411-L414), [`uniform_enumeration`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L417), [`covers_all_balls`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L420-L422) |
+| Corollary on Hilbert’s tenth problem | [`hilbert`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L448-L450), [`covers_all_polynomials`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L445), [`hilbert_and_rejection_complete`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/HeineShephard/Diophantine/Equivalence.lean#L47-L51) |
+| Lemma 2.1, simultaneous normalisation | [`normalize_summands`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/HeineShephard/Foundations/Normalization.lean#L143-L147) |
+| Lemma 2.2, degree in a block of variables | [`block_degree`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/HeineShephard/Foundations/Normalization.lean#L159-L162) |
+| Theorem 3.1, binary forms and simplex realisations | [`binary`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L124-L128), [`simplex_witness`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L131-L132) |
+| Theorem 3.2, the ordered Gram criterion and the bound on edge directions | [`planar`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L135-L137), [`planar_array`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L140-L142), [`fifteen`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L145-L146) |
+| Lemma 3.3, cumulative edge lengths | [`cumulative_lengths`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/HeineShephard/Planar/SlopeIntegral.lean#L156-L160) |
+| Proposition 3.4, Heine’s criterion | [`heine`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/HeineShephard/Planar/Heine.lean#L127-L128), [`heine_three`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/HeineShephard/Planar/HeineDeterminant.lean#L107-L108) |
+| Proposition 3.5, the four-body case | [`four_singular`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/HeineShephard/Planar/Four.lean#L115-L116), [`four_equality`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/HeineShephard/Planar/Equality.lean#L46-L47), [`signature_test`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/HeineShephard/Planar/SignatureTest.lean#L76-L77) |
+| Decidability in the small cases | [`four_sign_table`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/HeineShephard/Planar/Decision.lean#L66-L70), [`small_decision`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L429-L430) |
+| Lemma 4.1, rotation averages | [`average_harmonic`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/HeineShephard/Curvature/Spectrum.lean#L82-L83), [`Valid.rotation_error`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/HeineShephard/Curvature/RecoveryUniform.lean#L49-L53), [`multiplier_computable`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/HeineShephard/Curvature/EffectiveTables.lean#L59-L62) |
+| Theorem 4.2, compatible completions and recovery | [`curvature_completion`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/HeineShephard/Curvature/CurvatureCompletion.lean#L103-L107), [`Compatible.recovery`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/HeineShephard/Curvature/RecoveryUniform.lean#L116-L122) |
+| Lemma 4.3, positivity certificates | [`basis_certificate_iff`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/HeineShephard/Certificates/Characterization.lean#L50-L52), [`linear_positivity`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L665-L667) |
+| Lemma 5.1, the planar interaction law | [`interaction_law`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/HeineShephard/Planar/InteractionLaw.lean#L102-L103) |
+| Corollary 5.2, failure of semialgebraicity | [`semialgebraic`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L216-L217) |
+| Proposition 5.3, the scaling limit | [`scaling_limit`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/HeineShephard/Planar/ScalingLimit.lean#L27-L29), [`Λ_definable`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/HeineShephard/Planar/DefinableLambda.lean#L72-L73) |
+| Proposition 5.4, convolution and the exponential function | [`convolution_and_exp`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L279-L284) |
+| Theorem 5.5, the leading root and the oscillatory term | [`leading_root`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L288), [`oscillatory_term`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L292-L297) |
+| Lemma 5.6, the normalised maximiser | [`lemma_5_6`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/HeineShephard/Spectral/Lemma56.lean#L44-L54) |
+| Proposition 5.7, a single restricted analytic function | [`one_function`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L237-L241), [`obstruction`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L244-L246) |
+| Corollary 5.8, definability in the restricted analytic field with exponentiation | [`analytic_threshold`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L232-L234) |
+| Proposition 6.1, defining the integers from the volume locus alone | [`predicate_alone`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L226-L229) |
+| Lemma 6.2, the shear section | [`section_iff`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/HeineShephard/Arithmetic/Shear.lean#L127-L129) |
+| Lemma 6.3, stabilisation | [`stabilization`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/HeineShephard/Arithmetic/Stabilization.lean#L113-L115) |
+| Theorem 6.4, rational membership | [`membership`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L433-L436), [`covers_all_arrays`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L425-L426) |
+| Recovery of the state bodies on p. 33 | [`recover_realization`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/HeineShephard/Arithmetic/General/StateRecovery.lean#L134-L139) |
+| Bounds following Question 2 | [`cubic_threshold`](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L441-L442) |
