@@ -26,6 +26,19 @@ Run one of the following commands according to the desired coverage. Each mode i
 
 The last two commands require a Linux environment supporting Lean's Bubblewrap sandbox. Use an appropriate host if the environment does not support isolation. The full export alone occupies about 1.81 GB. Leave room also for Lean, its dependencies, cached objects and Comparator's temporary files. Replays in the script run sequentially to limit peak memory. Reduce the number of Lake workers with `LEAN_NUM_THREADS` if appropriate. The project runs each individual Lean elaboration with one thread and kernel checking enabled.
 
+## Checking a direct statement build
+
+Palomar compiles the statement file separately from the project. Lean 4.36 can generate different auxiliary names during asynchronous elaboration, including those for derived finite types. The statement file explicitly sets `Elab.async` to `false` to match the Lake build. The kernel is enabled in both cases.
+
+To compare both elaborations with the same Solution export after the default build, run
+
+```sh
+lake build Solution Challenge
+python3 scripts/compare.py
+```
+
+The [script](../scripts/compare.py) invokes Lean directly with only the toolchain and the pinned dependencies on its search path. It also exports the regular Lake build. For each variant [Compare.lean](../source/verification/Compare.lean) checks every target type, compares the full exported declarations of its dependencies and rejects any placeholder dependency in Solution. The only allowed proof changes are the 29 listed theorem bodies. The direct build emits the same 29 expected warnings. Temporary files under `.lake` need about 1.6 GB. The [output](../verification/evidence/comparison.txt) records the check. Use the official preflight for the isolated comparison and provenance checks.
+
 ## Inspecting a result
 
 [Solution.lean](../source/Solution.lean) can be imported without [Challenge.lean](../source/Challenge.lean). A minimal file for inspection is

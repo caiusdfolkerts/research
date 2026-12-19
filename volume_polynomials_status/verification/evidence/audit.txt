@@ -1,3 +1,5 @@
+Proof library audit and replay status
+
 Generated constructor or recursion implementations: 129.
 Solution: 1 modules, 123 declarations
 HeineShephard: 591 modules, 10443 declarations
@@ -19,11 +21,14 @@ user	8m1.040s
 sys	0m3.851s
 AUDIT_ALL
 99e5d3be58983b15495610f08ffb67322c9a7d3c710291527ccec4cd80b84605  ../../logs/audit20-all.ndjson
-1696 Lean files, longest source/PaperLib/Analysis/AnalyticOMinimality/ExponentialElimination.lean (1497 lines)
-29 matching statements, no definition holes. Challenge has 932 lines and 41981 bytes.
+ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de  ../../lean-4.37.0-rc2-linux/bin/con-ron
+ALL_REPLAYS_OK
+
+Source check against the audited module list
+
+1697 Lean files, longest source/PaperLib/Analysis/AnalyticOMinimality/ExponentialElimination.lean (1497 lines)
+29 matching statements, no definition holes. Challenge has 933 lines and 42009 bytes.
 Advisory: Challenge exceeds the short-file recommendation.
 838 pinned library files, including 1 recorded adaptation(s).
 All 1692 proof modules occur in the Solution environment.
 Preflight passed.
-ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de  ../../lean-4.37.0-rc2-linux/bin/con-ron
-ALL_REPLAYS_OK

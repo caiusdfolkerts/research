@@ -6,38 +6,38 @@ Extract from the fresh Lake builds in the source layout
 Build completed successfully (21639 jobs).
 real	4m53.479s
 DEFAULT_OK
-⚠ [21635/21637] Built Challenge (3.5s)
-warning: source/Challenge.lean:133:8: declaration uses `sorry`
-warning: source/Challenge.lean:137:8: declaration uses `sorry`
-warning: source/Challenge.lean:141:8: declaration uses `sorry`
-warning: source/Challenge.lean:148:8: declaration uses `sorry`
-warning: source/Challenge.lean:152:8: declaration uses `sorry`
-warning: source/Challenge.lean:157:8: declaration uses `sorry`
-warning: source/Challenge.lean:162:8: declaration uses `sorry`
-warning: source/Challenge.lean:318:8: declaration uses `sorry`
-warning: source/Challenge.lean:322:8: declaration uses `sorry`
-warning: source/Challenge.lean:328:8: declaration uses `sorry`
-warning: source/Challenge.lean:334:8: declaration uses `sorry`
-warning: source/Challenge.lean:339:8: declaration uses `sorry`
-warning: source/Challenge.lean:346:8: declaration uses `sorry`
-warning: source/Challenge.lean:383:8: declaration uses `sorry`
-warning: source/Challenge.lean:391:8: declaration uses `sorry`
-warning: source/Challenge.lean:395:8: declaration uses `sorry`
-warning: source/Challenge.lean:514:8: declaration uses `sorry`
-warning: source/Challenge.lean:520:8: declaration uses `sorry`
-warning: source/Challenge.lean:523:8: declaration uses `sorry`
-warning: source/Challenge.lean:528:8: declaration uses `sorry`
-warning: source/Challenge.lean:532:8: declaration uses `sorry`
-warning: source/Challenge.lean:536:8: declaration uses `sorry`
-warning: source/Challenge.lean:542:8: declaration uses `sorry`
-warning: source/Challenge.lean:546:8: declaration uses `sorry`
-warning: source/Challenge.lean:549:8: declaration uses `sorry`
-warning: source/Challenge.lean:890:8: declaration uses `sorry`
-warning: source/Challenge.lean:917:8: declaration uses `sorry`
-warning: source/Challenge.lean:922:8: declaration uses `sorry`
-warning: source/Challenge.lean:926:8: declaration uses `sorry`
+
+⚠ [21635/21637] Built Challenge (3.2s)
+warning: source/Challenge.lean:134:8: declaration uses `sorry`
+warning: source/Challenge.lean:138:8: declaration uses `sorry`
+warning: source/Challenge.lean:142:8: declaration uses `sorry`
+warning: source/Challenge.lean:149:8: declaration uses `sorry`
+warning: source/Challenge.lean:153:8: declaration uses `sorry`
+warning: source/Challenge.lean:158:8: declaration uses `sorry`
+warning: source/Challenge.lean:163:8: declaration uses `sorry`
+warning: source/Challenge.lean:319:8: declaration uses `sorry`
+warning: source/Challenge.lean:323:8: declaration uses `sorry`
+warning: source/Challenge.lean:329:8: declaration uses `sorry`
+warning: source/Challenge.lean:335:8: declaration uses `sorry`
+warning: source/Challenge.lean:340:8: declaration uses `sorry`
+warning: source/Challenge.lean:347:8: declaration uses `sorry`
+warning: source/Challenge.lean:384:8: declaration uses `sorry`
+warning: source/Challenge.lean:392:8: declaration uses `sorry`
+warning: source/Challenge.lean:396:8: declaration uses `sorry`
+warning: source/Challenge.lean:515:8: declaration uses `sorry`
+warning: source/Challenge.lean:521:8: declaration uses `sorry`
+warning: source/Challenge.lean:524:8: declaration uses `sorry`
+warning: source/Challenge.lean:529:8: declaration uses `sorry`
+warning: source/Challenge.lean:533:8: declaration uses `sorry`
+warning: source/Challenge.lean:537:8: declaration uses `sorry`
+warning: source/Challenge.lean:543:8: declaration uses `sorry`
+warning: source/Challenge.lean:547:8: declaration uses `sorry`
+warning: source/Challenge.lean:550:8: declaration uses `sorry`
+warning: source/Challenge.lean:891:8: declaration uses `sorry`
+warning: source/Challenge.lean:918:8: declaration uses `sorry`
+warning: source/Challenge.lean:923:8: declaration uses `sorry`
+warning: source/Challenge.lean:927:8: declaration uses `sorry`
 Build completed successfully (21637 jobs).
-real	0m7.625s
 EXPLICIT_OK
 
 Separate certificate check
@@ -48,16 +48,16 @@ sys	0m1.037s
 EXAMPLES_OK
 
 Verso output sizes in bytes
-1342452 .lake/build/renderDel12/Challenge/index.html
-276701 .lake/build/renderDel12/katex/katex.js
-219935 .lake/build/renderDel12/-verso-search/searchIndex.js
-138293 .lake/build/renderDel12/-verso-docs.json
-68650 .lake/build/renderDel12/-verso-search/elasticlunr.min.js
-63632 .lake/build/renderDel12/katex/fonts/KaTeX_AMS-Regular.ttf
-53580 .lake/build/renderDel12/katex/fonts/KaTeX_Main-Regular.ttf
-52542 .lake/build/renderDel12/-verso-search/search-box.js
-51336 .lake/build/renderDel12/katex/fonts/KaTeX_Main-Bold.ttf
-39946 .lake/build/renderDel12/xref.json
-38316 .lake/build/renderDel12/-verso-search/unicode-input.min.js
-33580 .lake/build/renderDel12/katex/fonts/KaTeX_Main-Italic.ttf
+1343149 .lake/build/render22/Challenge/index.html
+276701 .lake/build/render22/katex/katex.js
+219957 .lake/build/render22/-verso-search/searchIndex.js
+138998 .lake/build/render22/-verso-docs.json
+68650 .lake/build/render22/-verso-search/elasticlunr.min.js
+63632 .lake/build/render22/katex/fonts/KaTeX_AMS-Regular.ttf
+53580 .lake/build/render22/katex/fonts/KaTeX_Main-Regular.ttf
+52542 .lake/build/render22/-verso-search/search-box.js
+51336 .lake/build/render22/katex/fonts/KaTeX_Main-Bold.ttf
+39946 .lake/build/render22/xref.json
+38316 .lake/build/render22/-verso-search/unicode-input.min.js
+33580 .lake/build/render22/katex/fonts/KaTeX_Main-Italic.ttf
 render_OK

@@ -13,6 +13,7 @@ placeholders are confined to this file. Solution imports no part of it.
 @[expose] public section
 noncomputable section
 set_option autoImplicit false
+set_option Elab.async false
 open MeasureTheory Set
 open scoped Topology Real
 
