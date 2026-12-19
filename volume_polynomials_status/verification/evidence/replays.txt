@@ -65,60 +65,48 @@ Full logical export
 leanchecker
 Lean default kernel accepts the solution
 
-real	6m15.538s
-user	6m14.431s
-sys	0m0.945s
+real	5m52.325s
+user	5m51.260s
+sys	0m1.041s
 kernel_OK
 
 leanchecker-paranoid
 Lean default kernel accepts the solution
 
-real	7m49.776s
-user	7m47.720s
-sys	0m1.821s
+real	6m51.656s
+user	6m50.276s
+sys	0m1.360s
 paranoid_OK
 
 lean4lean
-[anonymous]:thmDecl IntermediateField.algHomAdjoinIntegralEquiv_symm_apply_gen: lean4lean took 43522
-[anonymous]:thmDecl Polynomial.iterate_derivative_map: lean4lean took 15092
-checked 159524 declarations
+[anonymous]:thmDecl IntermediateField.algHomAdjoinIntegralEquiv_symm_apply_gen: lean4lean took 43415
+[anonymous]:thmDecl Polynomial.iterate_derivative_map: lean4lean took 11741
+checked 159536 declarations
 
-real	8m17.784s
-user	8m16.549s
-sys	0m0.984s
+real	7m9.984s
+user	7m9.126s
+sys	0m0.849s
 lean4lean_OK
 
 con-ron (bundled)
 con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
-con-ron: parse done: 159553 fold records — 159545 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=5.890s (parse 5.890s)
-con-ron: install 0/159553 basis t=5.890s
-con-ron: install 50000/159553 thm Module.FaithfullyFlat.finsupp t=16.521s
-con-ron: install 100000/159553 thm _private.PaperLib.Analysis.AnalyticOMinimality.ExponentialField.0.Real.isUniversal_onBoundedFormula t=36.959s
-con-ron: install 150000/159553 thm Metric.infDist_le_infDist_of_subset t=61.458s
-con-ron: install done: 159553/159553 declarations installed, 157745 checks pending t=64.345s (install 58.455s)
-con-ron: check 50000/157745 definition Nat.Partrec.Code.const t=71.673s
-con-ron: check 100000/157745 definition FirstOrder.Language.IsTermFun.pow._f t=90.033s
-con-ron: check 150000/157745 theorem FirstOrder.Arithmetic.realize_inductionSentence._simp_1 t=115.968s
-con-ron: check done: 157745/157745 t=118.149s (check 53.804s)
-con-ron: done: parse 5.890s, install 58.455s, check 53.804s, 10 workers t=118.149s
-con-ron: accepted 159523 declarations (--verified)
+con-ron: accepted 159535 declarations (--verified)
 
-real	2m0.761s
-user	10m2.325s
-sys	0m2.326s
+real	1m48.545s
+user	9m4.252s
+sys	0m2.493s
 conron_OK
 
 con-ron (Palomar pin)
-lean-4.37.0-rc2-linux/bin/con-ron: OK
-con-ron: accepted 159527 declarations (--verified)
+con-ron: accepted 159539 declarations (--verified)
 
-real	0m52.578s
-user	1m33.465s
-sys	0m0.516s
+real	0m18.569s
+user	1m34.410s
+sys	0m0.467s
 PINNED_PASS
 
 Nanoda
-real	1m21.789s
-user	4m29.896s
-sys	0m1.095s
+real	1m7.707s
+user	3m38.172s
+sys	0m1.242s
 nanoda_OK

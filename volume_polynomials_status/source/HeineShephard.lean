@@ -14,5 +14,6 @@ public import HeineShephard.Formal.Classification
 public import HeineShephard.Sections.Horizontal
 public import HeineShephard.Arithmetic.DefinableValue
 public import HeineShephard.Arithmetic.General.Theorem64
+public import HeineShephard.Arithmetic.General.StateRecovery
 public import HeineShephard.Decision.Threshold
 public import HeineShephard.Diophantine.Equivalence

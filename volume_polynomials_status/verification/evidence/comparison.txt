@@ -25,16 +25,16 @@ GUEST_COMPARATOR_EXIT=0
 
 Fresh exports from the GitHub layout
 
-real	0m8.498s
-user	0m6.653s
-sys	0m1.641s
+real	0m7.996s
+user	0m6.432s
+sys	0m1.553s
 
-real	0m40.870s
-user	0m44.773s
-sys	0m4.211s
-   3474733  187764694 ../../logs/cmp16-C.ndjson
-  21017322 1144541646 ../../logs/cmp16-S.ndjson
+real	0m40.540s
+user	0m44.524s
+sys	0m3.990s
+   3474733  187764694 ../../logs/cmp20-C.ndjson
+  21017322 1144541646 ../../logs/cmp20-S.ndjson
   24492055 1332306340 total
-0d362f1a7e94f567669127f5a024ee0f6f77dda563d21319bf80e3a9fea55a97  ../../logs/cmp16-C.ndjson
-6a9ccaed0c6812d48a1bb243bef52fde3303823c75c0d142c501e5ecc67bfafd  ../../logs/cmp16-S.ndjson
+0d362f1a7e94f567669127f5a024ee0f6f77dda563d21319bf80e3a9fea55a97  ../../logs/cmp20-C.ndjson
+6a9ccaed0c6812d48a1bb243bef52fde3303823c75c0d142c501e5ecc67bfafd  ../../logs/cmp20-S.ndjson
 EXPORTS_IDENTICAL

@@ -40,4 +40,18 @@ theorem hilbert_equivalence (hn : 17 ≤ n) (hd : 3 ≤ d) :
     ((fun c : ArrayCode n d => ¬Realizable c) ≤₀ Hilbert.Solvable) :=
   ⟨hilbert_to_nonrealizability hn hd, nonrealizability_to_hilbert n (by omega)⟩
 
+/-- The final sentence of the corollary following Theorem 3.
+Each predicate is recursively enumerable. Every recursively enumerable
+predicate on natural numbers reduces to each of them, for the same fixed
+number of bodies and degree. -/
+theorem hilbert_and_rejection_complete (hn : 17 ≤ n) (hd : 3 ≤ d) :
+    REPred Hilbert.Solvable ∧
+    REPred (fun c : ArrayCode n d => ¬Realizable c) ∧
+    ∀ p : ℕ → Prop, REPred p →
+      (p ≤₀ Hilbert.Solvable) ∧ (p ≤₀ (fun c : ArrayCode n d => ¬Realizable c)) := by
+  refine ⟨Hilbert.solvable_re, CoRE.realization_complement_re n d (by omega), ?_⟩
+  intro p hp
+  have h := Hilbert.solvable_hard hp
+  exact ⟨h, h.trans (hilbert_to_nonrealizability hn hd)⟩
+
 end HeineShephard

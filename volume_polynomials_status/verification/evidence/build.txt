@@ -1,12 +1,12 @@
 Extract from the fresh Lake builds in the source layout
 
-✔ [21520/21637] Built verification.Examples (1.2s)
-✔ [21633/21637] Built Solution (3.4s)
-ℹ [21635/21637] Built verification.Assertions (2.2s)
-Build completed successfully (21637 jobs).
-real	4m53.832s
+✔ [21540/21639] Built verification.Examples (1.4s)
+✔ [21635/21639] Built Solution (3.4s)
+ℹ [21637/21639] Built verification.Assertions (2.2s)
+Build completed successfully (21639 jobs).
+real	4m53.479s
 DEFAULT_OK
-⚠ [21633/21635] Built Challenge (3.5s)
+⚠ [21635/21637] Built Challenge (3.5s)
 warning: source/Challenge.lean:133:8: declaration uses `sorry`
 warning: source/Challenge.lean:137:8: declaration uses `sorry`
 warning: source/Challenge.lean:141:8: declaration uses `sorry`
@@ -36,15 +36,15 @@ warning: source/Challenge.lean:890:8: declaration uses `sorry`
 warning: source/Challenge.lean:917:8: declaration uses `sorry`
 warning: source/Challenge.lean:922:8: declaration uses `sorry`
 warning: source/Challenge.lean:926:8: declaration uses `sorry`
-Build completed successfully (21635 jobs).
-real	0m7.640s
+Build completed successfully (21637 jobs).
+real	0m7.625s
 EXPLICIT_OK
 
 Separate certificate check
 
-real	0m2.446s
-user	0m1.142s
-sys	0m1.343s
+real	0m1.988s
+user	0m1.024s
+sys	0m1.037s
 EXAMPLES_OK
 
 Verso output sizes in bytes

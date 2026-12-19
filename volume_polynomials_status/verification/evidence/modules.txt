@@ -867,6 +867,7 @@ HeineShephard.Arithmetic.General.Series
 HeineShephard.Arithmetic.General.SignLink
 HeineShephard.Arithmetic.General.Signed
 HeineShephard.Arithmetic.General.Smoothing
+HeineShephard.Arithmetic.General.StateRecovery
 HeineShephard.Arithmetic.General.States
 HeineShephard.Arithmetic.General.Substitution
 HeineShephard.Arithmetic.General.Theorem64

@@ -39,7 +39,7 @@ import Solution
 #print axioms HeineShephard.Entry.Results.membership
 ```
 
-The full sequence of 560 named queries is in [Assertions.lean](../source/verification/Assertions.lean). For the exhaustive audit alone after building, run
+The full sequence of 566 named queries is in [Assertions.lean](../source/verification/Assertions.lean). For the exhaustive audit alone after building, run
 
 ```sh
 mkdir -p .lake/heine-shephard-checks

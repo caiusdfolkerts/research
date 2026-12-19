@@ -1,20 +1,29 @@
 Generated constructor or recursion implementations: 129.
 Solution: 1 modules, 123 declarations
-HeineShephard: 590 modules, 10431 declarations
+HeineShephard: 591 modules, 10443 declarations
 VolumePolynomials: 221 modules, 4820 declarations
 matrix_mortality: 37 modules, 2378 declarations
 mixed_volume: 4 modules, 135 declarations
 TauCeti: 736 modules, 16347 declarations
 PaperLib: 102 modules, 10542 declarations
-Auditing 44776 local declarations, including 11175 private names.
-Theorem declarations among these: 37306.
-Transitive closure: 162448 declarations.
+Auditing 44788 local declarations, including 11181 private names.
+Theorem declarations among these: 37317.
+Transitive closure: 162460 declarations.
 Axioms: [Quot.sound, Classical.choice, propext].
 Audit passed.
-Exporting 44647 logical roots with all dependencies.
+Exporting 44659 logical roots with all dependencies.
 Complete logical export written.
 
-real	8m3.988s
-user	7m59.053s
-sys	0m4.491s
+real	8m5.005s
+user	8m1.040s
+sys	0m3.851s
 AUDIT_ALL
+99e5d3be58983b15495610f08ffb67322c9a7d3c710291527ccec4cd80b84605  ../../logs/audit20-all.ndjson
+1696 Lean files, longest source/PaperLib/Analysis/AnalyticOMinimality/ExponentialElimination.lean (1497 lines)
+29 matching statements, no definition holes. Challenge has 932 lines and 41981 bytes.
+Advisory: Challenge exceeds the short-file recommendation.
+838 pinned library files, including 1 recorded adaptation(s).
+All 1692 proof modules occur in the Solution environment.
+Preflight passed.
+ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de  ../../lean-4.37.0-rc2-linux/bin/con-ron
+ALL_REPLAYS_OK

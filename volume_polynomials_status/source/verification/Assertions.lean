@@ -621,3 +621,12 @@ does the exhaustive dependency traversal, including private declarations. -/
 /-! ## Local constancy of the cycle index -/
 
 #print axioms TauCeti.Contour.Cycle.isLocallyConstant_windingNumber
+
+/-! ## The signed states on p. 33 and both completeness claims on p. 3 -/
+
+#print axioms HeineShephard.Arithmetic.General.polar_eq_of_breadth_eq
+#print axioms HeineShephard.Arithmetic.General.MixedData.recover
+#print axioms HeineShephard.Arithmetic.General.Printed.recover_support
+#print axioms HeineShephard.Arithmetic.General.Printed.recover_both
+#print axioms HeineShephard.Arithmetic.General.Printed.recover_realization
+#print axioms HeineShephard.hilbert_and_rejection_complete

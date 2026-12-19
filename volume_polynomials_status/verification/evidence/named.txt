@@ -568,8 +568,16 @@
 'HeineShephard.Curvature.coefficient_multinomial' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeineShephard.Curvature.realizes_multinomial' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TauCeti.Contour.Cycle.isLocallyConstant_windingNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeineShephard.Arithmetic.General.polar_eq_of_breadth_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeineShephard.Arithmetic.General.MixedData.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeineShephard.Arithmetic.General.Printed.recover_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeineShephard.Arithmetic.General.Printed.recover_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeineShephard.Arithmetic.General.Printed.recover_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HeineShephard.hilbert_and_rejection_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-real	0m3.729s
-user	0m2.875s
-sys	0m12.294s
+real	0m3.468s
+user	0m2.777s
+sys	0m12.706s
 AXIOMS_READ
