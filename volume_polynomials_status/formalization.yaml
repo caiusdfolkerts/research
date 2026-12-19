@@ -38,8 +38,6 @@ sources:
     location: "paper.pdf, §§1–6.1, particularly Theorems 1, 2 and 3 on pp. 2–3"
     note: >-
       The included manuscript fixes the version and the numbering.
-      See reading/Concordance.md for the correspondence, changes in proofs
-      and the two open questions.
 related_formalizations:
   - id: https://github.com/caiusdfolkerts/research/tree/e0696fddcd3d10b5d6461e62e9b2f02c4195be37/volume_polynomials
     relationship: adapts
@@ -111,7 +109,7 @@ fidelity:
     explicit finite codes with coverage proofs. The integer definitions
     are parameter-free in the specified languages. The exact threshold
     asked for in Question 2 and the short formula in Question 1 remain
-    open here. See reading/Concordance.md.
+    open here.
 status:
   scope: >-
     One entry for Theorems 1–3 and the numbered supporting results.
@@ -239,8 +237,6 @@ status:
       sorry_count: 0
       comparator_config: comparator.json
 alignment:
-  paper_to_lean: reading/Concordance.md
-  declaration_index: reading/Index.md
   standalone_statements: source/Challenge.lean
   details: >-
     Bodies may have empty interior. Binary coefficients are divided by the
@@ -250,12 +246,11 @@ alignment:
     completion for c alone is not asserted. The all-dimensional quadratic
     test includes the zero array. Enumeration gives a semidecision for
     rational nonmembers, with no time bound for members. The asymptotic
-    uses the additive o(1) inside the oscillatory braces. For a detailed
-    account of the alternative factorization and comparison of the two
-    optima see reading/Concordance.md. The paper and this version of the
-    proof replace the earlier project scope. Claims specific to the earlier
-    manuscript about forced shapes, polytopes and reconstruction are not
-    targets of this comparison. Priority has not been assessed.
+    uses the additive o(1) inside the oscillatory braces. The paper and
+    this version of the proof replace the earlier project scope. Claims
+    specific to the earlier manuscript about forced shapes, polytopes and
+    reconstruction are not targets of this comparison. Priority has not
+    been assessed.
   results:
     minkowski: "(1.1) (p. 2). Every tuple has a unique real coefficient array for all nonnegative weights. Its entries are nonnegative."
     elementary: "1(i) (p. 2). For one body or in dimension one, precisely the nonnegative arrays occur."

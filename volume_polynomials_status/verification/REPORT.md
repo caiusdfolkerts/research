@@ -2,7 +2,7 @@
 
 19 December 2026 · Linux x86-64 · Lean 4.36.0 (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`)
 
-The purpose of these checks is to separate three questions. Does the project compile? Do the proofs establish the independently stated claims? Which axioms occur anywhere in the selected proof library? The mathematical comparison with the [manuscript](../paper.pdf) is recorded separately in the [concordance](../reading/Concordance.md).
+The purpose of these checks is to separate three questions. Does the project compile? Do the proofs establish the independently stated claims? Which axioms occur anywhere in the selected proof library?
 
 ## Results
 

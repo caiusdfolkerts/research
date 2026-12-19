@@ -70,6 +70,6 @@ An optional third filename after `runtime.txt` requests an NDJSON logical export
 
 ## Scope of a pass
 
-The source checker is a hygiene test. It catches packaging errors and checks the two statement texts and target lists. The private environment audit checks actual declarations, including constants accessible only in proof bodies. The independent replays check exported logical terms. Comparator compares what the two modules mean. None of these programs decides whether the English manuscript is faithfully represented. The [reading guide](../reading/Concordance.md) and [index](../reading/Index.md) are provided for that separate judgement.
+The source checker is a hygiene test. It catches packaging errors and checks the two statement texts and target lists. The private environment audit checks actual declarations, including constants accessible only in proof bodies. The independent replays check exported logical terms. Comparator compares what the two modules mean. None of these programs decides whether the English manuscript is faithfully represented.
 
 The branch's [preflight workflow](../../.github/workflows/palomar.yml) runs the official reusable workflow on its exact commit. The local report does not establish a registry decision.

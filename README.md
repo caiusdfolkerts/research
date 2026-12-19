@@ -16,6 +16,6 @@ lake build
 
 ## Main results
 
-The [table of results](volume_polynomials_status/README.md#main-results) links each paper result to the corresponding Lean4 declaration. The [statement index](volume_polynomials_status/reading/Index.md) also links the paper pages, [Comparator targets](volume_polynomials_status/comparator.json) and underlying proofs.
+The [table of results](volume_polynomials_status/README.md#main-results) links each paper result to the corresponding Lean4 declaration. The [Comparator configuration](volume_polynomials_status/comparator.json) lists the 29 statements checked by Palomar.
 
-For the scope of this revision, AI assistance with the formalisation and the sources of supporting code, see [formalization.yaml](volume_polynomials_status/formalization.yaml). The badge reports mechanical preflight. Registration is a separate step.
+The badge reports mechanical preflight. Registration is a separate step.

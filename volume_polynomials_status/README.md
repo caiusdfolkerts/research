@@ -17,7 +17,7 @@ The default build includes the proofs, [axiom checks](source/verification/Assert
 
 ## Main results
 
-The table links the paper to the corresponding Lean4 declarations. The 29 compared names use the prefix `HeineShephard.Entry.Results`. The [index](reading/Index.md) gives the independent statements, proofs and paper pages for all 29 compared results. The [concordance](reading/Concordance.md) explains the intermediate arguments.
+The table links the paper to the corresponding Lean4 declarations. The 29 compared names use the prefix `HeineShephard.Entry.Results`.
 
 | Paper result | Lean statement |
 | --- | --- |
@@ -55,10 +55,8 @@ The table links the paper to the corresponding Lean4 declarations. The 29 compar
 | State recovery on p. 33 | [`recover_realization`](source/HeineShephard/Arithmetic/General/StateRecovery.lean#L134) |
 | Bounds following Question 2 | [`cubic_threshold`](source/Solution.lean#L441) |
 
-## Further details
+## Some notes
 
 The [statement file](source/Challenge.lean) imports only Mathlib. Its 29 proof placeholders specify exactly the theorems selected by [Comparator](comparator.json). All definitions are supplied. The [solution](source/Solution.lean) and its imports contain no placeholders or project axioms. The [verification record](verification/REPORT.md) covers the private declarations as well.
 
-The [reading guide](reading/Concordance.md) explains the scope of the results and the alternative proofs used in places, especially §5.4. Questions 1 and 2 remain open here.
-
-I wrote the paper and am responsible for the formalisation. I used OpenAI Codex (GPT-6) for the Lean proofs, porting earlier code, checking the statements and preparing the verification materials. The [metadata](formalization.yaml) and [source notes](docs/Provenance.md) record the division of work and credit the earlier libraries. The code is [Apache-2.0](LICENSE).
+Questions 1 and 2 remain open here.
