@@ -2,27 +2,17 @@ version: v0.4
 project:
   name: The Heine–Shephard problem
   description: >-
-    Which real homogeneous polynomials give the volume of a weighted
-    Minkowski sum of n nonempty compact convex sets in dimension d?
-    For positive n and d the locus is semialgebraic exactly when
-    min(n,d) ≤ 2, also the exact threshold for definability in the
-    restricted analytic field with exponentiation. These cases admit
-    primitive recursive tests on rational inputs at each fixed size.
-    In the plane an ordered Gram criterion yields polygons with at most
-    (r+2 choose 2) common oriented edge directions for rank r > 0.
-    In every dimension, nonnegativity and a uniformly enumerable family
-    of rational homogeneous quadratic inequalities characterize the
-    locus. Finite rational certificates characterize strict positivity
-    on its normalized slice. For d ≥ 2 compatible curvature moments
-    recover the support functions. An oscillatory asymptotic for a
-    convolution extremum gives a single restricted analytic function
-    which, together with the locus, defines the integers for n,d ≥ 3.
-    For n ≥ 4 and d ≥ 3 the locus suffices over the ordered field.
-    For n ≥ 17 and d ≥ 3 rational membership is complete for the
-    co-recursively enumerable sets under computable many-one reductions, and
-    nonmembership is equivalent under these reductions to Hilbert’s
-    tenth problem over the integers. The least number of bodies giving
-    undecidability for cubics lies between 3 and 17.
+    This formalization gives a characterization of the volume
+    polynomials of n compact convex sets in dimension d. The realization
+    locus is semialgebraic exactly when n ≤ 2 or d ≤ 2. In the plane, an
+    ordered Gram factorization constructs realizing polygons with at
+    most (r+2 choose 2) common oriented edge directions, where r > 0 is
+    the rank of the mixed-area matrix. In arbitrary dimension,
+    coefficient nonnegativity and a recursively enumerable family of
+    rational quadratic inequalities characterize the locus. For fixed n
+    ≥ 17 and d ≥ 3, membership on rational coefficient inputs is
+    co-recursively enumerable complete under computable many-one
+    reductions.
   authors: [Caius Folkerts]
   responsible_maintainers: [Caius Folkerts]
   license: Apache-2.0
