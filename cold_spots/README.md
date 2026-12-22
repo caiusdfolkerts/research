@@ -1,14 +1,12 @@
-# Universal cold spots of E8 and related lattices
+# Universal Gaussian minima of Dₙ⁺
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-cold_spots.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-cold_spots.yml)
 
-[Paper (PDF)](paper.pdf) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/cold_spots/source/paper_verification/lattice007.lean#L2327-L2337) · [Result index](#main-results)
+[Paper (PDF)](paper.pdf) · [TeX](https://caiusfolkerts.com/research/papers/universal-gaussian-minima/universal-gaussian-minima-tex.zip) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/cold_spots/source/paper_verification/lattice007.lean#L2327-L2337) · [Result index](#main-results)
 
-[Paper on my website](https://caiusfolkerts.com/research/papers/lattice-cold-spots/)
+[Paper on my website](https://caiusfolkerts.com/research/papers/universal-gaussian-minima/)
 
-The research index lists this work as [Universal Gaussian minima](https://caiusfolkerts.com/research/papers/universal-gaussian-minima/).
-
-This project contains the full Lean4 formalisation for all principal results in my paper *Universal cold spots of E8 and related lattices*.
+This project contains the full Lean4 formalisation for all principal results in my paper *Universal Gaussian minima of Dₙ⁺*.
 
 This formalisation has been independently verified with Palomar ([PALOMAR-2026-11-19-000011 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000011&version=1)). The entry covers the deep-hole minima of Gaussian lattice sums (Theorem 1.1), their extension to positive mixtures (Corollary 1.2), and the covering-radius table.
 
@@ -22,6 +20,8 @@ lake build
 ```
 
 ## Main results
+
+Numbered references below follow the version used for the Lean formalisation. The linked paper has been revised.
 
 Here's a guide to help you navigate this repo! All verified theorems/propositions/corollaries are linked to their corresponding Lean4 declarations in the table below.
 

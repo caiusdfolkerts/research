@@ -1,12 +1,12 @@
-# Compatibility and realization of coordinate projection areas
+# Projection area matrices of rank at most three
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-projection_areas.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-projection_areas.yml)
 
-[Paper (PDF)](paper.pdf) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/projection_areas/source/main.lean#L536-L540) · [Result index](#main-results)
+[Paper (PDF)](paper.pdf) · [TeX](https://caiusfolkerts.com/research/papers/coordinate-projection-areas/coordinate-projection-areas-tex.zip) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/projection_areas/source/main.lean#L536-L540) · [Result index](#main-results)
 
 [Paper on my website](https://caiusfolkerts.com/research/papers/coordinate-projection-areas/)
 
-This project contains the full Lean4 formalisation for all principal results in my paper *Compatibility and realization of coordinate projection areas*.
+This project contains the full Lean4 formalisation for all principal results in my paper *Projection area matrices of rank at most three*.
 
 This formalisation has been independently verified with Palomar ([PALOMAR-2026-11-20-000004 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-20-000004&version=1)). The entry covers rank-three nonapproximation (Theorem 1.1), boundary quartet compatibility, the escape and closure formulas, strict realization with a vertex bound, and the rank-at-most-three classification (Theorem 6.2).
 
@@ -20,6 +20,8 @@ lake build
 ```
 
 ## Main results
+
+Numbered references below follow the version used for the Lean formalisation. The linked paper has been revised.
 
 Here's a guide to help you navigate this repo! All verified theorems/propositions/corollaries are linked to their corresponding Lean4 declarations in the table below.
 

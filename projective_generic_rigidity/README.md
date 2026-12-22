@@ -1,14 +1,16 @@
-# Projective generic rigidity of convex polytopes
+# Infinitesimally rigid projective images of polytopes
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-projective_generic_rigidity.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-projective_generic_rigidity.yml)
 
-[Paper (PDF)](paper.pdf) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/projective_generic_rigidity/source/Rigidity/Main.lean#L34-L39) · [Result index](#main-results)
+[Paper (PDF)](paper.pdf) · [TeX](https://caiusfolkerts.com/research/papers/projective-generic-rigidity/projective-generic-rigidity-tex.zip) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/projective_generic_rigidity/source/Rigidity/Main.lean#L34-L39) · [Result index](#main-results)
 
-Lean 4 proofs of Theorems 1.1 and 1.2 of [Projective generic rigidity of convex polytopes](https://caiusfolkerts.com/research/papers/projective-generic-rigidity/).
+Lean 4 proofs of the main results of [Infinitesimally rigid projective images of polytopes](https://caiusfolkerts.com/research/papers/projective-generic-rigidity/).
 
 Every convex polytope of dimension $d\ge 3$ has infinitesimally rigid admissible projective images arbitrarily close to it. The constraints are the edge lengths and facet coplanarities. The generic nullity is $\binom{d+1}{2}$ on each projective orbit and on every irreducible component of the real Zariski closure of the convex realisation space.
 
 ## Main results
+
+Numbered references below follow the version used for the Lean formalisation. The linked paper has been revised.
 
 The declarations are in the namespace `ProjectiveRigidity`. Start with [Main.lean](source/Rigidity/Main.lean).
 

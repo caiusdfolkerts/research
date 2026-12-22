@@ -1,12 +1,12 @@
-# Rank-three obstructions to coordinate projection volumes
+# A rank-three obstruction to prescribed projection volumes
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-rank_three_projection_volumes.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-rank_three_projection_volumes.yml)
 
-[Paper (PDF)](paper.pdf) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/rank_three_projection_volumes/source/development/combined.lean#L1968-L1983) · [Result index](#main-results)
+[Paper (PDF)](paper.pdf) · [TeX](https://caiusfolkerts.com/research/papers/rank-three-projection-volumes/rank-three-projection-volumes-tex.zip) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/rank_three_projection_volumes/source/development/combined.lean#L1968-L1983) · [Result index](#main-results)
 
 [Paper on my website](https://caiusfolkerts.com/research/papers/rank-three-projection-volumes/)
 
-This project contains the full Lean4 formalisation for all principal results in my paper *Rank-three obstructions to coordinate projection volumes*.
+This project contains the full Lean4 formalisation for all principal results in my paper *A rank-three obstruction to prescribed projection volumes*.
 
 This formalisation has been independently verified with Palomar ([PALOMAR-2026-11-19-000024 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000024&version=1)). The entry covers the rank-three obstruction (Theorem 1.1) and the compactification by marked segments, including its affine-dimension bound (Theorem 3.1).
 
@@ -20,6 +20,8 @@ lake build
 ```
 
 ## Main results
+
+Numbered references below follow the version used for the Lean formalisation. The linked paper has been revised.
 
 Here's a guide to help you navigate this repo! All verified theorems/propositions/corollaries are linked to their corresponding Lean4 declarations in the table below. Note declaration names use `RankThreeProjection`.
 

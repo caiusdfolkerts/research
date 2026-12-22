@@ -1,10 +1,10 @@
-# Barycentric subdivision and face rings
+# Barycentric subdivision preserves face rings as modules
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-barycentric_invariance.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-barycentric_invariance.yml)
 
-[Paper (PDF)](paper.pdf) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/barycentric_invariance/source/theorem13.lean#L10483-L10486) · [Result index](#main-results)
+[Paper (PDF)](paper.pdf) · [TeX](https://caiusfolkerts.com/research/papers/barycentric-face-rings/barycentric-face-rings-tex.zip) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/barycentric_invariance/source/theorem13.lean#L10483-L10486) · [Result index](#main-results)
 
-This project contains the full Lean4 formalisation for all principal results in my paper *Barycentric subdivision and face rings*.
+This project contains the full Lean4 formalisation for all principal results in my paper *Barycentric subdivision preserves face rings as modules*.
 
 ## Verification
 
@@ -16,6 +16,8 @@ lake build
 ```
 
 ## Main results
+
+Numbered references below follow the version used for the Lean formalisation. The linked paper has been revised.
 
 Here's a guide to help you navigate this repo! All verified theorems/propositions/corollaries are linked to their corresponding Lean4 declarations in the table below. Note declaration names use `FourPapers.Universal`.
 

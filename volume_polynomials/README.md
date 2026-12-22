@@ -2,7 +2,7 @@
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-heine_shephard.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-heine_shephard.yml)
 
-[Paper (PDF)](../heine_shephard/paper.pdf) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L216-L217) · [Result index](#main-results)
+[Paper (PDF)](../heine_shephard/paper.pdf) · [TeX](https://caiusfolkerts.com/research/papers/volume-polynomials/volume-polynomials-tex.zip) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L216-L217) · [Result index](#main-results)
 
 This project contains the full Lean4 formalisation for all principal results in my paper *The Heine–Shephard problem*.
 

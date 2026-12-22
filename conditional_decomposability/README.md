@@ -1,12 +1,12 @@
-# On conditionally decomposable polytopes
+# The minimum number of vertices of a conditionally decomposable polytope
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-conditional_decomposability.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-conditional_decomposability.yml)
 
-[Paper (PDF)](paper.pdf) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/conditional_decomposability/source/consolidated_dev/conditional_complete_integration.lean#L7832-L7836) · [Result index](#main-results)
+[Paper (PDF)](paper.pdf) · [TeX](https://caiusfolkerts.com/research/papers/conditional-decomposability/conditional-decomposability-tex.zip) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/conditional_decomposability/source/consolidated_dev/conditional_complete_integration.lean#L7832-L7836) · [Result index](#main-results)
 
 [Paper on my website](https://caiusfolkerts.com/research/papers/conditional-decomposability/)
 
-This project contains the full Lean4 formalisation for all principal results in my paper *On conditionally decomposable polytopes*.
+This project contains the full Lean4 formalisation for all principal results in my paper *The minimum number of vertices of a conditionally decomposable polytope*.
 
 This formalisation has been independently verified with Palomar ([PALOMAR-2026-11-19-000010 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000010&version=1)). The entry covers the sharp vertex threshold (Theorem 1), examples attaining it in every dimension, and determination of decomposability by the face lattice below the threshold.
 
@@ -20,6 +20,8 @@ lake build
 ```
 
 ## Main results
+
+Numbered references below follow the version used for the Lean formalisation. The linked paper has been revised.
 
 Here's a guide to help you navigate this repo! All verified theorems/propositions/corollaries are linked to their corresponding Lean4 declarations in the table below. Note declaration names use `Papers.Polytopes`.
 

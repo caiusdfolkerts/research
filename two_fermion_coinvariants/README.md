@@ -2,7 +2,7 @@
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-two_fermion_coinvariants.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-two_fermion_coinvariants.yml)
 
-[Paper (PDF)](paper.pdf) · Lean [1.1](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/two_fermion_coinvariants/reading/paper_verification/fermion_theorem_one_one.lean#L36-L56) · [1.2](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/two_fermion_coinvariants/reading/paper_verification/fermion_theorem_one_two.lean#L35-L44) · [Result index](#main-results)
+[Paper (PDF)](paper.pdf) · [TeX](https://caiusfolkerts.com/research/papers/two-fermion-coinvariants/two-fermion-coinvariants-tex.zip) · Lean [1.1](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/two_fermion_coinvariants/reading/paper_verification/fermion_theorem_one_one.lean#L36-L56) · [1.2](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/two_fermion_coinvariants/reading/paper_verification/fermion_theorem_one_two.lean#L35-L44) · [Result index](#main-results)
 
 This project contains the full Lean4 formalisation for all principal results in my paper *Monomial bases for two-fermion coinvariants*.
 
@@ -16,6 +16,8 @@ lake build
 ```
 
 ## Main results
+
+Numbered references below follow the version used for the Lean formalisation. The linked paper has been revised.
 
 Here's a guide to help you navigate this repo! All verified theorems/propositions/corollaries are linked to their corresponding Lean4 declarations in the table below. Note declaration names use `PaperVerification.Fermion`.
 

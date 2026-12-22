@@ -2,7 +2,7 @@
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-cubical_lower_bound.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-cubical_lower_bound.yml)
 
-[Paper (PDF)](paper.pdf) · Lean [Edges](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/cubical_lower_bound/source/cubical/polytope/main.lean#L25-L27) · [Faces](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/cubical_lower_bound/source/cubical/polytope/face_bounds.lean#L83-L87) · [Facets](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/cubical_lower_bound/source/cubical/polytope/face_bounds.lean#L106-L109) · [Result index](#main-results)
+[Paper (PDF)](paper.pdf) · [TeX](https://caiusfolkerts.com/research/papers/cubical-polytopes/cubical-polytopes-tex.zip) · Lean [Edges](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/cubical_lower_bound/source/cubical/polytope/main.lean#L25-L27) · [Faces](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/cubical_lower_bound/source/cubical/polytope/face_bounds.lean#L83-L87) · [Facets](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/cubical_lower_bound/source/cubical/polytope/face_bounds.lean#L106-L109) · [Result index](#main-results)
 
 [Paper on my website](https://caiusfolkerts.com/research/papers/cubical-polytopes/)
 

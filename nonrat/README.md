@@ -2,7 +2,7 @@
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-nonrat.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-nonrat.yml)
 
-[Paper](https://caiusfolkerts.com/research/papers/fifteen-vertex-nonrational-polytope/) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/nonrat/Fifteen.lean#L64-L65) · [Result index](#main-results)
+[Paper (PDF)](paper.pdf) · [TeX](https://caiusfolkerts.com/research/papers/fifteen-vertex-nonrational-polytope/fifteen-vertex-nonrational-polytope-tex.zip) · [Paper page](https://caiusfolkerts.com/research/papers/fifteen-vertex-nonrational-polytope/) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/nonrat/Fifteen.lean#L64-L65) · [Result index](#main-results)
 
 This project contains the Lean 4 formalisation of my paper *A nonrational four-polytope with fifteen vertices*. We construct a convex four-polytope with fifteen vertices whose face lattice can be realised over a subfield of the reals exactly when that field contains the square root of five.
 

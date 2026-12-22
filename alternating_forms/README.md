@@ -2,7 +2,7 @@
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-alternating_forms.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-alternating_forms.yml)
 
-[Paper (PDF)](paper.pdf) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/alternating_forms/source/paper_verification/main_statements1.lean#L36-L49) · [Result index](#guide)
+[Paper (PDF)](paper.pdf) · [TeX](https://caiusfolkerts.com/research/papers/exterior-algebra-two-quadrics/exterior-algebra-two-quadrics-tex.zip) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/alternating_forms/source/paper_verification/main_statements1.lean#L36-L49) · [Result index](#guide)
 
 This project contains the full Lean4 formalisation to Theorems 1.1, 1.3 and most algebraic results in Sections 5 and 7 from my paper *Hilbert series of exterior algebras modulo two quadrics*. I’m still working on the formalisation of the general geometric statement of Theorem 1.2 and parts of Theorem 4.1, but I expect them to be ready in a few days.
 
@@ -18,6 +18,8 @@ lake build
 ## Guide
 
 Here's a guide to help you navigate this repo! All verified theorems/propositions/corollaries are linked to their corresponding Lean4 declarations in the table below. Note declaration names use `PaperVerification.AlternatingForms`.
+
+Numbered references below follow the version used for the Lean formalisation. The linked paper has been revised.
 
 | Paper result | Lean statement |
 | --- | --- |

@@ -1,10 +1,10 @@
-# A counterexample to Smilansky's conjecture
+# A counterexample to Smilansky’s conjecture
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-cubical_indecomposability.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-cubical_indecomposability.yml)
 
-[Paper (PDF)](paper.pdf) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/cubical_indecomposability/reading/cubical_indecomposability/main.lean#L56-L65) · [Result index](#main-results)
+[Paper (PDF)](paper.pdf) · [TeX](https://caiusfolkerts.com/research/papers/smilansky-counterexample/smilansky-counterexample-tex.zip) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/cubical_indecomposability/reading/cubical_indecomposability/main.lean#L56-L65) · [Result index](#main-results)
 
-This project contains the full Lean4 formalisation for all principal results in my paper *A counterexample to Smilansky's conjecture*.
+This project contains the full Lean4 formalisation for all principal results in my paper *A counterexample to Smilansky’s conjecture*.
 
 ## Verification
 
@@ -16,6 +16,8 @@ lake build
 ```
 
 ## Main results
+
+Numbered references below follow the version used for the Lean formalisation. The linked paper has been revised.
 
 Here's a guide to help you navigate this repo! All verified theorems/propositions/corollaries are linked to their corresponding Lean4 declarations in the table below. Note declaration names use `CubicalIndecomposability`.
 

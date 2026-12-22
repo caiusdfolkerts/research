@@ -2,7 +2,7 @@
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-wishart.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-wishart.yml)
 
-[Paper (PDF)](paper.pdf) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/wishart/source/wishart/verified/core01.lean#L2081-L2097) · [Result index](#main-results)
+[Paper (PDF)](paper.pdf) · [TeX](https://caiusfolkerts.com/research/papers/wishart-product-inequality/wishart-product-inequality-tex.zip) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/wishart/source/wishart/verified/core01.lean#L2081-L2097) · [Result index](#main-results)
 
 This project contains the full Lean4 formalisation for all principal results in my paper *The Wishart product inequality*.
 

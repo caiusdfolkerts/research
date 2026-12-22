@@ -2,7 +2,7 @@
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-polymatroidal_ideals.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-polymatroidal_ideals.yml)
 
-[Paper (PDF)](paper.pdf) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/polymatroidal_ideals/reading/characterizations/monomial_normal_form.lean#L121-L124) · [Result index](#main-results)
+[Paper (PDF)](paper.pdf) · [TeX](https://caiusfolkerts.com/research/papers/polymatroidal-ideals/polymatroidal-ideals-tex.zip) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/7ce3bbb734a342451cc1e990533e2cc63168a90e/polymatroidal_ideals/reading/characterizations/monomial_normal_form.lean#L121-L124) · [Result index](#main-results)
 
 [Paper on my website](https://caiusfolkerts.com/research/papers/polymatroidal-ideals/)
 
