@@ -14,7 +14,7 @@ Each project builds independently with Github actions. If the badge is green, th
 
 Most formalisations have been verified independently via the Palomar registry, including comparator and editorial checks.  
 
-If you find any improvements, please raise an issue or contact me at [caiusfolkerts@gmail.com](mailto:caiusfolkerts@gmail.com).
+If you find any improvements, please raise an issue or contact me at [caiusdfolkerts@gmail.com](mailto:caiusdfolkerts@gmail.com).
 
 | Project | Build | Result |
 | --- | --- | --- |
