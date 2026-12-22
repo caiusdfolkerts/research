@@ -6,7 +6,7 @@
 
 [Paper on my website](https://caiusfolkerts.com/research/papers/cubical-polytopes/)
 
-This project contains the full Lean4 formalisation for all principal results in my paper *Face numbers of cubical polytopes*.
+This project contains the Lean 4 formalisation of the lower bounds and their sharpness for stacked cubical polytopes in the [bundled manuscript](paper.pdf). The expanded manuscript on my website also proves the converse equality characterization and the dimension-seven cone result; these additions are not covered by the formalisation here.
 
 This formalisation has been independently verified with Palomar ([PALOMAR-2026-12-06-000027 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000027&version=1)). The entry covers the v9 manuscript’s edge bound (Theorem 1.1), higher-face bounds, equality for stacked cubical polytopes, and the strengthened edge bound for closed bipartite cubical homology manifolds.
 
