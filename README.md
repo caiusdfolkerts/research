@@ -2,7 +2,7 @@
 
 [![All projects verified](https://github.com/caiusdfolkerts/research/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/caiusdfolkerts/research/actions/workflows/lean.yml)
 
-**Updates:** Google DeepMind’s Formal Conjectures project recently merged my Lean statements of the minimum-vertex questions for nonrational four-polytopes, including the statement of my 15-vertex result with a link to its independently verified Lean proof. [Pull request #9564](https://github.com/google-deepmind/formal-conjectures/pull/9564)
+**Updates:** Google DeepMind’s Formal Conjectures project recently merged my Lean statements of the minimum-vertex questions for nonrational four-polytopes, including the statement of my 15-vertex result. See [Pull request #9564](https://github.com/google-deepmind/formal-conjectures/pull/9564)
 
 My paper *A counterexample to Smilansky’s conjecture* was also cited by Guillermo Pineda-Villavicencio in his paper *Indecomposable polytopes with decomposable faces*. See [§1.1 of the preprint](https://arxiv.org/html/2612.14887v1#S1.SS1).
 
