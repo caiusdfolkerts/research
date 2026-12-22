@@ -1,4 +1,4 @@
-# A rank-three obstruction to prescribed projection volumes
+# Coordinate projection volumes in five dimensions
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-rank_three_projection_volumes.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-rank_three_projection_volumes.yml)
 
@@ -6,7 +6,7 @@
 
 [Paper on my website](https://caiusfolkerts.com/research/papers/rank-three-projection-volumes/)
 
-This project contains the full Lean4 formalisation for all principal results in my paper *A rank-three obstruction to prescribed projection volumes*.
+This project contains the full Lean4 formalisation for all principal results in my paper *Coordinate projection volumes in five dimensions*.
 
 This formalisation has been independently verified with Palomar ([PALOMAR-2026-11-19-000024 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000024&version=1)). The entry covers the rank-three obstruction (Theorem 1.1) and the compactification by marked segments, including its affine-dimension bound (Theorem 3.1).
 
