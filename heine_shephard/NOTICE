@@ -2,8 +2,8 @@ The Heine–Shephard problem
 Copyright 2026 Caius Folkerts
 
 The original Lean development and its documentation use the Apache
-License, Version 2.0. The manuscript paper.pdf retains its original
-copyright. Reused software retains its own authorship and notices.
+License, Version 2.0. Both versions of the manuscript retain their
+original copyright. Reused software retains its own authorship and notices.
 
 This package includes parts of the earlier Folkerts volume-polynomial
 and mixed-volume projects, selected Google DeepMind PaperLib sources,

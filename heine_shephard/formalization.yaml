@@ -35,7 +35,7 @@ sources:
     id: "urn:sha256:3184cfe7056eaf0b26020127087cb0c5a14e5dc3845e4e1413a36d78051d2fe4"
     type: paper
     relationship: formalizes
-    location: "paper.pdf, §§1–6.1, particularly Theorems 1, 2 and 3 on pp. 2–3"
+    location: "docs/formalised.pdf, §§1–6.1, particularly Theorems 1, 2 and 3 on pp. 2–3"
     note: >-
       The included manuscript fixes the version and the numbering.
 related_formalizations:

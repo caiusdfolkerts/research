@@ -2,7 +2,7 @@
 
 ## Paper and formalisation
 
-Caius Folkerts wrote [The Heine–Shephard problem](../paper.pdf). The manuscript is the mathematical source for this version. It is identified by SHA-256 `3184cfe7056eaf0b26020127087cb0c5a14e5dc3845e4e1413a36d78051d2fe4`.
+Caius Folkerts wrote [The Heine–Shephard problem](formalised.pdf). The manuscript is the mathematical source for this version. It is identified by SHA-256 `3184cfe7056eaf0b26020127087cb0c5a14e5dc3845e4e1413a36d78051d2fe4`.
 
 Folkerts directed the formalisation and identified the earlier work. A lead OpenAI Codex agent and three subagents using GPT-6 wrote the Lean statements and proofs, ported and selected existing modules, compared statements across the project and prepared the verification tools and documentation. Some proofs in Lean take a different route from the one in the paper, especially in §§4, 5.2 and 5.4. The resulting review is an internal agent review. See the [structured disclosure](../formalization.yaml) for the automation and review fields.
 

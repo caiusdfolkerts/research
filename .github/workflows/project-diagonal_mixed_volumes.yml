@@ -1,6 +1,6 @@
 # This workflow URL is linked from the paper page. The only build is Lean heine_shephard.
-name: Heine–Shephard (diagonal_mixed_volumes)
-run-name: 'Heine–Shephard · Lean build #${{ github.event.workflow_run.run_number }} · ${{ github.event.workflow_run.conclusion }}'
+name: Heine–Shephard status (diagonal_mixed_volumes)
+run-name: 'Status of Lean heine_shephard #${{ github.event.workflow_run.run_number }} · ${{ github.event.workflow_run.conclusion }}'
 
 on:
   workflow_run:

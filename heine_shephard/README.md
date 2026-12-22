@@ -4,7 +4,7 @@
 
 [Paper (PDF)](paper.pdf) · [TeX](https://caiusfolkerts.com/research/papers/volume-polynomials/volume-polynomials-tex.zip) · [Lean statement](https://github.com/caiusdfolkerts/research/blob/402cd0b33650a35c3b97f8c5bd88414a69117913/heine_shephard/source/Solution.lean#L216-L217) · [Result index](#main-results)
 
-This project contains the full Lean4 formalisation for all principal results in my paper *The Heine–Shephard problem*.
+The Lean proofs and theorem numbers below refer to the [formalised version](docs/formalised.pdf) of *The Heine–Shephard problem*. The [current paper](paper.pdf) revises the results and their numbering.
 
 ## Verification
 

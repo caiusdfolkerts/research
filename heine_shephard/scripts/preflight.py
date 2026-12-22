@@ -164,7 +164,8 @@ def main() -> None:
         require(owners == modules, f"Import closure differs from source tree: {sorted(owners ^ modules)}")
         print(f"All {len(owners)} proof modules occur in the Solution environment.")
     if args.release:
-        require(hashes.get("paper.pdf") == PAPER, "Wrong paper")
+        require(hashes.get("docs/formalised.pdf") == PAPER,
+                "docs/formalised.pdf must match the manuscript used for the Lean statements")
         expected = {}
         for row in (ROOT / "CHECKSUMS.sha256").read_text(encoding="utf-8").splitlines():
             digest, path = row.split("  ", 1)
