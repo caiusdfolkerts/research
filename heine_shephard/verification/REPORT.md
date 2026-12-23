@@ -47,7 +47,7 @@ The [comparison](evidence/comparison.txt) checks two ways of building the statem
 
 The [diagnostic](../source/verification/Compare.lean) checks the types and universe parameters of all target theorems and the full exported declarations of the other dependencies. Only the 29 theorem bodies and the placeholder constant they use on the statement side are excluded. The diagnostic rejects the placeholder constant anywhere in the Solution export. The two statement file exports can differ in the source locations of their placeholders.
 
-The host build, export and replay checks ran on a RunPod instance. The page 33 reconstruction and the explicit completeness corollary are supporting results included in the full-library replay. The [official preflight](https://github.com/caiusdfolkerts/research/actions/runs/50533636582) passed on the [submitted revision](https://github.com/caiusdfolkerts/research/tree/349341936a9c67a4664ffdf4340971cfb0ba38f6/volume_polynomials_status). Its Lean sources, paper, Comparator configuration and dependency pins are identical to the ones here.
+The host build, export and replay checks ran on a RunPod instance. The reconstruction of the state bodies and the explicit completeness corollary are supporting results included in the full-library replay. The [official preflight](https://github.com/caiusdfolkerts/research/actions/runs/50533636582) passed on the [submitted revision](https://github.com/caiusdfolkerts/research/tree/349341936a9c67a4664ffdf4340971cfb0ba38f6/volume_polynomials_status). Its Lean sources, Comparator configuration and dependency pins are identical to the ones here.
 
 ## Identifying the checked objects
 

@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
-PAPER = "3184cfe7056eaf0b26020127087cb0c5a14e5dc3845e4e1413a36d78051d2fe4"
+PAPER = "f83b5807cd88cd7bf3f9f6c54ddbba286ec11858163253f641eb92fb92c3f9cc"
 SKIP = {".git", ".lake", "__pycache__"}
 HEADER = re.compile(r"\s*module(?![\w'])")
 BANNED = re.compile(
@@ -164,8 +164,7 @@ def main() -> None:
         require(owners == modules, f"Import closure differs from source tree: {sorted(owners ^ modules)}")
         print(f"All {len(owners)} proof modules occur in the Solution environment.")
     if args.release:
-        require(hashes.get("docs/formalised.pdf") == PAPER,
-                "docs/formalised.pdf must match the manuscript used for the Lean statements")
+        require(hashes.get("paper.pdf") == PAPER, "Checksum mismatch for paper.pdf")
         expected = {}
         for row in (ROOT / "CHECKSUMS.sha256").read_text(encoding="utf-8").splitlines():
             digest, path = row.split("  ", 1)
