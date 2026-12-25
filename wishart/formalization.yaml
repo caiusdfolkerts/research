@@ -43,7 +43,7 @@ automation:
         reconstructed. Packaging copies substantive proofs and extracts an
         independent custom-definition closure for all selected principal results.
         Packaging also names canonical proposition witnesses and uses genuine
-        whole-value equalities and built-in definition equations for fidelity.
+        whole-value equalities and explicit definition equations for fidelity.
 review:
   status: unchecked
   notes: >-
@@ -81,9 +81,9 @@ fidelity:
     Original paper theorem proofs, hypotheses and functional input models
     are retained. Whole real and complex superclass record equalities and
     original-formula equalities provide explicit semantic preservation checks.
-    Sixteen generated Lean equations and seventeen explicitly stated identities
-    specify complete defining formulas. Lean checks the explicit identities
-    by reflexivity against the definitions in the proof development.
+    Explicitly named identities specify complete defining formulas. Lean checks
+    them by reflexivity against the definitions in the proof development.
+    The underlying definitions are included in the Comparator configuration.
     The product-Haar support instance now gives a proved local product
     translation-measurability record. All three component measures and the
     exact nested product formula are unchanged.
@@ -103,8 +103,8 @@ comparison_support:
   note: >-
     The original twenty principal/support targets are retained. Ten additional
     complete primitive value specifications, gauge record specifications,
-    proved proposition witnesses, constructor support, and thirty-three defining
-    equations support the comparison of those twenty results.
+    proved proposition witnesses, constructor support, and explicitly named
+    defining equations support the comparison of those twenty results.
     The semantic definition targets have genuine literal values in Challenge
     and their entire records/functions are fixed by the compared equality
     specifications; they are not unconstrained function or geometry holes.
