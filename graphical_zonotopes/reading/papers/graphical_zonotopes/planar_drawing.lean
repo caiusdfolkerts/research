@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Combinatorics.Graph.Maps
 public import Mathlib.Combinatorics.Graph.Simple
+public import Mathlib.Combinatorics.SimpleGraph.Dart
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 public import Mathlib.Data.Set.Card
 public import Schoenflies.Graph.Drawing
@@ -115,5 +116,71 @@ theorem HasPlaneDrawing.mono {V : Type*} {G H : SimpleGraph V}
     (hG : HasPlaneDrawing G) (hHG : H ≤ G) : HasPlaneDrawing H := by
   obtain ⟨p,hp,drawing,hd⟩ := hG
   exact ⟨p,hp,drawing,hd.restrictSimpleAdapter (PlaneDrawing.planeGraph_mono hHG p)⟩
+
+open Schoenflies unitInterval in
+/-- A family of arcs indexed by darts is realized by a drawing with precisely the given
+traces if and only if reversal preserves each trace, the only vertices on an edge are its
+ends, and distinct edges meet only at vertices. No finiteness assumption is needed. -/
+theorem PlaneDrawing.exists_isDrawing_iff_dartArcs {V : Type*} (G : SimpleGraph V)
+    (p : V → Plane) (hp : Function.Injective p) (A : G.Dart → Set Plane) :
+    (∃ drawing, Graph.IsDrawing (PlaneDrawing.planeGraph G p) drawing ∧
+      ∀ d : G.Dart, Graph.edgeArc drawing d.edge = A d) ↔
+      (∀ d, IsArcBetween (A d) (p d.fst) (p d.snd)) ∧ (∀ d, A d.symm = A d) ∧
+      (∀ d w, p w ∈ A d → w = d.fst ∨ w = d.snd) ∧
+      (∀ d b, d.edge ≠ b.edge → A d ∩ A b ⊆ Set.range p) := by
+  let H := PlaneDrawing.planeGraph G p
+  have link (d : G.Dart) : H.IsLink d.edge (p d.fst) (p d.snd) :=
+    (PlaneDrawing.planeGraph_isLink G p hp _ _ _).mpr ⟨rfl, d.adj⟩
+  constructor
+  · rintro ⟨drawing, hd, ht⟩
+    refine ⟨fun d ↦ ht d ▸ hd.edge_isArcBetween (link d), ?_, ?_, ?_⟩
+    · intro d
+      rw [← ht, ← ht, d.edge_symm]
+    · intro d w hw
+      rw [← ht] at hw
+      have hw' : p w ∈ V(H) := by
+        rw [PlaneDrawing.planeGraph_vertexSet]
+        exact ⟨w, rfl⟩
+      exact (hd.vertex_mem_edgeArc (link d) hw' hw).imp (fun h ↦ hp h) (fun h ↦ hp h)
+    · intro d b h
+      rw [← ht, ← ht, ← PlaneDrawing.planeGraph_vertexSet G p]
+      exact fun _ hz ↦ hd.arcs_meet_at_vertex d.edge_mem b.edge_mem h hz.1 hz.2
+  · rintro ⟨ha, hs, hv, hm⟩
+    have hasDart (e : Sym2 V) (he : e ∈ E(H)) : ∃ d : G.Dart, d.edge = e := by
+      induction e using Sym2.inductionOn with
+      | _ x y => exact ⟨⟨(x, y), he⟩, rfl⟩
+    -- Choose one orientation per edge. Its trace works for either orientation.
+    have hex (e : Sym2 V) (he : e ∈ E(H)) :
+        ∃ γ : ℝ → Plane, (ContinuousOn γ I ∧ Set.InjOn γ I ∧ H.IsLink e (γ 0) (γ 1)) ∧
+          ∀ d : G.Dart, d.edge = e → γ '' I = A d := by
+      obtain ⟨d, rfl⟩ := hasDart e he
+      obtain ⟨γ, hc, hi, ht, h₀, h₁⟩ := ha d
+      refine ⟨γ, ⟨hc, hi, ?_⟩, fun b eb ↦ ht.trans ?_⟩
+      · rw [h₀, h₁]
+        exact link d
+      rcases (SimpleGraph.dart_edge_eq_iff b d).mp eb with rfl | rfl
+      · rfl
+      · exact (hs d).symm
+    choose! draw hparam hdraw using hex
+    have trace (d : G.Dart) : Graph.edgeArc draw d.edge = A d := hdraw _ d.edge_mem d rfl
+    have inc (e : Sym2 V) (he : e ∈ E(H)) (z : Plane) (hz : z ∈ V(H))
+        (hze : z ∈ Graph.edgeArc draw e) : H.Inc e z := by
+      obtain ⟨d, rfl⟩ := hasDart e he
+      rw [PlaneDrawing.planeGraph_vertexSet] at hz
+      obtain ⟨w, rfl⟩ := hz
+      rw [trace] at hze
+      rcases hv d w hze with rfl | rfl
+      · exact (link d).inc_left
+      · exact (link d).inc_right
+    refine ⟨draw, ⟨fun e he ↦ hparam e he, ?_, ?_⟩, trace⟩
+    · exact fun e x y v hl hV hz ↦ (inc e hl.edge_mem v hV hz).eq_or_eq_of_isLink hl
+    · intro e f he hf hef z hze hzf
+      have hz : z ∈ V(H) := by
+        obtain ⟨d, rfl⟩ := hasDart e he
+        obtain ⟨b, rfl⟩ := hasDart f hf
+        rw [trace] at hze hzf
+        rw [PlaneDrawing.planeGraph_vertexSet]
+        exact hm d b hef ⟨hze, hzf⟩
+      exact ⟨hz, inc e he z hz hze, inc f hf z hz hzf⟩
 
 end GraphicalZonotopes

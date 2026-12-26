@@ -28,6 +28,26 @@ lake exe cache get
 lake build
 ```
 
+Lake builds the bundled proofs in [`source/verified`](source/verified). The
+[`verification` target](source/verification/check_1.lean) checks their axiom
+dependencies. The files in [`reading`](reading) separate the same proofs by topic.
+
+## Planar drawings
+
+A dart is an oriented edge. To specify a drawing, one can give a simple arc for
+each dart. Reversing a dart must preserve its arc as a set. No other vertex may
+lie on the arc, and distinct edges may meet only at vertices. The equivalence
+below preserves every arc as a set, so it also applies when the two orientations
+use different parametrisations.
+
+| Result | Lean declaration in `GraphicalZonotopes` |
+| --- | --- |
+| Drawings by simple arcs | [`HasPlaneDrawing`](source/verified/parts/part025.lean#L1670), [`PlaneDrawing.exists_isDrawing_iff_dartArcs`](source/verified/parts/part025.lean#L1684) |
+| Straight-line drawings | [`HasPlaneStraightLineDrawing.hasPlaneDrawing`](source/verified/parts/part041.lean#L2012), [`PathDrawing.path_hasPlaneDrawing`](source/verified/parts/part041.lean#L2044) |
+| Planar obstructions | [`HasPlaneDrawing.triangle_apex_separated`](source/verified/parts/part041.lean#L603), [`HasPlaneDrawing.no_complete_bipartite_three_three`](source/verified/parts/part041.lean#L719) |
+| [Corollary 5.3](paper.pdf#page=19), planar 3-trees and stacked triangulations | [`paper_corollary_6_4`](source/verified/parts/part041.lean#L1598), [`paper_corollary_6_4_stacked`](source/verified/parts/part041.lean#L1610) |
+| [Corollary 5.4](paper.pdf#page=19), dimensions of indecomposable summands | [`paper_corollary_6_5`](source/verified/parts/part041.lean#L1636) |
+
 ## Main results
 
 Numbered references below follow the version used for the Lean formalisation. The linked paper has been revised.
