@@ -2,3 +2,10 @@ Copyright 2026 Caius Folkerts. Original code and documentation are licensed unde
 
 
 Publication preparation, 5 November 2026: module filenames and imports were normalised, verification output paths were moved under .lake, and the documentation was adapted to Markdown. Existing third-party copyright and attribution notices are retained in the source and licenses directory.
+
+The supplementary drawing development in source/verified/subdivision.lean and
+its reading copies includes adaptations of Álvaro Begué's Schoenflies
+realization arguments and the PaperLib contributors' Topology/Path/Arc.lean
+(google-deepmind/formal-papers, a83cc06f548cf3e81555fba2de928e8d66fbe8e5).
+The subdivision construction and the shared segment, transition and clique
+lemmas were developed with the crossing inequalities project, Apache-2.0.

@@ -1111,14 +1111,24 @@ theorem plane_segment_preimage {p q : Space} {x : Plane}
   obtain ⟨a,b,ha,hb,hab,he⟩ := hx
   exact ⟨a • p+b • q,⟨a,b,ha,hb,hab,rfl⟩,he⟩
 
+private lemma segment_on_plane (i j : ℕ) :
+    segment ℝ (point i) (point j) ⊆ {x | total x = 1} :=
+  fun _ hx ↦ total_segment (point_total i) (point_total j) hx
+
+private lemma plane_segment_lift (i j : ℕ) :
+    Set.SurjOn project (segment ℝ (point i) (point j))
+      (segment ℝ (planePoint i) (planePoint j)) :=
+  fun _ hx ↦ plane_segment_preimage hx
+
+private lemma project_injOn : Set.InjOn project {x | total x = 1} :=
+  fun _ hx _ hy ↦ project_injective_on_plane hx hy
+
 theorem plane_vertex_not_on_edge {i j k : ℕ} (hij : i < j) (hj : j ≤ i+3)
     (hki : k ≠ i) (hkj : k ≠ j) : planePoint k ∉ segment ℝ (planePoint i) (planePoint j) := by
   intro h
-  obtain ⟨x,hx,hxp⟩ := plane_segment_preimage h
-  have hx' := project_injective_on_plane
-    (total_segment (point_total i) (point_total j) hx) (point_total k) hxp
-  rw [hx'] at hx
-  exact vertex_not_on_edge hij hj hki hkj hx
+  exact vertex_not_on_edge hij hj hki hkj
+    (project_injOn.mem_of_mem_image (segment_on_plane i j) (show point k ∈ {x | total x = 1}
+      from point_total k) (plane_segment_lift i j h))
 
 theorem plane_ordered_edges_meet {i j k l : ℕ} (hij : i < j) (hj : j ≤ i+3)
     (hkl : k < l) (hl : l ≤ k+3) {x : Plane}
@@ -1126,17 +1136,12 @@ theorem plane_ordered_edges_meet {i j k l : ℕ} (hij : i < j) (hj : j ≤ i+3)
     (hy : x ∈ segment ℝ (planePoint k) (planePoint l)) :
     (i = k ∧ j = l) ∨
       ∃ w, (w = i ∨ w = j) ∧ (w = k ∨ w = l) ∧ x = planePoint w := by
-  obtain ⟨p,hp,hpx⟩ := plane_segment_preimage hx
-  obtain ⟨q,hq,hqx⟩ := plane_segment_preimage hy
-  have hpq : p = q := project_injective_on_plane
-    (total_segment (point_total i) (point_total j) hp)
-    (total_segment (point_total k) (point_total l) hq) (hpx.trans hqx.symm)
-  rw [← hpq] at hq
+  have meet := (plane_segment_lift i j).inter_inter (plane_segment_lift k l)
+    (project_injOn.mono (Set.union_subset (segment_on_plane i j) (segment_on_plane k l)))
+  obtain ⟨p, ⟨hp, hq⟩, rfl⟩ := meet ⟨hx, hy⟩
   rcases ordered_edges_meet hij hj hkl hl hp hq with he | ⟨w,hw,hv,hpw⟩
   · exact Or.inl he
-  · refine Or.inr ⟨w,hw,hv,?_⟩
-    rw [hpw] at hpx
-    exact hpx.symm
+  · exact Or.inr ⟨w,hw,hv,congrArg project hpw⟩
 
 end PathDrawing
 end GraphicalZonotopes

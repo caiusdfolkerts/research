@@ -48,6 +48,23 @@ use different parametrisations.
 | [Corollary 5.3](paper.pdf#page=19), planar 3-trees and stacked triangulations | [`paper_corollary_6_4`](source/verified/parts/part041.lean#L1598), [`paper_corollary_6_4_stacked`](source/verified/parts/part041.lean#L1610) |
 | [Corollary 5.4](paper.pdf#page=19), dimensions of indecomposable summands | [`paper_corollary_6_5`](source/verified/parts/part041.lean#L1636) |
 
+## Supplementary subdivision theorem
+
+[`PlaneDrawing.exists_subdivision`](source/verified/subdivision.lean#L511)
+extends the drawing criterion to simple paths with finitely many interior contact
+times on each edge. Cut at every contact, then insert one extra point in each
+gap. Even when two paths meet repeatedly, no two pieces have the same pair of
+ends. The resulting finite simple graph has a plane drawing. The pieces labelled
+by each original edge cover exactly its trace. Contacts may be tangential and
+more than two edges may meet. This subdivides the traces, with coincident
+endpoints identified. All vertex positions, even isolated ones, are retained.
+
+This theorem was developed with [Crossing inequalities](https://github.com/caiusdfolkerts/crossing-inequalities).
+It supplements the paper and falls outside the four Palomar entries above.
+The two projects also share generalizations of the proofs about projected
+segments, transitions along paths and degrees in cliques. The original paper
+statements are unchanged. See the [reading copy](reading/papers/graphical_zonotopes/planar_subdivision.lean).
+
 ## Main results
 
 Numbered references below follow the version used for the Lean formalisation. The linked paper has been revised.

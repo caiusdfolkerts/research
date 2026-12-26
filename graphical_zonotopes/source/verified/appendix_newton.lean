@@ -1384,6 +1384,7 @@ end AppendixNewtonPart5
   GraphicalZonotopes.full_generalized_permutahedron_triangle_separators,
   GraphicalZonotopes.unit_lattice_active_classification_finite,
   GraphicalZonotopes.PlaneDrawing.exists_isDrawing_iff_dartArcs,
+  GraphicalZonotopes.PlaneDrawing.exists_subdivision,
   GraphicalZonotopes.HasPlaneStraightLineDrawing.hasPlaneDrawing,
   GraphicalZonotopes.PathDrawing.path_hasPlaneDrawing,
   GraphicalZonotopes.IsPartialThreeTree.incidence_isAcyclic,

@@ -249,15 +249,21 @@ theorem TetrahedralGrowth.six_cannot_attach_at_degree_five {G : SimpleGraph V}
   · intro i hi
     exact G.adj_symm (hadj (f i) (mem_filter.mp hi).2)
 
+/-- A vertex of a clique has all the other clique vertices as neighbors. -/
+private lemma clique_neighbor_count {W : Type*} [Finite W] {G : SimpleGraph W}
+    {C : Finset W} (hC : G.IsClique C) {v : W} (hv : v ∈ C) :
+    C.card - 1 + (G.neighborSet v \ (C : Set W)).ncard = (G.neighborSet v).ncard := by
+  have he : G.neighborSet v ∩ (C : Set W) = (C : Set W) \ {v} := by
+    ext w
+    change G.Adj v w ∧ w ∈ C ↔ w ∈ C ∧ w ≠ v
+    exact ⟨fun h ↦ ⟨h.2, h.1.ne'⟩, fun h ↦ ⟨hC hv h.1 (Ne.symm h.2), h.1⟩⟩
+  rw [← Set.ncard_inter_add_ncard_sdiff_eq_ncard (G.neighborSet v) (C : Set W), he,
+    Set.ncard_sdiff_singleton_of_mem (show v ∈ (C : Set W) from hv), Set.ncard_coe_finset]
+
 theorem clique_degree_lower (G : SimpleGraph V) (C : Finset V)
     (hC : G.IsClique C) (v : V) (hv : v ∈ C) : C.card-1 ≤ G.degree v := by
-  classical
-  have hsub : C.erase v ⊆ G.neighborFinset v := by
-    intro w hw
-    have hm := mem_erase.mp hw
-    exact (G.mem_neighborFinset _ _).mpr (hC hv hm.2 (Ne.symm hm.1))
-  have h := card_le_card hsub
-  simpa only [card_erase_of_mem hv,SimpleGraph.card_neighborFinset_eq_degree] using h
+  rw [← SimpleGraph.ncard_neighborSet, ← clique_neighbor_count hC hv]
+  exact Nat.le_add_right _ _
 
 theorem TetrahedralGrowth.contains_triangle {G : SimpleGraph V} {S : Finset V}
     (h : TetrahedralGrowth G S) :
@@ -272,20 +278,13 @@ theorem TetrahedralGrowth.contains_triangle {G : SimpleGraph V} {S : Finset V}
 
 theorem TetrahedralGrowth.five_has_degree_four {G : SimpleGraph V} {S : Finset V}
     (h : TetrahedralGrowth G S) (hS : S.card=5) : ∃ v,4 ≤ G.degree v := by
-  classical
-  obtain ⟨C,T,e,hC,hclC,hT,hTC,he,heAdj,hSC⟩ := h.five_structure hS
-  obtain ⟨v,hv⟩ := card_pos.mp (show 0<T.card by omega)
-  have hvC := hTC hv
-  have heErase : e ∉ C.erase v := fun h => he (mem_of_mem_erase h)
-  have hsub : insert e (C.erase v) ⊆ G.neighborFinset v := by
-    intro w hw
-    rcases mem_insert.mp hw with rfl | hw
-    · exact (G.mem_neighborFinset _ _).mpr (G.adj_symm (heAdj v hv))
-    · obtain ⟨hwv,hwC⟩ := mem_erase.mp hw
-      exact (G.mem_neighborFinset _ _).mpr (hclC hvC hwC (Ne.symm hwv))
-  have hcard := card_le_card hsub
-  rw [card_insert_of_notMem heErase,card_erase_of_mem hvC,hC] at hcard
-  exact ⟨v,hcard⟩
+  obtain ⟨C,T,e,hC,hclC,hT,hTC,he,heAdj,-⟩ := h.five_structure hS
+  obtain ⟨v,hv⟩ := card_pos.mp (show 0 < T.card by omega)
+  have hext : 0 < (G.neighborSet v \ (C : Set V)).ncard :=
+    (Set.ncard_pos (Set.toFinite _)).mpr ⟨e, (heAdj v hv).symm, he⟩
+  refine ⟨v, ?_⟩
+  rw [← SimpleGraph.ncard_neighborSet, ← clique_neighbor_count hclC (hTC hv), hC]
+  omega
 
 theorem TetrahedralGrowth.seven_has_degree_six {G : SimpleGraph V} {S : Finset V}
     (h : TetrahedralGrowth G S) (hS : 7 ≤ S.card) : ∃ v,6 ≤ G.degree v := by

@@ -118,6 +118,7 @@ public import Mathlib.Topology.MetricSpace.Thickening
 public import Mathlib.Topology.UnitInterval
 
 public import verified.parts.part041
+public import verified.subdivision
 import all verified.parts.part000
 import all verified.parts.part001
 import all verified.parts.part002
@@ -160,6 +161,7 @@ import all verified.parts.part038
 import all verified.parts.part039
 import all verified.parts.part040
 import all verified.parts.part041
+import all verified.subdivision
 
 @[expose] public section
 
@@ -440,6 +442,7 @@ end ReadOnlyBundleAudit
   GraphicalZonotopes.full_generalized_permutahedron_triangle_separators,
   GraphicalZonotopes.unit_lattice_active_classification_finite,
   GraphicalZonotopes.PlaneDrawing.exists_isDrawing_iff_dartArcs,
+  GraphicalZonotopes.PlaneDrawing.exists_subdivision,
   GraphicalZonotopes.HasPlaneStraightLineDrawing.hasPlaneDrawing,
   GraphicalZonotopes.PathDrawing.path_hasPlaneDrawing,
   GraphicalZonotopes.IsPartialThreeTree.incidence_isAcyclic

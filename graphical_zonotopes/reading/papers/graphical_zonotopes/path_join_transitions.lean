@@ -12,27 +12,40 @@ open scoped BigOperators
 def transitionSet {n : ℕ} (S : Finset (Vertex n)) : Finset (Fin (n+1)) :=
   univ.filter (fun i => vertex i.castSucc∉S ∧ vertex i.succ∈S)
 
+open Finset in
+/-- Each transition uses one place of each color in `s`. If both endpoint maps are
+injective, the two colors give disjoint copies of the transitions. -/
+private lemma count_transitions {ι α : Type*} [DecidableEq α] (T : Finset ι) (s : Finset α)
+    {l r : ι → α} (hl : Function.Injective l) (hr : Function.Injective r) (p : α → Prop)
+    (h : ∀ i ∈ T, (l i ∈ s ∧ p (l i)) ∧ (r i ∈ s ∧ ¬ p (r i))) :
+    Disjoint (T.image l) (T.image r) ∧ 2 * T.card ≤ s.card := by
+  classical
+  have h₀ : T.image l ⊆ s.filter p :=
+    image_subset_iff.mpr fun i hi ↦ mem_filter.mpr (h i hi).1
+  have h₁ : T.image r ⊆ s.filter (fun x ↦ ¬ p x) :=
+    image_subset_iff.mpr fun i hi ↦ mem_filter.mpr (h i hi).2
+  refine ⟨(disjoint_filter_filter_not s s p).mono h₀ h₁, ?_⟩
+  have hc := Nat.add_le_add (card_le_card h₀) (card_le_card h₁)
+  rwa [card_image_of_injective _ hl, card_image_of_injective _ hr, ← two_mul,
+    card_filter_add_card_filter_not] at hc
+
+private lemma transition_endpoints {n : ℕ} (S : Finset (Vertex n)) :
+    Disjoint ((transitionSet S).image Fin.castSucc) ((transitionSet S).image Fin.succ) ∧
+      2 * (transitionSet S).card ≤ n + 2 := by
+  have h := count_transitions (transitionSet S) (univ : Finset (Fin (n+2)))
+    (Fin.castSucc_injective (n+1)) (Fin.succ_injective (n+1)) (fun j ↦ vertex j ∉ S)
+    fun i hi ↦ by
+      obtain ⟨hl, hr⟩ := (mem_filter.mp hi).2
+      exact ⟨⟨mem_univ _, hl⟩, mem_univ _, fun hn ↦ hn hr⟩
+  rwa [card_univ, Fintype.card_fin] at h
+
 theorem transition_endpoints_disjoint {n : ℕ} (S : Finset (Vertex n)) :
-    Disjoint ((transitionSet S).image Fin.castSucc) ((transitionSet S).image Fin.succ) := by
-  apply disjoint_left.mpr
-  intro x hx hy
-  obtain ⟨i,hi,rfl⟩ := mem_image.mp hx
-  obtain ⟨j,hj,hji⟩ := mem_image.mp hy
-  have hzero := (mem_filter.mp hi).2.1
-  have hone := (mem_filter.mp hj).2.2
-  apply hzero
-  simpa only [hji] using hone
+    Disjoint ((transitionSet S).image Fin.castSucc) ((transitionSet S).image Fin.succ) :=
+  (transition_endpoints S).1
 
 theorem transition_card_le {n : ℕ} (S : Finset (Vertex n)) :
     (transitionSet S).card≤(n+2)/2 := by
-  have hl : ((transitionSet S).image Fin.castSucc).card=(transitionSet S).card :=
-    card_image_of_injective _ (Fin.castSucc_injective (n+1))
-  have hr : ((transitionSet S).image Fin.succ).card=(transitionSet S).card :=
-    card_image_of_injective _ (Fin.succ_injective (n+1))
-  have hc := card_le_card (subset_univ
-    (((transitionSet S).image Fin.castSucc)∪((transitionSet S).image Fin.succ)))
-  rw [card_union_of_disjoint (transition_endpoints_disjoint S),hl,hr,
-    card_univ,Fintype.card_fin] at hc
+  have h := (transition_endpoints S).2
   omega
 
 theorem transition_sum_eq_card {n : ℕ} (S : Finset (Vertex n)) :
