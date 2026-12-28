@@ -2238,17 +2238,29 @@ def prefixLabelEquiv {μ : YoungDiagram} (S : StandardYoungTableau μ)
     (prefixShape S k).card = k := by
   simpa only [Fintype.card_coe, Fintype.card_fin] using Fintype.card_congr (prefixLabelEquiv S k hk)
 
+/-- Restricting the labels to an initial segment preserves strict increase along rows. -/
+theorem prefixLabelRowStrict {μ : YoungDiagram} (S : StandardYoungTableau μ)
+    (k : ℕ) (hk : k ≤ μ.card) {i j₁ j₂ : ℕ} (h : j₁ < j₂)
+    (hcell : (i, j₂) ∈ prefixShape S k) :
+    (prefixLabelEquiv S k hk ⟨(i, j₁), (prefixShape S k).up_left_mem (by rfl) h.le hcell⟩).val <
+      (prefixLabelEquiv S k hk ⟨(i, j₂), hcell⟩).val := by
+  simp only [prefixLabelEquiv_apply_val]
+  exact S.row_strict h (prefixShape_le S k hcell)
+
+/-- Restricting the labels to an initial segment preserves strict increase down columns. -/
+theorem prefixLabelColStrict {μ : YoungDiagram} (S : StandardYoungTableau μ)
+    (k : ℕ) (hk : k ≤ μ.card) {i₁ i₂ j : ℕ} (h : i₁ < i₂)
+    (hcell : (i₂, j) ∈ prefixShape S k) :
+    (prefixLabelEquiv S k hk ⟨(i₁, j), (prefixShape S k).up_left_mem h.le (by rfl) hcell⟩).val <
+      (prefixLabelEquiv S k hk ⟨(i₂, j), hcell⟩).val := by
+  simp only [prefixLabelEquiv_apply_val]
+  exact S.col_strict h (prefixShape_le S k hcell)
+
 def prefixTableau {μ : YoungDiagram} (S : StandardYoungTableau μ)
     (k : ℕ) (hk : k ≤ μ.card) : StandardYoungTableau (prefixShape S k) where
   toTableau := (prefixLabelEquiv S k hk).trans (finCongr (prefixShape_card S k hk).symm)
-  row_strict' h hcell := by
-    change (prefixLabelEquiv S k hk _).val < (prefixLabelEquiv S k hk _).val
-    simp only [prefixLabelEquiv_apply_val]
-    exact S.row_strict h (prefixShape_le S k hcell)
-  col_strict' h hcell := by
-    change (prefixLabelEquiv S k hk _).val < (prefixLabelEquiv S k hk _).val
-    simp only [prefixLabelEquiv_apply_val]
-    exact S.col_strict h (prefixShape_le S k hcell)
+  row_strict' := prefixLabelRowStrict S k hk
+  col_strict' := prefixLabelColStrict S k hk
 
 @[simp] theorem prefixTableau_apply_val {μ : YoungDiagram}
     (S : StandardYoungTableau μ) (k : ℕ) (hk : k ≤ μ.card)

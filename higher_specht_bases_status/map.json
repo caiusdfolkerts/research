@@ -1454,19 +1454,16 @@
     }
   ],
   "known_gaps": [
-    "The fixed-copy irreducible representation assertions, column-insertion result, simultaneous harmonic/sum-intersection results, untruncated parameter-module freeness, fiber/primary-component geometry and other substantive corollaries remain outside this Comparator selection.",
-    "Both oversized original source bundles were split into complete source blocks with public-import/import-all chains and explicit Lake library roots. The complete fresh Solution/default-target build must verify cross-module visibility and private declarations.",
-    "Only the independent Challenge has been locally elaborated. Solution compilation, Comparator, independent kernel replay and Palomar review remain pending."
+    "The fixed-copy irreducible representation assertions, column-insertion result, simultaneous harmonic/sum-intersection results, untruncated parameter-module freeness, fiber/primary-component geometry and other substantive corollaries remain outside this Comparator selection."
   ],
   "checks": {
-    "source_copy": "complete including retained reading files and licenses",
-    "build": "not_run",
-    "comparator": "not_run",
-    "nanoda": "not_run",
-    "editorial_review": "not_run",
-    "challenge_elaboration": "passed"
+    "build": "pending",
+    "comparator": "pending",
+    "nanoda": "pending",
+    "editorial_review": "pending",
+    "challenge_elaboration": "pending"
   },
-  "current_selection": "Prescribed Springer and Griffin bases, exact basis characteristic ranges including empty partitions, and full Corollary4.3 admissible dominance-triangular alternative multiplier basis with arbitrary nonzero leading coefficients.",
+  "current_selection": "Springer and Griffin bases, exact field characteristic criteria, and complex dominance-triangular alternative multipliers. The two generated prefix tableau proofs from the previous snapshot now have explicit statement names.",
   "selected_wrapper_provenance": [],
   "comparator": {
     "challenge_module": "Challenge",
@@ -1489,9 +1486,11 @@
       "TauCeti.palomarFiber_mul",
       "TauCeti.palomarFiber_one",
       "TauCeti.palomarFiber_inv",
-      "HigherSpecht.prefixTableau._proof_2",
-      "HigherSpecht.prefixTableau._proof_3",
-      "HigherSpecht.corollary_4_3_on_admissible_multipliers"
+      "HigherSpecht.prefixLabelRowStrict",
+      "HigherSpecht.prefixLabelColStrict",
+      "HigherSpecht.corollary_4_3_on_admissible_multipliers",
+      "Nat.Partition.palomarGe_isTrans",
+      "HigherSpecht.palomarPartitionCard_refl"
     ],
     "permitted_axioms": [
       "propext",
@@ -1501,11 +1500,8 @@
   },
   "challenge": {
     "path": "source/Challenge.lean",
-    "sha256": "f8748bec00037dc1a21966467a7f7c6e8942dc30ff4a1433735f301d5a462f80",
-    "lines": 521,
-    "canonical_run": "44387460587",
-    "canonical_status": "passed",
-    "full_source_comparator": "unverified"
+    "sha256": "ff87088ea915d7394ab9ff81efcf7fb44306c82421de39cd3436e85fcc74606f",
+    "lines": 541
   },
   "coverage_status": "partial_principal_selection_not_whole_paper",
   "current_independent_challenge": {
@@ -1611,7 +1607,7 @@
     "complete_error_excerpts": {
       "errors": [
         {
-          "excerpt": "error: source/tau_ceti/representation_theory/symmetric/row_column_subgroup.lean:68:23: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?m.21 \u2208 fiberSubgroup ?m.20\nin the target expression\n  (\u2200 (k : Fin \u03bc.card), t.rowIndex (\u03c3 k) = t.rowIndex k) \u2194 \u2200 (k : Fin \u03bc.card), t.rowIndex (\u03c3 k) = t.rowIndex k\n\n\u03bc : YoungDiagram\nt : YoungTableau \u03bc\n\u03c3 : Equiv.Perm (Fin \u03bc.card)\n\u22a2 (\u2200 (k : Fin \u03bc.card), t.rowIndex (\u03c3 k) = t.rowIndex k) \u2194 \u2200 (k : Fin \u03bc.card), t.rowIndex (\u03c3 k) = t.rowIndex k",
+          "excerpt": "error: source/tau_ceti/representation_theory/symmetric/row_column_subgroup.lean:68:23: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?m.21 ∈ fiberSubgroup ?m.20\nin the target expression\n  (∀ (k : Fin μ.card), t.rowIndex (σ k) = t.rowIndex k) ↔ ∀ (k : Fin μ.card), t.rowIndex (σ k) = t.rowIndex k\n\nμ : YoungDiagram\nt : YoungTableau μ\nσ : Equiv.Perm (Fin μ.card)\n⊢ (∀ (k : Fin μ.card), t.rowIndex (σ k) = t.rowIndex k) ↔ ∀ (k : Fin μ.card), t.rowIndex (σ k) = t.rowIndex k",
           "location": {
             "column": 23,
             "line": 68,
@@ -1620,7 +1616,7 @@
           "truncated": false
         },
         {
-          "excerpt": "error: source/tau_ceti/representation_theory/symmetric/row_column_subgroup.lean:74:23: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?m.21 \u2208 fiberSubgroup ?m.20\nin the target expression\n  (\u2200 (k : Fin \u03bc.card), t.colIndex (\u03c3 k) = t.colIndex k) \u2194 \u2200 (k : Fin \u03bc.card), t.colIndex (\u03c3 k) = t.colIndex k\n\n\u03bc : YoungDiagram\nt : YoungTableau \u03bc\n\u03c3 : Equiv.Perm (Fin \u03bc.card)\n\u22a2 (\u2200 (k : Fin \u03bc.card), t.colIndex (\u03c3 k) = t.colIndex k) \u2194 \u2200 (k : Fin \u03bc.card), t.colIndex (\u03c3 k) = t.colIndex k",
+          "excerpt": "error: source/tau_ceti/representation_theory/symmetric/row_column_subgroup.lean:74:23: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?m.21 ∈ fiberSubgroup ?m.20\nin the target expression\n  (∀ (k : Fin μ.card), t.colIndex (σ k) = t.colIndex k) ↔ ∀ (k : Fin μ.card), t.colIndex (σ k) = t.colIndex k\n\nμ : YoungDiagram\nt : YoungTableau μ\nσ : Equiv.Perm (Fin μ.card)\n⊢ (∀ (k : Fin μ.card), t.colIndex (σ k) = t.colIndex k) ↔ ∀ (k : Fin μ.card), t.colIndex (σ k) = t.colIndex k",
           "location": {
             "column": 23,
             "line": 74,
@@ -1649,7 +1645,7 @@
     "complete_error_excerpts": {
       "errors": [
         {
-          "excerpt": "error: source/higher_specht/verified/basis_remainder01.lean:2426:29: unsolved goals\n\u03bc : YoungDiagram\nS : StandardYoungTableau \u03bc\nh\u03bc : \u03bc.colLen 0 \u2264 1\ni : Fin \u03bc.card\n\u22a2 \u2200 \u2983x : \u2115\u2984, x < \u2191i \u2192 tableauRows S (x + 1) \u2264 tableauRows S x",
+          "excerpt": "error: source/higher_specht/verified/basis_remainder01.lean:2426:29: unsolved goals\nμ : YoungDiagram\nS : StandardYoungTableau μ\nhμ : μ.colLen 0 ≤ 1\ni : Fin μ.card\n⊢ ∀ ⦃x : ℕ⦄, x < ↑i → tableauRows S (x + 1) ≤ tableauRows S x",
           "location": {
             "column": 29,
             "line": 2426,
@@ -1692,7 +1688,7 @@
     "complete_error_excerpts": {
       "errors": [
         {
-          "excerpt": "error: source/higher_specht/verified/basis_remainder01.lean:3993:4: Type mismatch: After simplification, term\n  hs\n has type\n  0 < s\nbut is expected to have type\n  (\u2211 i \u2208 range (n - 1),\n      if\n          tableauRows (StandardYoungTableau.rowSuperstandard (oneRowShape n)) i <\n            tableauRows (StandardYoungTableau.rowSuperstandard (oneRowShape n)) (i + 1) then\n        1\n      else 0) <\n    s",
+          "excerpt": "error: source/higher_specht/verified/basis_remainder01.lean:3993:4: Type mismatch: After simplification, term\n  hs\n has type\n  0 < s\nbut is expected to have type\n  (∑ i ∈ range (n - 1),\n      if\n          tableauRows (StandardYoungTableau.rowSuperstandard (oneRowShape n)) i <\n            tableauRows (StandardYoungTableau.rowSuperstandard (oneRowShape n)) (i + 1) then\n        1\n      else 0) <\n    s",
           "location": {
             "column": 4,
             "line": 3993,
@@ -1730,7 +1726,7 @@
     "complete_error_excerpts": {
       "errors": [
         {
-          "excerpt": "error: source/higher_specht/verified/remaining01.lean:515:78: unsolved goals\nmu : YoungDiagram\nS : StandardYoungTableau mu\nT : YoungTableau mu\neta : YoungDiagram\ni : Fin mu.card\n\u22a2 cochargeLabel S ((tableauLabelEquiv S T) i) + boostLabel eta mu.card ((tableauLabelEquiv S T) i) -\n      cochargeFilling S ((Equiv.symm T) i) =\n    boostLabel eta mu.card ((tableauLabelEquiv S T) i)",
+          "excerpt": "error: source/higher_specht/verified/remaining01.lean:515:78: unsolved goals\nmu : YoungDiagram\nS : StandardYoungTableau mu\nT : YoungTableau mu\neta : YoungDiagram\ni : Fin mu.card\n⊢ cochargeLabel S ((tableauLabelEquiv S T) i) + boostLabel eta mu.card ((tableauLabelEquiv S T) i) -\n      cochargeFilling S ((Equiv.symm T) i) =\n    boostLabel eta mu.card ((tableauLabelEquiv S T) i)",
           "location": {
             "column": 78,
             "line": 515,

@@ -1,10 +1,10 @@
 # Higher Specht bases for Springer and Δ-Springer rings
 
-[![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-higher_specht_bases.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-higher_specht_bases.yml)
-
-This project contains the full Lean4 formalisation for all principal results in my paper *Higher Specht bases for Springer and Δ-Springer rings*. I've included the paper as paper.pdf.
-
-The independent Comparator selection currently covers the prescribed Springer and Griffin bases, their exact field-characteristic ranges, and Corollary4.3 with every admissible dominance-triangular multiplier and arbitrary nonzero leading coefficient. Its521-line Challenge passed canonical elaboration; the current full Source/Solution/Comparator replay remains unverified. The required further principal results and corollaries are listed explicitly in map.json.
+The selected statements cover the basis assertions of Theorems 1.1 and 4.1, the complex
+multiplier version of Corollary 4.3 and the field characteristic criteria of Corollary 8.1
+in [the paper](paper.pdf). The irreducibility and integral claims lie outside this selection.
+The remaining selected lemmas support the definitions of the tableau operations and multipliers.
+The table below also lists results from the larger source development.
 
 ## Verification
 

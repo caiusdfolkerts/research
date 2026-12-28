@@ -19,8 +19,8 @@
     "TauCeti.palomarFiber_mul",
     "TauCeti.palomarFiber_one",
     "TauCeti.palomarFiber_inv",
-    "HigherSpecht.prefixTableau._proof_2",
-    "HigherSpecht.prefixTableau._proof_3",
+    "HigherSpecht.prefixLabelRowStrict",
+    "HigherSpecht.prefixLabelColStrict",
     "HigherSpecht.corollary_4_3_on_admissible_multipliers",
     "Nat.Partition.palomarGe_isTrans",
     "HigherSpecht.palomarPartitionCard_refl"

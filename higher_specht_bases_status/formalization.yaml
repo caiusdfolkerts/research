@@ -1,15 +1,14 @@
 version: v0.4
 project:
   name: Higher Specht bases for Springer and Δ-Springer rings
-  description: The specified unnormalized higher Specht polynomials form bases of every Springer ring
-    and every Griffin ring over characteristic-zero fields, with the full partition and exponent-bound
-    ranges. The literal Springer family is a basis over a field exactly in characteristic zero or characteristic
-    greater than the diagram size. The Griffin family has the exact analogous characteristic range greater
-    than n, including the empty partition under the stated positive exponent bound. The statement defines
-    tableaux, cocharge, terminating cyclic insertion, eligibility, symmetrizers and the actual quotient
-    ideals explicitly. Corollary4.3 retains the prescribed Griffin basis for every dominance-triangular
-    symmetric multiplier with arbitrary nonzero leading coefficient, requiring triangularity only at actually
-    admissible indices.
+  description: >-
+    The unnormalized higher Specht polynomials indexed by eligible pairs of standard tableaux
+    form a basis for the Springer ring of a partition of n precisely in characteristic zero
+    or characteristic greater than n. For the Griffin ring on n variables, the same criterion
+    holds for the prescribed family with symmetric factors, for partitions of size at most n
+    and a positive exponent bound at least the number of rows. This includes the empty partition.
+    Over the complex numbers, dominance-triangular symmetric multipliers with nonzero leading
+    coefficients may replace the prescribed factors in the Griffin basis.
   authors:
   - Caius Folkerts
   responsible_maintainers:
@@ -31,16 +30,13 @@ sources:
   author_endorsement: participated
   url: https://github.com/caiusdfolkerts/research/blob/e0696fddcd3d10b5d6461e62e9b2f02c4195be37/higher_specht_bases/paper.pdf
   note: 'Exact included paper SHA-256: 931c0ee33b94c7a77d373c4040abb40151a8f1cd049b977006df188e31013a0c.
-    Scope and declaration locations are recorded in map.json; novelty is not independently established.'
+    The selected results are the basis assertions of Theorems 1.1 and 4.1 and Corollaries 4.3 and 8.1.'
 automation:
   methods:
   - method: agent
     tool_setup: OpenAI Codex
-    notes: Packaging and independent literal extraction are agent-assisted. The487-line measured raw dependency
-      repair passed canonical Challenge elaboration in run44385512169. The521-line extension retaining
-      it and adding full Corollary4.3 passed run44387460587. Eight same-value definitions have fixed abbrev
-      metadata; original lower-set/decision/fiber-closure calculations are retained under named selected
-      support facts. Current full Source/Solution/Comparator replay is unverified.
+    notes: Codex prepared the independent Challenge and Comparator selection and named the two
+      strictness lemmas for prefix tableaux in the source and Challenge.
   - method: other
     tool_setup: Historical AI assistance reported in the included paper
     notes: The paper credits GPT-6 Astra, GPT-5.6 Sol and Kimi K3 for assistance developing its proofs.
@@ -48,37 +44,9 @@ automation:
       the snapshot.
 review:
   status: unchecked
-  notes: 'Verification record updated on 2026-11-19. Commit 943d0bca3dfa17ab8584fc48f47b89bb320eec06 passed
-    the complete pinned full workflow (run 44474537847, report dated 2026-11-19T07:02:27Z), including
-    Source and Solution builds, Comparator and mandatory independent kernel checks. This revision changes
-    formalization.yaml only: every Lean file and theorem selection is byte-identical to that verified
-    snapshot. The historical preparation notes below do not describe the subsequent mechanical verification
-    outcome. Mathematical scope exclusions remain in force. Fresh verification and editorial decisions
-    for this metadata revision are recorded separately; a clean editorial review is still required before
-    registration. Historical preparation note, written before the complete mechanical verification of
-    commit 943d0bca3dfa17ab8584fc48f47b89bb320eec06: Full run44469251922 built the actual source and Solution,
-    then Comparator rejected one raw declaration. Exact-source diagnostic44471405402 reported all20selected
-    types and universe parameters identical and traversed12785 reachable declarations. Its complete five
-    findings consist of two data values and three missing generated proof auxiliaries, with four bounded
-    leaves and no omissions or truncation. Reducibility hints already match. Both Source and Challenge
-    now use explicit named selected propositions for partition-sort transitivity and the reflexive partition-cardinality
-    equality. All20 original targets, including full admissible non-monic Corollary4.3, remain; two supporting
-    propositions bring comparison count to22. Existing statement headers, hypotheses, data meanings, guards
-    and canonical pins are unchanged. Corrected full verification is pending.'
+  notes: No independent human review of the statement translation is claimed.
 scope:
   known_gaps:
-  - The fixed-copy irreducible representation assertions, column-insertion result, simultaneous harmonic/sum-intersection
-    results, untruncated parameter-module freeness, fiber/primary-component geometry and other substantive
-    corollaries remain outside this Comparator selection.
-  - Both oversized original source bundles were split into complete source blocks with public-import/import-all
-    chains and explicit Lake library roots. The complete fresh Solution/default-target build must verify
-    cross-module visibility and private declarations.
-  - The521-line current Challenge passed canonical-only remote elaboration. Full source/Solution build,
-    Comparator and independent kernel replay for the measured repair and Corollary4.3 extension have not
-    passed.
-  notes: The submitted project contains the substantive historical proof development copied from the pinned
-    source snapshot; this is not a thin wrapper. Historical upstream dependencies and license notices
-    are retained. See map.json for exact proposed selections and unresolved source mapping.
-  current_selection: Prescribed Springer and Griffin bases, exact basis characteristic ranges including
-    empty partitions, and full Corollary4.3 admissible dominance-triangular alternative multiplier basis
-    with arbitrary nonzero leading coefficients.
+  - The irreducibility statements, bases over localized integers and other results of the paper
+    are outside the selected claims.
+  notes: The proof development and its Tau Ceti sources are included with attribution.
