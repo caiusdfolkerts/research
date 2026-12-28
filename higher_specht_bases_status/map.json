@@ -1500,7 +1500,7 @@
   },
   "challenge": {
     "path": "source/Challenge.lean",
-    "sha256": "ff87088ea915d7394ab9ff81efcf7fb44306c82421de39cd3436e85fcc74606f",
+    "sha256": "8ac24cd868d44b5df7b526e1b25824af47453e66c3c8a9a5af5de610f37131b0",
     "lines": 541
   },
   "coverage_status": "partial_principal_selection_not_whole_paper",

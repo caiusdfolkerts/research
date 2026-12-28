@@ -385,7 +385,7 @@ theorem prefixShape_card {μ : YoungDiagram} (S : StandardYoungTableau μ)
 theorem prefixLabelRowStrict {μ : YoungDiagram} (S : StandardYoungTableau μ)
     (k : ℕ) (hk : k ≤ μ.card) {i j₁ j₂ : ℕ} (h : j₁ < j₂)
     (hcell : (i, j₂) ∈ prefixShape S k) :
-    (prefixLabelEquiv S k hk ⟨(i, j₁), (prefixShape S k).up_left_mem (by rfl) h.le hcell⟩).val <
+    (prefixLabelEquiv S k hk ⟨(i, j₁), (prefixShape S k).up_left_mem (Nat.le_refl i) (Nat.le_of_lt h) hcell⟩).val <
       (prefixLabelEquiv S k hk ⟨(i, j₂), hcell⟩).val := by
   simp only [prefixLabelEquiv_apply_val]
   exact S.row_strict h (prefixShape_le S k hcell)
@@ -394,7 +394,7 @@ theorem prefixLabelRowStrict {μ : YoungDiagram} (S : StandardYoungTableau μ)
 theorem prefixLabelColStrict {μ : YoungDiagram} (S : StandardYoungTableau μ)
     (k : ℕ) (hk : k ≤ μ.card) {i₁ i₂ j : ℕ} (h : i₁ < i₂)
     (hcell : (i₂, j) ∈ prefixShape S k) :
-    (prefixLabelEquiv S k hk ⟨(i₁, j), (prefixShape S k).up_left_mem h.le (by rfl) hcell⟩).val <
+    (prefixLabelEquiv S k hk ⟨(i₁, j), (prefixShape S k).up_left_mem (Nat.le_of_lt h) (Nat.le_refl j) hcell⟩).val <
       (prefixLabelEquiv S k hk ⟨(i₂, j), hcell⟩).val := by
   simp only [prefixLabelEquiv_apply_val]
   exact S.col_strict h (prefixShape_le S k hcell)
