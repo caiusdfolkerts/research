@@ -1,15 +1,16 @@
 version: v0.4
 project:
   name: The Hivert–Thiéry conjecture and differential normal forms
-  description: The original differential power-operator joint-image quotient has the
-    exact Hivert--Thiery Artin basis and graded symmetric-group comparison off its
-    sharp exceptional set. The complete weighted-tail theorem covers both operator
-    orders and every coefficient-fixing subgroup over arbitrary fields under full
-    nonresonance. The Section6 statements give weighted Jacobian equality, isolated-hypersurface
-    resonant defects, freeness over the actual coefficient subalgebra with every homogeneous
-    Milnor-basis lift, finite-group decompositions and actual homogeneous equivariant
-    splittings, and the complete-intersection scalar and arbitrary preserving-linear-group
-    defect formulas.
+  description: >-
+    The Artin monomials form a basis for the Hivert–Thiéry coinvariant quotient
+    outside the exceptional set, and its graded symmetric group representation
+    agrees with the ordinary coinvariant representation. For at least two variables
+    the exception is sharp. The weighted tail theorem over an arbitrary field gives
+    a monomial basis, Hilbert series and graded representation for every subgroup
+    fixing the weights under condition (2.1), with the additional condition (2.3)
+    for the original operator order. The selected Jacobian results describe the
+    nonresonant image and resonant defects, including homogeneous basis lifting and
+    equivariant decompositions for isolated hypersurface singularities.
   authors:
   - Caius Folkerts
   responsible_maintainers:
@@ -31,43 +32,33 @@ sources:
   author_endorsement: participated
   url: https://github.com/caiusdfolkerts/research/blob/e0696fddcd3d10b5d6461e62e9b2f02c4195be37/deformed_coinvariants/paper.pdf
   note: 'Exact included paper SHA-256: 91f1f86a084126741f666c46db6db8be9744b6f52c92159601f65f7aa21ba377.
-    Scope and declaration locations are recorded in map.json; novelty is not independently
-    established.'
+    The source declaration map is retained as a historical preparation record.'
 automation:
   methods:
   - method: agent
     tool_setup: OpenAI Codex
-    notes: The 998-line independent Challenge passed canonical elaboration in
-      run44473198776, including nine additional genuine instance propositions
-      specialized to the measured helper types. Original data carriers, all prior
-      selected statements and original proof calculations are retained.
+    notes: Prepared the independent Challenge, Comparator selection and submission documentation.
+      The proof development is included in this repository.
   - method: other
     tool_setup: Historical AI assistance reported in the included paper
     notes: The paper credits GPT-6 Astra, GPT-5.6 Sol and Kimi K3 for assistance developing
       its proofs. The exact model roles and extent of historical Lean automation have
       not been reconstructed from the snapshot.
 review:
-  status: unchecked
-  notes: Preparation record dated 2026-11-19 at 08:38 UTC. Canonical run44488304915
-    elaborated the complete independent interface with explicit original map, range,
-    quotient-module and equivalence constructors. Primitive definitional equality
-    controls passed in runs44481165090 and44486743010. Full verification and editorial
-    outcomes for this revision are recorded separately by Palomar. Scope exclusions
-    below remain outstanding and are not treated as proved.
+  status: agent-reviewed
+  notes: >-
+    OpenAI Codex checked the eight paper-facing source declarations against the selection
+    and inspected the statements of Theorems 1.1 and 2.2. The check was limited to scope
+    and correspondence. The earlier assessment in verification/theorem-scope.md is internal
+    project documentation of unattributed origin. No independent human review is claimed.
 scope:
   known_gaps:
-  - Corollary2.4 arithmetic-index/operator progression conclusions are not independently
-    selected.
-  - Retained verification/theorem-scope.md explicitly excludes the general normal-form
-    theorems in sections3–5 (including noncommutative Theorem5.1) and intermediate-codimension
-    Theorem6.4. Auxiliary source is not a complete endpoint proof.
-  - At the preparation timestamp above, complete independent verification had not
-    passed. Subsequent exact-snapshot reports determine mechanical status; editorial
-    review is separate.
-  notes: The submitted project contains the substantive historical proof development
-    copied from the pinned source snapshot; this is not a thin wrapper. Historical
-    upstream dependencies and license notices are retained. See map.json for exact
-    proposed selections and unresolved source mapping.
+  - Corollary 2.4, the general normal-form theorems of Sections 3–5 and the
+    intermediate-codimension Theorem 6.4 lie outside this comparison.
+  notes: >-
+    All numbering refers to the included paper.pdf. Theorem 2.2 is compared through
+    PalomarDeformed.weighted_tail_theorem. Source locations in map.json are historical
+    preparation records. The exact selection is in comparator.json.
   current_selection: Full Theorem 1.1; full weighted-tail Theorem 2.2 via proved genuine
     homogeneous-subspace Hilbert-series equality; weighted Jacobian Theorem 6.2; all
     scalar, arbitrary homogeneous Milnor-basis lifting and finite-group equivariant/exact

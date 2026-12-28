@@ -1,6 +1,8 @@
-# Independent review of the paper-to-Lean correspondence
+# Correspondence between paper and Lean statements
 
-This review compares the eight release endpoints with the supplied manuscript, *The Hivert–Thiéry conjecture and differential normal forms*. It checks the mathematical statements and the definitions they use, separately from the compiler and kernel-dependency checks. The reviewed statements cover every printed clause of Theorems 1.1, 2.2, 6.2, and 6.3, and Proposition 6.5. The first two endpoints collect their respective results into single propositions; Theorem 6.3 and Proposition 6.5 have separate scalar, basis, or equivariant endpoints.
+This is an internal project assessment. The original notes do not identify their preparer or document an independent reviewer. For this submission, OpenAI Codex checked the endpoint names against the Comparator selection and inspected the statements of Theorems 1.1 and 2.2. This was a targeted automated check. No independent human review is claimed.
+
+The table describes the eight source declarations. For Theorem 2.2, the Comparator checks the corresponding statement `PalomarDeformed.weighted_tail_theorem`. All numbering refers to the included `paper.pdf`.
 
 ## Endpoint correspondence
 
@@ -36,5 +38,3 @@ The full-codimension Jacobian injectivity used in Proposition 6.5 is derived fro
 Theorem 6.3 computes the defect at every candidate Euler resonance `−h/(W+d)` with `P_d ≠ 0`; its formula permits that defect to be zero. Thus the list of candidate resonances should not be described as a list of parameters at which a nonzero jump always occurs. Proposition 6.5 does prove that stronger exact-exceptional-set assertion for its full-codimension family.
 
 The declarations above establish the stated numbered results. The general differential normal-form theorems in §§3–5, including the noncommutative Theorem 5.1, and the intermediate-codimension complete-intersection Theorem 6.4 are outside these endpoints. Recovered auxiliary work for those sections is preserved separately. The package should therefore describe its coverage by the verified numbered results and the principal coinvariant theorems, rather than claim a formalisation of every result in the paper.
-
-Within the eight reviewed endpoints, no conclusion-shaped premise, weaker replacement statement, bounded approximation, or missing printed clause was identified.

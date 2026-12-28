@@ -2,11 +2,13 @@
 
 This Palomar entry selects Theorems 1.1, 2.2, 6.2 and 6.3 and Proposition 6.5, with the clauses specified in formalization.yaml. It does not claim the general normal-form results in Sections 3–5, intermediate-codimension Theorem 6.4, or Corollary 2.4. Exact snapshot verification and editorial review are recorded separately. The source-project badge and navigation retained below are not a verification receipt for this entry.
 
+The correspondence table in [theorem-scope.md](verification/theorem-scope.md) records the project's account of the selected statements. The automated check described there covered the selection and two principal statements. All numbering refers to the included paper. In this snapshot, `map.json` and `packaging/` preserve earlier preparation records. For the actual list of comparisons see `comparator.json`.
+
 ## Retained source-project guide
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-deformed_coinvariants.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-deformed_coinvariants.yml)
 
-This project contains the full Lean4 formalisation of the principal coinvariant theorems and most algebraic results in my paper *The Hivert–Thiéry conjecture and differential normal forms*. I’m still working on the remaining results, which I expect to be ready in a few days. I've included the paper as paper.pdf.
+This project contains the full Lean4 formalisation of the principal coinvariant theorems and most algebraic results in my paper *The Hivert–Thiéry conjecture and differential normal forms*. I've included the paper as paper.pdf.
 
 ## Verification
 
