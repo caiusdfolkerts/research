@@ -1,7 +1,29 @@
 # Primitive normal matroids and their integral bases
 
-This separate candidate retains the entire literal Theorem1.2 classification and network decomposition and adds Corollary6.2: every real-independent full selection of all actual geometric primitive facet normals is an integral basis in the original integral dual. This arithmetic assertion uses the real scalar extension and full actual facet geometry.
+This entry covers Theorem 1.2 and Corollary 6.2 of Caius Folkerts,
+[*Unimodular configurations and complete fans*](paper.pdf).
 
-The new Challenge and actual Solution are unelaborated. The prior exact322-line main-only Challenge pass does not establish this extension. Every old frozen input, passing13-target fan package and original source remains unchanged; the reversible free-support legacyPartition namespace compatibility repair is retained. Whole-paper completion is not claimed.
+The matroid of the primitive facet normals of a deeply monotone polytope
+is a direct sum of series-parallel networks. Its minors are series-parallel,
+and every series-parallel matroid occurs as such a minor. The primitive
+normals are uniformly unimodular. In particular, a full set of normals
+independent over the reals gives a basis of the integral dual lattice.
 
-The exact338-line Challenge passed canonical elaboration in run44391777414; its receipt, complete manifest pins and all candidate-file hashes were independently checked. This separate709-line actual Solution combines the measured seven-error main proof repair with the unchanged Corollary6.2 source bridge. Its full Solution and Comparator are unverified. The running322-line full entry remains separate and unchanged.
+The four principal results in [Challenge](lean/Challenge.lean) are
+`Presentation.necessity_and_all_minors`, `Presentation.direct_sum_networks`,
+`exact_minor_class` and `Presentation.primitive_facet_normals_uniform`, all
+in the namespace `PalomarDeepMonotone`. The [Solution](lean/Solution.lean)
+proves them using the accompanying development. [Comparator](comparator.json)
+checks these statements and nine supporting declarations.
+
+## Verification
+
+Palomar's [mechanical verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/45937438762)
+passed for commit `fc5fefb6eee3aa4a4e4c722e39c19f56200e3bff` on
+27 November 2026. This revision updates the documentation and preflight
+workflow. The Lean sources, theorem selection, toolchain and dependency
+pins are unchanged. Each revision has its own verification run.
+
+See [formalization.yaml](formalization.yaml) for provenance and scope.
+The degree-one gluing theorem for complete fans is a separate result and
+is outside this comparison.
