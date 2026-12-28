@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ProjectiveRigidity.Framework.orbit_nullity",
+    "ProjectiveRigidity.Framework.near_identity",
+    "ProjectiveRigidity.Framework.component_nullity",
+    "ProjectiveRigidity.Framework.admissible_convex",
+    "ProjectiveRigidity.Framework.component_through_realisation",
+    "ProjectiveRigidity.Framework.euclidean_of_nullity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
