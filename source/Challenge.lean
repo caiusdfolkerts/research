@@ -44,31 +44,6 @@ def IsMotion (v : Velocities d V F) : Prop :=
     ⟪P.a f, v.1 i - v.1 (P.root f)⟫_ℝ + ⟪v.2 f, P.p i - P.p (P.root f)⟫_ℝ = 0) ∧
   (∀ f, ⟪P.a f, v.2 f⟫_ℝ = 0)
 
-/-- The real vector space of solutions to (2.1). -/
-def motions : Submodule ℝ (Velocities d V F) where
-  carrier := {v | P.IsMotion v}
-  zero_mem' := by simp [IsMotion]
-  add_mem' := by
-    rintro u v ⟨hu,hf,hn⟩ ⟨hv,hg,hm⟩
-    refine ⟨?_, ?_, ?_⟩
-    · intro i j h
-      simp [add_sub_add_comm, inner_add_right, hu i j h, hv i j h]
-    · intro f i h
-      simp only [Prod.fst_add, Prod.snd_add, Pi.add_apply, add_sub_add_comm,
-        inner_add_right, inner_add_left]
-      linarith [hf f i h, hg f i h]
-    · intro f
-      simp [inner_add_right, hn, hm]
-  smul_mem' := by
-    rintro t u ⟨hu,hf,hn⟩
-    refine ⟨?_, ?_, ?_⟩
-    · intro i j h
-      simp [← smul_sub, real_inner_smul_right, hu i j h]
-    · intro f i h
-      simp [← smul_sub, real_inner_smul_right, real_inner_smul_left, ← mul_add, hf f i h]
-    · intro f
-      simp [real_inner_smul_right, hn]
-
 end Framework
 end ProjectiveRigidity
 
@@ -123,9 +98,6 @@ def projectiveImage (g : HomMatrix d) : Framework d V F where
   incident := P.incident
   root := P.root
   root_incident := P.root_incident
-
-/-- Dimension of the kernel of the rigidity matrix (2.1). -/
-def nullity : ℕ := Module.finrank ℝ P.motions
 
 end Framework
 end ProjectiveRigidity
@@ -184,13 +156,18 @@ open Set MvPolynomial
 open scoped RealInnerProductSpace
 variable {d : ℕ} {V F : Type*} [Fintype V] [Fintype F] (P : Framework d V F)
 
+/-- The dimension of the kernel of (2.1). The solution set is already a
+linear subspace, so taking its span does not change it. -/
+noncomputable def motionDimension : ℕ :=
+  Module.finrank ℝ (Submodule.span ℝ {v | P.IsMotion v})
+
 /-- Theorem 1.1. The exceptional set is algebraic in projective matrix coordinates. Its complement is dense among admissible transformations. -/
 theorem orbit_nullity (hd : 3 ≤ d) (h : P.ConvexRealization) :
     ∃ (n : ℕ) (q : MvPolynomial (Parameters d) ℝ), q.IsHomogeneous n ∧ q ≠ 0 ∧
       (∀ (g : HomMatrix d) (t : ℝ), t ≠ 0 →
         (eval (entries (t • g)) q ≠ 0 ↔ eval (entries g) q ≠ 0)) ∧
       (∀ g, P.Admissible g → eval (entries g) q ≠ 0 →
-        (P.projectiveImage g).nullity = (d+1).choose 2) ∧
+        (P.projectiveImage g).motionDimension = (d+1).choose 2) ∧
       ∀ g, P.Admissible g → ∀ U : Set (HomMatrix d), IsOpen U → g ∈ U →
         ∃ k ∈ U, P.Admissible k ∧ eval (entries k) q ≠ 0 := by sorry
 
@@ -200,7 +177,7 @@ theorem near_identity (hd : 3 ≤ d) (h : P.ConvexRealization)
     (B : Set (Coordinates d V F → ℝ)) (hB : IsOpen B) (hP : P.coordinates ∈ B) :
     ∃ g ∈ U, P.Admissible g ∧ (P.projectiveImage g).coordinates ∈ B ∧
       (P.projectiveImage g).ConvexRealization ∧
-      (P.projectiveImage g).nullity = (d+1).choose 2 := by sorry
+      (P.projectiveImage g).motionDimension = (d+1).choose 2 := by sorry
 
 /-- Corollary 1.2. The principal open set in each component even has a Zariski dense subset of convex realisations. -/
 theorem component_nullity (hd : 3 ≤ d) (Z : Set (Coordinates d V F → ℝ))
@@ -209,12 +186,14 @@ theorem component_nullity (hd : 3 ≤ d) (Z : Set (Coordinates d V F → ℝ))
       (∃ x ∈ Z, (P.atCoordinates x).ConvexRealization ∧ eval x p ≠ 0) ∧
       realZariskiClosure {x | x ∈ Z ∧ eval x p ≠ 0} = Z ∧
       realZariskiClosure {x | x ∈ Z ∧ (P.atCoordinates x).ConvexRealization ∧ eval x p ≠ 0} = Z ∧
-      ∀ x ∈ Z, eval x p ≠ 0 → (P.atCoordinates x).nullity = (d+1).choose 2 := by sorry
+      ∀ x ∈ Z, eval x p ≠ 0 → (P.atCoordinates x).motionDimension = (d+1).choose 2 := by sorry
 
+omit [Fintype F] in
 /-- The projective image in the fixed incidence structure remains convex. -/
 theorem admissible_convex (h : P.ConvexRealization) {g : HomMatrix d} (hg : P.Admissible g) :
     (P.projectiveImage g).ConvexRealization := by sorry
 
+omit [Fintype V] [Fintype F] in
 /-- Each convex realisation belongs to an irreducible component. -/
 theorem component_through_realisation (h : P.ConvexRealization) :
     ∃ Z, isRealComponent Z P.componentLocus ∧ P.coordinates ∈ Z := by sorry
@@ -222,7 +201,7 @@ theorem component_through_realisation (h : P.ConvexRealization) :
 /-- In a convex realisation, minimal nullity makes every motion Euclidean,
 including the velocities of the outward unit facet normals. -/
 theorem euclidean_of_nullity (h : P.ConvexRealization)
-    (hn : P.nullity = (d+1).choose 2) (v : Velocities d V F) (hv : P.IsMotion v) :
+    (hn : P.motionDimension = (d+1).choose 2) (v : Velocities d V F) (hv : P.IsMotion v) :
     ∃ (t : Space d) (A : Space d →ₗ[ℝ] Space d), (∀ x y, ⟪A x,y⟫ = -⟪x,A y⟫) ∧
       v = (fun i => t + A (P.p i), fun f => A (P.a f)) := by sorry
 
