@@ -2,7 +2,7 @@
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-bier.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-bier.yml)
 
-This project contains the full Lean4 formalisation for all principal results in my paper *The first explicit nonpolytopal Bier spheres*. I've included the paper as paper.pdf.
+This project formalizes the principal results of *The first explicit nonpolytopal Bier spheres* (paper.pdf), with two quantitative changes described below. The file map.json records the historical preparation stage. The previous snapshot passed [full verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/44685594494).
 
 ## Verification
 
@@ -31,6 +31,6 @@ Here's a guide to help you navigate this repo! All verified theorems/proposition
 | Hadamard column restriction | `Forster.hadamard_columnRestriction_signRank` |
 | Bier sphere theorem [1] | `Complex.bier_isSphere` |
 | Exact all-sign matrix rank | `allColumnSigns_signRank` |
-| Final paragraph of §4.3 | `general_allSign_construction_unrestricted` |
+| Strengthened threshold in the final paragraph of §4.3 | `general_allSign_construction_unrestricted` |
 
 Provenance clarification: the selected input-dimension-three example has 2^73 anchors and sphere dimension 2^73+8; the manuscript uses binomial(75,37) anchors and dimension binomial(75,37)+8. The selected general family strengthens its threshold from m^2-m+3 to m^2-m+2. These proved adaptations retain the manuscript’s qualitative conclusions but are not identical quantitative constructions.

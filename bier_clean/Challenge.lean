@@ -15,12 +15,12 @@ public import Mathlib.Data.Finset.Option
 /-!
 # Explicit nonpolytopal Bier spheres
 
-Theorem 1 is recorded by four existential wrappers around the actual explicit
-constructions in the Solution: the principal ghost example, all-label example,
-self-dual centrally symmetric example, and input-dimension-three example. Each
-wrapper keeps the exact finite ground set and every dimensional, vertex-count,
-sphere, and nonpolytopality conclusion. The proof supplies the manuscript's
-concrete construction, rather than an unspecified replacement construction.
+The principal ghost example, all-label variant and self-dual centrally
+symmetric variant record the manuscript constructions. A fourth existential
+statement gives an input of dimension three by an adaptation of §4.3.
+It uses all-column signs and 2^73 anchors. The balanced signs in the paper
+give binomial(75,37) anchors. The general all-sign construction here also
+lowers the sufficient threshold on binomial(m,k) from m^2-m+3 to m^2-m+2.
 
 Theorem 2 is the exact universal sign-rank obstruction in both cardinality
 regimes. The final parameter range, Bier's sphere theorem, Forster's inequality,
@@ -353,7 +353,7 @@ theorem self_dual_example :
       (I.bier hI).IsSphere 145182 ∧ (I.bier hI).dimension = 145182 ∧
       (I.bier hI).vertices.card = 290368 ∧ (I.bier hI).IsCentrallySymmetric ∧
       ¬ Polytopal (I.bier hI) := by sorry
-/-- All-column-sign adaptation of Section4.3: input dimension three, sphere dimension2^73+8 and2^74+19 vertices; different from the manuscript balanced-sign example. -/
+/-- All-column-sign adaptation of Section 4.3: input dimension three, sphere dimension 2^73+8 and 2^74+19 vertices; different from the manuscript balanced-sign example. -/
 theorem three_dimensional_example :
     ∃ I : Complex (Option (Fin 9 ⊕ (Fin 73 → Fin 2))), ∃ hI : I.Proper,
       I.dimension = 3 ∧ (I.bier hI).IsSphere (2 ^ 73 + 8) ∧

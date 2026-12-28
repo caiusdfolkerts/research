@@ -33,7 +33,7 @@ theorem self_dual_example :
       ¬ Polytopal (I.bier hI) := by
   exact ⟨Bier.selfDualInput, Bier.principalCore.selfDualSuspension_proper,
     Bier.self_dual_example⟩
-/-- Theorem 1 with input dimension three and the exact stated output counts. -/
+/-- All-column-sign adaptation of §4.3 with input dimension three. -/
 theorem three_dimensional_example :
     ∃ I : Complex (Option (Fin 9 ⊕ (Fin 73 → Fin 2))), ∃ hI : I.Proper,
       I.dimension = 3 ∧ (I.bier hI).IsSphere (2 ^ 73 + 8) ∧
@@ -42,7 +42,7 @@ theorem three_dimensional_example :
   exact ⟨Bier.threeDimensionalInput,
     (Bier.patternCore 9 3 73 Bier.enough_triples).ghost_proper,
     Bier.three_dimensional_example⟩
-/-- The final construction for the full binomial-inequality parameter range. -/
+/-- All-sign family with strengthened threshold m^2-m+2. -/
 theorem general_allSign_construction_unrestricted (m k : ℕ)
     (hchoose : m ^ 2 - m + 2 ≤ m.choose k) :
     ∃ I : Complex (Option (Fin m ⊕ (Fin (m ^ 2 - m + 1) → Fin 2))), ∃ hI : I.Proper,
