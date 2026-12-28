@@ -11,9 +11,6 @@ open Matrix MvPolynomial
 open scoped RealInnerProductSpace
 variable {d : ℕ} {V F : Type*} (P : Framework d V F)
 
-abbrev Parameters (d : ℕ) := Fin (d+1) × Fin (d+1)
-abbrev entries (g : HomMatrix d) : Parameters d → ℝ := fun ij => g ij.1 ij.2
-
 def variableMatrix (d : ℕ) :
     Matrix (Fin (d+1)) (Fin (d+1)) (MvPolynomial (Parameters d) ℝ) :=
   Matrix.of fun i j => X (i,j)

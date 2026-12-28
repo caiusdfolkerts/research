@@ -15,7 +15,7 @@ In [Solution.lean](source/Solution.lean) the declarations lie in `ProjectiveRigi
 | `component_through_realisation` | Every convex realisation belongs to an irreducible component of the real Zariski closure. |
 | `component_nullity` | Corollary 1.2 gives the generic nullity on each such component. The convex points in the indicated principal open are themselves Zariski dense in that component. |
 
-The substantive Lean sources and paper are from [the research project](https://github.com/caiusdfolkerts/research/tree/3cc4f6e531816d42456db7068788d14a03574a5f/projective_generic_rigidity). The theorem and equation numbers in the source comments, [proof notes](PROOF.md) and [original verification notes](VERIFICATION.md) follow an earlier manuscript. The table above refers to the included paper.
+The substantive Lean sources and paper are from [the research project](https://github.com/caiusdfolkerts/research/tree/3cc4f6e531816d42456db7068788d14a03574a5f/projective_generic_rigidity). For comparison, the shared geometric definitions are collected in [Boundary.lean](source/Rigidity/Boundary.lean) and stated independently in Challenge with the same Mathlib imports. The theorem and equation numbers in the source comments, [proof notes](PROOF.md) and [original verification notes](VERIFICATION.md) follow an earlier manuscript. The table above refers to the included paper.
 
 To check the two modules with the pinned Lean and mathlib versions, run
 

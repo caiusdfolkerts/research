@@ -8,11 +8,6 @@ open Set MvPolynomial
 open scoped RealInnerProductSpace
 variable {d : ℕ} {V F : Type*} [Fintype V] [Fintype F] (P : Framework d V F)
 
-/-- The dimension of the kernel of (2.1). The solution set is already a
-linear subspace, so taking its span does not change it. -/
-noncomputable def motionDimension : ℕ :=
-  Module.finrank ℝ (Submodule.span ℝ {v | P.IsMotion v})
-
 omit [Fintype V] [Fintype F] in
 private theorem motionDimension_eq : P.motionDimension = P.nullity := by
   change Module.finrank ℝ (Submodule.span ℝ (P.motions : Set (Velocities d V F))) = _

@@ -8,10 +8,6 @@ namespace ProjectiveRigidity.Framework
 open scoped RealInnerProductSpace Topology
 variable {d : ℕ} {V F : Type*} (P : Framework d V F)
 
-def coordinates : Coordinates d V F → ℝ
-  | (.inl i,k) => P.p i k
-  | (.inr f,k) => P.a f k
-
 theorem image_identity (h : P.ConvexRealization) :
     P.projectiveImage 1 = P := by
   have unit (f : F) := (h.2.2.2.2.2.1 f).1
