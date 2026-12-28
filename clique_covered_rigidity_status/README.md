@@ -54,6 +54,10 @@ theorems with their actual source proofs. A closed theorem for identity-ring
 homomorphism composition is supplied locally in the two affected linear-map
 definitions, preventing a measured generated proof-name difference.
 
-The prior full source build passed; the strict Comparator then exposed the
-implicit composition-proof identity difference. The current named-helper
-revision has not yet been elaborated or checked by the full workflow.
+During preparation the strict Comparator detected an implicit proof
+identity difference. The named-helper revision at commit
+`50920fcc04007b93849fb72de851394e5d2392d3` subsequently passed
+[full mechanical verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/44686998474).
+This revision documents that result and records the contributions of Dongzhe
+Zheng and Bryan Gin-ge Chen in `formalization.yaml`. The current branch’s
+workflow reports verification for each new commit.

@@ -13,13 +13,21 @@ project:
   - Caius Folkerts
   license: Apache-2.0
 sources:
-- type: article
+- type: paper
   title: Six-connected K4-covered graphs are rigid in three dimensions
   authors:
   - Caius Folkerts
-  identifier: paper.pdf
   relationship: formalizes
   note: Theorem 1.1, Corollary 1.2, Theorem 5.1, and the sharpness assertion.
+  location: paper.pdf
+- type: paper
+  authors:
+  - Dongzhe Zheng
+  title: Stress degeneracy of direction complexes of (2, 2)-sparse graphs and three-dimensional body-pin
+    rigidity
+  id: https://doi.org/10.13140/RG.2.2.17830.28485
+  relationship: background
+  note: The pair-pin formula of §5 uses Zheng’s sparse Pfaffian result. See reference [2] in paper.pdf.
 classification:
   arxiv:
   - math.CO
@@ -35,14 +43,9 @@ automation:
       source and adds an independent Challenge, Comparator configuration, and metadata.
 review:
   status: unchecked
-  notes: 'Verification account updated 2026-11-19T09:29:27.042184+00:00. Exact snapshot 1f0e1b85807549a2084f8aa926ca8750e5f5fdcf
-    subsequently passed full mechanical verification, including Source/Solution builds, Comparator and
-    mandatory independent kernel checks. The older preparation note below is historical, not the current
-    verification status. This metadata-only successor preserves all formal statements, proofs, selections
-    and pins; its subsequent exact-commit reports determine mechanical and editorial status. Historical
-    preparation note: Prior full source compilation passed, while Comparator exposed a generated implicit
-    composition-proof identity difference. The current named-helper revision, including seven supporting
-    obligations, awaits elaboration and a fresh full workflow.'
+  notes: The preceding snapshot 50920fcc04007b93849fb72de851394e5d2392d3 passed full mechanical verification.
+    This revision corrects documentation and provenance. The statements, definitions, proofs and Comparator
+    selections are unchanged. See the workflow for this commit for its own verification result.
 fidelity:
   notes: The Challenge copies the actual real rigidity, Euclidean twist, compatibility, quotient, and
     partition-defect semantics; no surrogate rank definition or restricted graph class is substituted.
@@ -54,3 +57,16 @@ comparison_support:
     for three identity homomorphisms of the real field. Local instances reference this named theorem atomically
     in compatibilityOperator and pinRow. All carrier, coordinate, map and defect formulas remain explicit.
     Source supplies actual proofs for every supporting theorem; no data-valued comparison hole is used.
+related_formalizations:
+- id: https://github.com/caiusdfolkerts/research/tree/e0696fddcd3d10b5d6461e62e9b2f02c4195be37/clique_covered_rigidity
+  relationship: builds-on
+  note: Substantive proof snapshot. The comparison package splits large modules and names supporting proof
+    obligations.
+- id: https://github.com/DongzheZheng/Kiraly-Tanigawa-Body-Pin-Rigidity-Conjecture/tree/e457fde9100c9b7226bd4d81af6860f210a531ab
+  relationship: adapts
+  note: Dongzhe Zheng’s body-pin development supplies sparse partitions, pin capacities and linear twist
+    arguments for the pair-pin formula. See the RigidityZheng sections in source/consolidated.
+- id: https://github.com/bryangingechen/CombinatorialRigidity/tree/021c2284bc387efee3c3b20a18eb5f769638b578
+  relationship: adapts
+  note: Bryan Gin-ge Chen’s combinatorial rigidity library contributes graph and Laman theory, Henneberg
+    constructions and trivial-motion infrastructure. See the RigidityLaman sections in source/consolidated.
