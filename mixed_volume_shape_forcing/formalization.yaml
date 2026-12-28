@@ -20,16 +20,31 @@ sources:
     type: paper
     relationship: formalizes
     location: paper.pdf
-  - title: Standalone Lean development
-    type: other
+related_formalizations:
+  - id: https://github.com/caiusdfolkerts/research/tree/11beff3470b779931dd29e9087edd156ad136fd5/mixed_volume_shape_forcing
+    relationship: builds-on
+    note: >-
+      The standalone Lean development supplies the construction and uniqueness of the forced body,
+      the description of its exposed edges, the proof of nonsemialgebraicity, and the analytic
+      results on the area series. The companion existence statement invokes
+      Holonomy.exists_no_semialgebraic_realization directly. The proof modules are included here.
+  - id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-20-000005&version=1
     relationship: adapts
-    url: https://github.com/caiusdfolkerts/research/tree/11beff3470b779931dd29e9087edd156ad136fd5/mixed_volume_shape_forcing
-    notes: The substantive proof development is pinned here. Original proof blocks were packaged in separate modules for the registry.
-  - title: Earlier combined volume-polynomials formalization
-    type: other
-    relationship: background
-    url: https://palomar-registry.org/entry?id=PALOMAR-2026-11-20-000005
-    notes: The independent statement and its registry transport use the corresponding portion of the earlier combined package.
+    note: >-
+      The earlier combined volume-polynomials entry already compared shape_forcing.
+      This standalone comparison adapts that statement and its proof. For Comparator,
+      Solution.lean identifies the independently specified segment series, rotation angle
+      and exposed edges with the source definitions. It uses the affine slice volume
+      to equate the ordinary cubic coefficient with the area of the normalised body,
+      then transfers the geometric and analytic conclusions to the Challenge.
+  - id: https://github.com/caiusdfolkerts/research/tree/11beff3470b779931dd29e9087edd156ad136fd5/mixed_volume_shape_forcing/reading/tau_ceti
+    relationship: builds-on
+    note: >-
+      The vendored Tau Ceti development supplies the equality case of Brunn–Minkowski
+      in Homothety.lean. In the planar comparison, equal_area_translates_inner applies
+      Convex.exists_eq_vadd_of_volume_le to show that two compact convex projections
+      of the same positive area are translates when the area of their sum is four
+      times that area.
 automation:
   methods:
     - method: agent
@@ -40,7 +55,7 @@ automation:
         The materials inspected do not identify the complete division of earlier work among tools.
 review:
   status: unchecked
-  notes: This package requires its own mechanical verification and Palomar review.
+  notes: The December 2026 revision clarifies the provenance of the existing Lean proofs and comparison layer.
 status:
   scope: >-
     A volume polynomial in nine variables forces an affine copy of a planar convex body with infinitely many exposed edges and admits no semialgebraic realization. The formalization also specifies the finite rational shape system and its analytic area graph.
