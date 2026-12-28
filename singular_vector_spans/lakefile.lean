@@ -28,4 +28,4 @@ lean_lib SubstantiveProof where
 
 lean_lib Palomar where
   srcDir := "."
-  roots := #[`Challenge, `Solution]
+  roots := #[`Challenge, `TensorStatements, `Solution]

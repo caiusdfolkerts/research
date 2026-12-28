@@ -14,16 +14,16 @@ noncomputable section
 set_option autoImplicit false
 open scoped BigOperators TensorProduct
 
-namespace PaperVerification.Segre.Staircase
+namespace SingularTensor.Staircase
 
 variable {I : Type*} [Fintype I]
 
 /-- Indices for the tensor entries in format (nᵢ + 1). -/
 abbrev Cell (n : I → ℕ) := ∀ i, Fin (n i + 1)
 
-end PaperVerification.Segre.Staircase
+end SingularTensor.Staircase
 
-namespace PaperVerification.Segre.TangentKernel
+namespace SingularTensor.TangentKernel
 
 open scoped Classical
 variable {R : Type*} [CommRing R]
@@ -38,9 +38,9 @@ def pairing {S : Type*} [Fintype S] (v : S → R) : (S → R) →ₗ[R] R where
     intro a _
     exact mul_left_comm _ _ _
 
-end PaperVerification.Segre.TangentKernel
+end SingularTensor.TangentKernel
 
-namespace PaperVerification.Segre.ActualTensorSpan
+namespace SingularTensor.ActualTensorSpan
 
 open scoped Classical
 
@@ -81,26 +81,23 @@ def singularRankOneSet (T : Tensor K σ) : Set (Tensor K σ) :=
 def singularSpan (T : Tensor K σ) : Submodule K (Tensor K σ) :=
   Submodule.span K (singularRankOneSet K σ T)
 
-end PaperVerification.Segre.ActualTensorSpan
+end SingularTensor.ActualTensorSpan
 
-namespace PaperVerification.Segre.PrincipalTensor
+namespace SingularTensor.PrincipalTensor
 
 open Staircase
-variable {K : Type} [Field K] [IsAlgClosed K]
 
 /-- Theorem 1.3 for every nonempty format over an algebraically closed field. -/
-theorem theorem_1_3 (r : ℕ) (n : Fin (r+1) → ℕ) :
+def GenericSpan (K : Type) [Field K] (r : ℕ) (n : Fin (r+1) → ℕ) : Prop :=
     ∃ p : MvPolynomial (Cell n) K, p ≠ 0 ∧
       (∃ T : ActualTensorSpan.Tensor K (fun i => Fin (n i+1)),
         MvPolynomial.eval (ActualTensorSpan.coefficients K (fun i => Fin (n i+1)) T) p ≠ 0) ∧
       ∀ T : ActualTensorSpan.Tensor K (fun i => Fin (n i+1)),
         MvPolynomial.eval (ActualTensorSpan.coefficients K (fun i => Fin (n i+1)) T) p ≠ 0 →
-          T ∈ ActualTensorSpan.singularSpan K (fun i => Fin (n i+1)) T := by
-  sorry
+          T ∈ ActualTensorSpan.singularSpan K (fun i => Fin (n i+1)) T
 
 /-- Explicit finite sum of singular pure tensors for every tensor on a nonempty principal open. -/
-theorem theorem_1_3_finite_linear_combination
-    (r : ℕ) (n : Fin (r + 1) → ℕ) :
+def GenericFiniteSum (K : Type) [Field K] (r : ℕ) (n : Fin (r + 1) → ℕ) : Prop :=
     ∃ p : MvPolynomial (Cell n) K, p ≠ 0 ∧
       (∃ T : ActualTensorSpan.Tensor K (fun i => Fin (n i + 1)),
         MvPolynomial.eval
@@ -113,11 +110,10 @@ theorem theorem_1_3_finite_linear_combination
           (∀ j i, ∃ a : K,
             ActualTensorSpan.tensorContraction K (fun i => Fin (n i + 1))
               (v j) i T = a • v j i) ∧
-          T = ∑ j, c j • PiTensorProduct.tprod K (v j) := by
-  sorry
+          T = ∑ j, c j • PiTensorProduct.tprod K (v j)
 
 /-- Extension to all arities, including the empty tensor product. -/
-theorem theorem_1_3_all_arities (r : ℕ) (n : Fin r → ℕ) :
+def GenericSpanAllArities (K : Type) [Field K] (r : ℕ) (n : Fin r → ℕ) : Prop :=
     ∃ p : MvPolynomial (Cell n) K, p ≠ 0 ∧
       (∃ T : ActualTensorSpan.Tensor K (fun i => Fin (n i + 1)),
         MvPolynomial.eval
@@ -125,7 +121,21 @@ theorem theorem_1_3_all_arities (r : ℕ) (n : Fin r → ℕ) :
       ∀ T : ActualTensorSpan.Tensor K (fun i => Fin (n i + 1)),
         MvPolynomial.eval
           (ActualTensorSpan.coefficients K (fun i => Fin (n i + 1)) T) p ≠ 0 →
-          T ∈ ActualTensorSpan.singularSpan K (fun i => Fin (n i + 1)) T := by
+          T ∈ ActualTensorSpan.singularSpan K (fun i => Fin (n i + 1)) T
+
+/-- Theorem 1.3 for every nonempty format over an algebraically closed field. -/
+theorem theorem_1_3 (K : Type) [Field K] [IsAlgClosed K]
+    (r : ℕ) (n : Fin (r+1) → ℕ) : GenericSpan K r n := by
   sorry
 
-end PaperVerification.Segre.PrincipalTensor
+/-- Explicit finite sum of singular pure tensors for every tensor on a nonempty principal open. -/
+theorem theorem_1_3_finite_linear_combination (K : Type) [Field K] [IsAlgClosed K]
+    (r : ℕ) (n : Fin (r + 1) → ℕ) : GenericFiniteSum K r n := by
+  sorry
+
+/-- Extension to all arities, including the empty tensor product. -/
+theorem theorem_1_3_all_arities (K : Type) [Field K] [IsAlgClosed K]
+    (r : ℕ) (n : Fin r → ℕ) : GenericSpanAllArities K r n := by
+  sorry
+
+end SingularTensor.PrincipalTensor

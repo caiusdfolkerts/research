@@ -14,7 +14,7 @@ nonzero and each resulting contraction is a scalar multiple of the corresponding
 vector. The scalar may vanish. No normalisation or nonisotropy is required.
 
 The [Challenge](Challenge.lean) contains three claims in
-`PaperVerification.Segre.PrincipalTensor`.
+`SingularTensor.PrincipalTensor`.
 
 * `theorem_1_3` gives a nonzero polynomial in the tensor entries and a tensor at
   which it is nonzero. Wherever the polynomial is nonzero, the given tensor lies
@@ -36,7 +36,9 @@ power rank statement. This comparison uses only definitions needed by Theorem 1.
 
 Run `lake exe cache get` and `lake build Challenge Solution` in this directory.
 The Challenge contains three placeholders. The Solution imports the substantive
-proof library. The [Comparator configuration](comparator.json) permits only
+proof library and applies its corresponding theorems directly. The definitions
+in `TensorStatements.lean` are reproduced in the Challenge so that the reader
+can inspect the entire claim without importing any project code. The [Comparator configuration](comparator.json) permits only
 `propext`, `Quot.sound` and `Classical.choice`.
 
 Caius Folkerts maintains the Apache-2.0 development. [NOTICE](NOTICE) describes

@@ -2,9 +2,9 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "PaperVerification.Segre.PrincipalTensor.theorem_1_3",
-    "PaperVerification.Segre.PrincipalTensor.theorem_1_3_finite_linear_combination",
-    "PaperVerification.Segre.PrincipalTensor.theorem_1_3_all_arities"
+    "SingularTensor.PrincipalTensor.theorem_1_3",
+    "SingularTensor.PrincipalTensor.theorem_1_3_finite_linear_combination",
+    "SingularTensor.PrincipalTensor.theorem_1_3_all_arities"
   ],
   "permitted_axioms": [
     "propext",
