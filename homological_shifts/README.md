@@ -30,6 +30,12 @@ Here's a guide to help you navigate this repo! All verified theorems/proposition
 
 ## Independent Palomar interface
 
-The current629-line interface selects the full main-theorem and substantive-corollary conclusions listed above: actual Koszul/derived-Tor shifts, exact minimal-generator intervals and signed thresholds, the complete homogenized total-support ideal with genuine projective dimension and every actual Tor generator, and ordinary/multi-Rees generation and integral closure for arbitrary finite colors and fixed twists. Original variable sets and zero coordinates are retained.
+The declarations in `comparator.json` cover the results in the table.
+The Challenge defines the shifts by augmented Koszul homology.
+The Solution relates this definition to the derived Tor groups in the paper.
 
-The complete interface and seven constructor controls passed canonical run44471557578. Current full Source/Solution bridges, Comparator and independent kernel replay remain pending; the earlier375-line selection passed run44465541716. All historical proof modules and principal audits remain included. Exact source/paper mapping and validation status are in map.json.
+The [previous snapshot](https://github.com/caiusdfolkerts/research/actions/runs/44480405106)
+passed full mechanical verification. This revision corrects the scope description
+while retaining the same definitions, statements, proofs and Comparator targets.
+See the Actions run for this commit for its verification status.
+The source mapping in `map.json` preserves historical preparation records.

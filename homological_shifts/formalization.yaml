@@ -33,11 +33,10 @@ automation:
   methods:
   - method: agent
     tool_setup: OpenAI Codex
-    notes: Agent-assisted source extraction, module migration, exact actual Koszul/derived-Tor
-      bridges and constructor proposition normalization. Exact629-line complete principal interface
-      with seven genuine product/constructor controls passed canonical run44471557578. Prior375
-      selected scope passed full run44465541716; current expanded Source/Solution/Comparator/kernel
-      remains pending.
+    notes: Agent-assisted extraction, module migration, and comparison of Koszul
+      homology with derived Tor. The revised module documentation describes the
+      46 selected declarations. The Lean definitions, statements, proofs and
+      Comparator configuration are unchanged from commit 5708bfcf934f63464239de4bd6704e044a3a09f5.
   - method: other
     tool_setup: Historical AI assistance reported in the included paper
     notes: The paper credits GPT-6 Astra, GPT-5.6 Sol and Kimi K3 for assistance developing
@@ -45,20 +44,16 @@ automation:
       reconstructed from the snapshot.
 review:
   status: unchecked
-  notes: Paper/README/source principal mapping retained. All main/substantive-corollary interfaces
-    selected with complete hypotheses/conclusions. Original generic multi-Rees coefficient carrier
-    unchanged; five original closure obligations named, with verbatim old block retained. Current
-    genuine source bridges and complete kernel replay have not passed yet.
+  notes: No independent human review is claimed. The previous snapshot passed
+    full mechanical verification in GitHub Actions run 44480405106. The revised
+    snapshot has its own preflight run.
 scope:
-  known_gaps:
-  - Current expanded genuine Source/Solution bridges, Comparator and independent kernel replay
-    remain unverified.
-  notes: Contains the substantive historical development and all original principal audits,
-    with exact licensing/provenance retained. Requested scope is main theorems and substantive
-    corollaries; no claim to selecting all secondary paper text. See map.json for exact original
-    theorem links and pending validation.
-  current_selection: 'Full Theorems1.1/1.2/4.4/5.1/6.1 and Corollaries4.1/4.3/6.2, plus previously
-    selected universal sharpness4.2: actual Koszul/derived-Tor ideals, exact generator intervals
-    and signed thresholds, actual homogenized total-support ideal/pdim/equigeneration/canonical
-    rank/all generators/field independence, and actual ordinary/multi-Rees generation/integral
-    closure with arbitrary finite colors, fixed twists and zero coordinates.'
+  notes: The selection covers the principal results listed in README.md.
+    The paper also contains supporting arguments outside this selection.
+    The original declaration mapping and preparation history are in map.json.
+  current_selection: >-
+    Theorems 1.1, 1.2, 4.4, 5.1 and 6.1, Corollaries 4.1, 4.3 and 6.2,
+    and Proposition 4.2. The selection includes stabilization and canonical
+    rank formulas, sharpness, projective dimensions, generator intervals,
+    signed rational thresholds, homogenized total Betti support and field
+    independence, and ordinary and multi-Rees generation and integral closure.

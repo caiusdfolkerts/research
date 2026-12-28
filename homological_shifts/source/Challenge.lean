@@ -26,9 +26,9 @@ Koszul chains. Its differential is exterior contraction by the sum of coordinate
 functionals. The Solution proves equality with the source development's genuine
 Mathlib derived-Tor shift, using its proved homogeneous-Koszul/derived-Tor
 comparison. No expected rank or support inequality occurs in this definition.
-This draft records stabilization, the exact active-ground-set rank formula and
-canonicality, and the projective-dimension corollary. Remaining module-generation,
-threshold, total-support and integral-closure clauses still require extraction.
+The selection includes stabilization, canonical ranks and projective dimensions,
+sharpness and exact generator intervals with rational thresholds, homogenized total
+Betti support, and generation and integral closure in ordinary and multi-Rees algebras.
 -/
 
 @[expose] public section

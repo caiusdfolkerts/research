@@ -4,7 +4,7 @@
   "baseline_commit": "e0696fddcd3d10b5d6461e62e9b2f02c4195be37",
   "paper_sha256": "174c3153cdc92a4868e0516cdf444b0e364112495716eeb41e2872b4c664c0b8",
   "one_entry_per_paper": true,
-  "status": "complete_requested_scope_explicit_power_tower_repair_full_preflight_pending",
+  "status": "scope_documentation_revised",
   "source_selection": [
     "paper.pdf",
     "README.md",
@@ -357,18 +357,11 @@
       "paper_url": "https://github.com/caiusdfolkerts/research/blob/e0696fddcd3d10b5d6461e62e9b2f02c4195be37/homological_shifts/paper.pdf#page=14"
     }
   ],
-  "known_gaps": [
-    "Current expanded genuine Source/Solution bridges, Comparator and independent kernel replay remain unverified."
-  ],
+  "known_gaps": [],
   "checks": {
-    "source_copy": "complete including retained reading files and licenses",
-    "build": "prior3e106_source_and_solution_passed_current_proof_argument_normalization_pending",
-    "comparator": "prior45types_and_allother_data_matched_singlepowerProduct_alias_repaired_pending",
-    "nanoda": "pending_current_complete_scope",
-    "editorial_review": "not_run",
-    "challenge_elaboration": "passed44479703030 with genuine measuredtower and exact old/newpower rfl"
+    "mechanical": "See the full preflight for this commit."
   },
-  "current_selection": "Full Theorems1.1/1.2/4.4/5.1/6.1 and Corollaries4.1/4.3/6.2, plus previously selected universal sharpness4.2: actual Koszul/derived-Tor ideals, exact generator intervals and signed thresholds, actual homogenized total-support ideal/pdim/equigeneration/canonical rank/all generators/field independence, and actual ordinary/multi-Rees generation/integral closure with arbitrary finite colors, fixed twists and zero coordinates.",
+  "current_selection": "Theorems 1.1, 1.2, 4.4, 5.1 and 6.1, Corollaries 4.1, 4.3 and 6.2, and Proposition 4.2. The selection includes stabilization and canonical rank formulas, sharpness, projective dimensions, generator intervals, signed rational thresholds, homogenized total Betti support and field independence, and ordinary and multi-Rees generation and integral closure.",
   "selected_wrapper_provenance": [
     [
       "PalomarHomological.stabilization",
@@ -450,23 +443,23 @@
   },
   "challenge": {
     "path": "source/Challenge.lean",
-    "sha256": "fd80158176c9cc5534262c993bb5cf4b8178694513d64d75a0f20d74bd5bb649",
+    "sha256": "c88e24d335129f7d7cd81a8009fb6903f16385bfbabe58ae718c90a50caa649e",
     "lines": 633,
-    "bytes": 35640,
-    "validation": "passed44479703030 exact633interface+genuinetower+old/newpower rfl"
+    "bytes": 35651,
+    "validation": "See the full preflight for this commit."
   },
-  "coverage_status": "all_requested_main_and_substantive_corollary_interfaces_selected_full_validation_pending",
+  "coverage_status": "principal_results_selected",
   "current_independent_challenge": {
     "path": "source/Challenge.lean",
-    "sha256": "fd80158176c9cc5534262c993bb5cf4b8178694513d64d75a0f20d74bd5bb649",
+    "sha256": "c88e24d335129f7d7cd81a8009fb6903f16385bfbabe58ae718c90a50caa649e",
     "lines": 633,
-    "bytes": 35640,
-    "validation": "passed44479703030 exact633interface+genuinetower+old/newpower rfl"
+    "bytes": 35651,
+    "validation": "See the full preflight for this commit."
   },
   "uncovered_main_results_and_corollaries": [],
   "coverage_note": "A source theorem, a prepared candidate, a Challenge elaboration pass, and a full Comparator/replay pass are separate states. No partial entry is counted as whole-paper coverage.",
-  "current_interface_status": "exact629_interface_with7_genuine_constructor_controls_passed44471557578_full_source_pending",
-  "current_challenge_sha256": "fd80158176c9cc5534262c993bb5cf4b8178694513d64d75a0f20d74bd5bb649",
+  "current_interface_status": "The Challenge documentation describes all selected clauses. The declarations are unchanged.",
+  "current_challenge_sha256": "c88e24d335129f7d7cd81a8009fb6903f16385bfbabe58ae718c90a50caa649e",
   "added_current_principal_interfaces": [
     {
       "name": "PalomarHomological.reesGeneration",
@@ -509,7 +502,7 @@
     "mismatches": [],
     "method": "Whitespace/comment-normalized complete literal declaration bodies; not compiled metadata equality."
   },
-  "remaining_goal_note": "No whole-paper coverage claimed. Required uncovered clauses and selected-but-unverified clauses remain explicit above.",
+  "remaining_goal_note": "The remaining records of earlier repairs describe the development history.",
   "latest_solution_proof_repair": "packaging/pointwise-Rees-proof-repair.json",
   "source_development_validation": "Full original source and axiom/dependency audits built successfully in exact6e47 run44372598060; one Solution Rees action proof failed and has a pointwise repair pending rerun.",
   "literal_boundary_provenance": {
@@ -527,7 +520,7 @@
     "baseline_source_path": "source/four_papers/homological/complete.lean",
     "baseline_source_line": 17204,
     "paper_url": "https://github.com/caiusdfolkerts/research/blob/e0696fddcd3d10b5d6461e62e9b2f02c4195be37/homological_shifts/paper.pdf#page=10",
-    "scope": "Every i\u22651 and every variable set of cardinality i+1, all positive s<i and exact principal-product ideal/nonzero at s=i.",
+    "scope": "Every i≥1 and every variable set of cardinality i+1, all positive s<i and exact principal-product ideal/nonzero at s=i.",
     "source_bridge": "Solution rewrites actual uniform rank and existing derived-Tor equality, then applies existing proposition_4_2.",
     "status": "prior357 canonical passR18; current375 data repair pending, full Solution unverified"
   },
@@ -787,5 +780,24 @@
     },
     "canonical_verification_sha256": "4c629db04b70c116af08fcdbd8960b3db0f87d34dae633560787e3163e88017b",
     "mathematical_change": false
+  },
+  "previous_snapshot": {
+    "commit": "5708bfcf934f63464239de4bd6704e044a3a09f5",
+    "preflight": "https://github.com/caiusdfolkerts/research/actions/runs/44480405106",
+    "challenge": {
+      "path": "source/Challenge.lean",
+      "sha256": "fd80158176c9cc5534262c993bb5cf4b8178694513d64d75a0f20d74bd5bb649",
+      "lines": 633,
+      "bytes": 35640,
+      "validation": "passed44479703030 exact633interface+genuinetower+old/newpower rfl"
+    },
+    "checks_at_preparation": {
+      "source_copy": "complete including retained reading files and licenses",
+      "build": "prior3e106_source_and_solution_passed_current_proof_argument_normalization_pending",
+      "comparator": "prior45types_and_allother_data_matched_singlepowerProduct_alias_repaired_pending",
+      "nanoda": "pending_current_complete_scope",
+      "editorial_review": "not_run",
+      "challenge_elaboration": "passed44479703030 with genuine measuredtower and exact old/newpower rfl"
+    }
   }
 }
