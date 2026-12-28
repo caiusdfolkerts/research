@@ -1,6 +1,10 @@
 # Gröbner bases for symmetric rank conditions
 
-This submission compares 18 substantive algebraic results and 31 supporting propositions (49 targets), covering Theorems1.1/1.2, Proposition4.1, and the selected base-change, basis, freeness/flatness and SAGBI application statements. The full original project guide below also lists retained results outside this Challenge; whole-paper coverage is not claimed. The preceding source/Solution build passed, but raw comparison failed. The present canonical module-instance correction is unelaborated.
+The 49 Comparator targets include 18 algebraic results and 31 supporting propositions. The selection covers Theorems 1.1 and 1.2, Proposition 4.1 and selected consequences of Corollaries 6.1, 6.3 and 7.1 of the included paper. These include base change, standard monomial bases, freeness, flatness and the single symbolic Rees algebra SAGBI assertion. The deformation, strata, integral closure and joint SAGBI results in the source guide below lie outside this selection.
+
+An early comparison failed on four statement types. After the module instance correction, [Palomar run 44600391537](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/44600391537) passed comparison and independent kernel checks for commit `de40b26db4bea144399083412a9978e73a945500`. This revision retains the same Lean files and Comparator configuration. Its own mechanical report determines its verification status. The file `map.json` records earlier preparation work. The exact target list is in `comparator.json`.
+
+## Retained source-project guide
 
 [![Build](https://img.shields.io/github/actions/workflow/status/caiusdfolkerts/research/project-symmetric_rank_conditions.yml?branch=main&label=&style=flat)](https://github.com/caiusdfolkerts/research/actions/workflows/project-symmetric_rank_conditions.yml)
 

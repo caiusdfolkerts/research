@@ -29,8 +29,8 @@ sources:
   type: paper
   relationship: formalizes
   location: paper.pdf
-  note: Theorems 1.1–1.2, pages 2–3. Proposition4.1 and Corollaries6.1/6.3/7.1 are also selected; other
-    later applications remain unselected.
+  note: Theorems 1.1–1.2, pages 2–3. The selection also includes Proposition 4.1 and
+    specified applications from Corollaries 6.1, 6.3 and 7.1.
 related_formalizations:
 - title: caiusdfolkerts/research symmetric_rank_conditions
   relationship: other
@@ -47,18 +47,13 @@ automation:
       declaration map, and this metadata by reading the supplied paper, README, and source declarations.
 review:
   status: unchecked
-  notes: 'Verification record updated on 2026-11-19. Commit d599096e28820ee24afc367d45480c57e41f1a8d passed
-    the complete pinned full workflow (run 44382220020, report dated 2026-11-18T19:47:46Z), including
-    Source and Solution builds, Comparator and mandatory independent kernel checks. This revision changes
-    formalization.yaml only: every Lean file and theorem selection is byte-identical to that verified
-    snapshot. The historical preparation notes below do not describe the subsequent mechanical verification
-    outcome. Mathematical scope exclusions remain in force. Fresh verification and editorial decisions
-    for this metadata revision are recorded separately; a clean editorial review is still required before
-    registration. The preceding exact49-comparison Challenge and original Solution built in full run44367062019;
-    raw comparison failed four statement types. Exactsource28466061 diagnostic44377975294 reports all49
-    targets and equal universe lists, exposing the remaining canonical polynomial-module alias. The current
-    Challenge disables that measured alias to reproduce the original curated import context; this correction
-    is unelaborated. No raw Comparator, NanoDa, registry or mathematical peer-review pass is claimed.'
+  notes: >-
+    No independent review of the mathematical correspondence is claimed. OpenAI Codex
+    checked the scope description against comparator.json. An early comparison failed on four
+    statement types. The corrected Challenge passed comparison and independent kernel checks
+    at de40b26db4bea144399083412a9978e73a945500 in Palomar run 44600391537.
+    This revision retains those Lean files and the same 49 targets. Mechanical results
+    for the new commit are recorded separately.
 fidelity:
   divergences: Theorem statements preserve the exact source definitions and quantifiers. The oversized
     combinatorics aggregate is split at a fully closed original source boundary into two public modules;
@@ -66,8 +61,8 @@ fidelity:
     closure proofs are named as selected supporting propositions in both the original copied source and
     independent interface. Carriers, orders and mathematical laws are retained.
 limitations:
-- This preparation currently compares the principal algebraic theorems 1.1 and 1.2 and Corollaries6.1/6.3/7.1;
-  substantial other application corollaries are not yet included in the comparison and must be added for
-  the requested complete paper entry.
-- The current measured instance-visibility correction requires a fresh canonical Challenge and raw comparison;
-  the preceding source/Solution build pass does not establish this correction.
+- The comparison covers Theorems 1.1 and 1.2, Proposition 4.1 and selected consequences
+  of Corollaries 6.1, 6.3 and 7.1 of the included manuscript. In particular it selects
+  the SAGBI assertion of Corollary 7.1 for a single symbolic Rees algebra.
+- Other applications in the source guide, including the deformation, strata, integral
+  closure and joint SAGBI results, lie outside this comparison.
