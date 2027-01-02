@@ -27,16 +27,22 @@ sources:
   type: paper
   relationship: formalizes
   location: paper.pdf
-  note: Theorems1 and3, Corollaries2 and7, and the local word bound of Lemma4, with their genuine mathematical
-    proof/specification supports. The boundary-origin source example is retained but unselected.
+  note: Theorems 1 and 3, Corollaries 2 and 7, and the local word bound of Lemma 4,
+    together with their supporting lemmas and definition specifications. The boundary-origin source example is retained but unselected.
 related_formalizations:
 - title: caiusdfolkerts/research normal_projective
-  relationship: repackages
+  relationship: other
   id: https://github.com/caiusdfolkerts/research/tree/e0696fddcd3d10b5d6461e62e9b2f02c4195be37/normal_projective
   note: The complete substantive development is copied from this exact revision, preserving original attribution
     and licences. The registry selection records the principal canonical theorem formulations and their
     genuine proof/specification dependencies. The auxiliary boundary-origin source check remains present
     without a separate result claim.
+- title: Tau Ceti
+  relationship: adapts
+  id: https://github.com/TauCetiProject/TauCeti
+  note: The planar arguments use the polygon, Jordan curve and filled hull developments
+    preserved in normal_projective/source/tau_ceti at the pinned research revision
+    e0696fddcd3d10b5d6461e62e9b2f02c4195be37. The upstream revision is unspecified.
 automation:
   methods:
   - method: agent
@@ -49,34 +55,22 @@ automation:
     models:
     - GPT-6.1 Sol
     framework: OpenAI Codex
-    tool_setup: 'Historical preparation note, written before the complete mechanical verification of commit
-      17cc5b95153fe8103de8b99250c274b04ae9483d: Prepared the standalone actual convex-hull Corollary7
-      statement and explicit proof interfaces using existing paired-halfspace results, with genuine midpoint
-      supporting functionals and exact exposed-face/vertex conclusions. Source-prepared; elaboration and
-      verification pending.'
+    tool_setup: Prepared the standalone statement and proof of Corollary 7 using existing
+      paired-halfspace results, midpoint supporting functionals and explicit descriptions
+      of the exposed faces and vertices.
 review:
   status: unchecked
-  notes: 'Verification record updated on 2026-11-19. Commit 17cc5b95153fe8103de8b99250c274b04ae9483d passed
-    the complete pinned full workflow (run 44386895548, report dated 2026-11-18T20:16:10Z), including
-    Source and Solution builds, Comparator and mandatory independent kernel checks. This revision changes
-    formalization.yaml only: every Lean file and theorem selection is byte-identical to that verified
-    snapshot. The historical preparation notes below do not describe the subsequent mechanical verification
-    outcome. Mathematical scope exclusions remain in force. Fresh verification and editorial decisions
-    for this metadata revision are recorded separately; a clean editorial review is still required before
-    registration. Historical preparation note, written before the complete mechanical verification of
-    commit 17cc5b95153fe8103de8b99250c274b04ae9483d: All17 retained statements and existing Solution proof
-    bodies are preserved verbatim, as is the complete substantive source. Exact standalone39-line Corollary7
-    Challenge and112-line generic exposure proofs passed canonical checks. In fullrun44384186711 the combined460-line
-    Challenge and all3 new Source bridge modules compiled before one final proof failed because ext chose
-    basis vectors rather than arbitrary points. Explicit LinearMap.ext and ContinuousLinearMap.ext now
-    fix both corresponding conversions; the revised final Solution is uncompiled. Actual Comparator, independent
-    kernels and clean editorial review remain pending.'
+  notes: >-
+    No independent review of the mathematical correspondence is claimed. Palomar mechanically
+    verified commit 0d89eeda08cec430f698640c94676f16b061a346 on 2026-11-19 in
+    [run 44595956333](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/44595956333).
+    Comparator checked all 18 theorem targets, including Corollary 7, and both NanoDa
+    and Lean's default kernel accepted the solution. The proof elaboration failure in
+    run 44384186711 preceded the fix using LinearMap.ext and ContinuousLinearMap.ext.
+    This revision retains the verified Lean files and Comparator configuration.
 limitations:
-- 'Historical preparation note, written before the complete mechanical verification of commit 17cc5b95153fe8103de8b99250c274b04ae9483d:
-  The exact new18-target snapshot and new Corollary7 proof interfaces have not compiled. Prior mechanical
-  verification of an older normal snapshot is historical evidence only.'
-- Five supplied definitions retain complete independently literal specifications; new Corollary7 data
-  definitions are independently literal in Challenge and Solution.
+- The five supplied definitions have independent specifications. The Challenge and Solution
+  each give the data definitions for Corollary 7 explicitly.
 - The boundary-origin example remains in the complete source, unselected and not claimed as a dependency
   of the principal results.
 definition_specifications:
@@ -89,11 +83,9 @@ definition_specifications:
     by a definition.'
   details: map.json
 status:
-  scope: 'Historical preparation note, written before the complete mechanical verification of commit 17cc5b95153fe8103de8b99250c274b04ae9483d:
-    Complete source-prepared18-target candidate: all17 retained original main/support endpoints plus literal
-    standalone Corollary7. Its exact39-line standalone Challenge and112-line generic supporting-level/extremality
-    proof module passed canonical checks. Remaining Source bridge modules, combined460-line Challenge
-    and final Solution are uncompiled as this new snapshot.'
+  scope: The 18 theorem targets comprise the eight main declarations below, including
+    Corollary 7, and ten supporting obligations. The five supplied definitions are
+    specified by the compared statements listed in map.json.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -165,12 +157,12 @@ status:
     - Quot.sound
     - Classical.choice
     comparator_config: comparator.json
-  supporting_obligations: The remaining10 selected targets are actual supporting proof identities or complete
+  supporting_obligations: The remaining ten selected targets are actual supporting proof identities or complete
     supplied-definition specifications. They are not advertised as standalone research results.
 alignment:
   namespace: PalomarNormalCorollary7
   statements:
-  - source: 'Corollary7, paper.pdf p7: exact actual convex-hull crosspolytope recognition'
+  - source: Corollary 7, paper.pdf p. 7, recognition of a labelled crosspolytope
     lean: PalomarNormalCorollary7.paired_segment_crosspolytope
     module: Solution.lean
-    status: in-progress
+    status: proved

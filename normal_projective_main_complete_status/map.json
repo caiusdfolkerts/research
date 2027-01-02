@@ -1,7 +1,7 @@
 {
   "project": "normal_projective_main_complete",
   "baseline_revision": "e0696fddcd3d10b5d6461e62e9b2f02c4195be37",
-  "status": "complete18_target_source_prepared_candidate_uncompiled",
+  "status": "mechanically_verified_18_targets",
   "selected_results": [
     {
       "declaration": "NormalProjective.CanonicalModel.Realization.pnRelated_iff_same_component",
@@ -67,11 +67,13 @@
     "imports_only_canonical_mathlib": true,
     "custom_definitions": "Independent literal data definitions, exact original universe names and scoped canonical instance contexts. The five definition_names values are completely fixed by the compared specifications below; proof-only fields support well-typed construction."
   },
-  "blockers": [
-    "Revised final Solution pointwise ext proof has not compiled.",
-    "Actual Comparator and independent kernels remain pending.",
-    "Fresh clean editorial review and exact replacement intake approval required before registration."
-  ],
+  "mechanical_verification": {
+    "commit": "0d89eeda08cec430f698640c94676f16b061a346",
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/44595956333",
+    "status": "pass",
+    "checked_at": "2026-11-19T19:22:47Z",
+    "scope": "Comparator checked all 18 theorem targets, including Corollary 7. NanoDa and Lean's default kernel accepted the solution."
+  },
   "module_migration": "Not needed: all 99 baseline source modules already have module headers and are below 10000 lines.",
   "definition_specifications": [
     {
@@ -179,7 +181,7 @@
         "NormalProjective.CubeTargetLabels.GeometricLength",
         "NormalProjective.CubeTargetLabels.geometricPNDistance"
       ],
-      "not_locally_validated": "This distinct core17 snapshot, official Comparator and independent kernels; all local compilation is off."
+      "not_locally_validated": "The local diagnostics covered only part of the development. The subsequent Palomar run checked the full selection."
     }
   },
   "canonical_context_fix": "HalfspaceData has exact original generated universe namesu_3/u_4; early source normed-field inference is preserved by locally enabling later RCLike.toInnerProductSpaceReal only at RootedGeometry and data specifications. No mathematical change.",
@@ -196,7 +198,7 @@
     "proof_source_unchanged": true
   },
   "required_corollary7": {
-    "status": "complete_literal_statement_and_proof_candidate_uncompiled",
+    "status": "mechanically_verified",
     "declaration": "PalomarNormalCorollary7.paired_segment_crosspolytope",
     "challenge_file": "Challenge.lean",
     "solution_file": "Solution.lean",
