@@ -37,20 +37,15 @@ automation:
       introduces literal wrappers and copies the substantive source.
 review:
   status: unchecked
-  notes: 'Verification record updated on 2026-11-19. Commit fdc698b2eba9e01784ab2d2be125279a154de5c3 passed
-    the complete pinned full workflow (run 44381728971, report dated 2026-11-18T19:46:38Z), including
-    Source and Solution builds, Comparator and mandatory independent kernel checks. This revision changes
-    formalization.yaml only: every Lean file and theorem selection is byte-identical to that verified
-    snapshot. The historical preparation notes below do not describe the subsequent mechanical verification
-    outcome. Mathematical scope exclusions remain in force. Fresh verification and editorial decisions
-    for this metadata revision are recorded separately; a clean editorial review is still required before
-    registration. Historical preparation note, written before the complete mechanical verification of
-    commit fdc698b2eba9e01784ab2d2be125279a154de5c3: The exact independent Challenge passed pinned canonical
-    remote elaboration in run44360360113 at diagnostic commit224234d543551423d12e2db058ef4a0dccba5679.
-    Its18 intentional theorem placeholders check statement interfaces only. New Solution wrapper compilation,
-    full preflight, Comparator and independent kernel checks remain pending. The first full run compiled
-    the substantive source but rejected closure transport wrappers; explicit carrier congruence and canonical
-    Mathlib body visibility repairs are source-prepared, uncompiled.'
+  notes: >-
+    The initial Challenge check (run 44360360113) covered only the statements.
+    The first full build exposed two errors in closure transport. The repaired
+    wrappers passed the full workflow at fdc698b2eba9e01784ab2d2be125279a154de5c3
+    (run 44381728971). Palomar verified 7108b76a391a75119ffecd0431226e2f5dc08f8e
+    on 19 November 2026 (run 44605770903), including Comparator and independent
+    kernel checks. This documentation revision preserves the Lean files and
+    theorem selection. Each report applies to its own commit. No independent
+    mathematical review is claimed.
 fidelity:
   notes: All ambient points, positive Gaussian parameters and even-dimension ranges of the selected results
     are preserved. E7 dual uses its actual zero-sum hyperplane. The class-count types are ambient additive

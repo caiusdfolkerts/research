@@ -4,7 +4,7 @@ This supplement states the exact Gaussian minimum values, printed equality loci,
 
 The separate `cold_spots` entry covers Theorem1.1, Corollary1.2, and the squared covering radii. Its verified, submitted snapshot is unchanged. This entry supplies the quantitative conclusions omitted from that entry's comparison scope.
 
-`Challenge.lean` imports only pinned canonical Mathlib and defines all lattice sets, squared Euclidean distances, Gaussian series, coordinate families and translation quotients literally. `Solution.lean` repeats those definitions and applies the substantive proofs imported through `release_all`. The complete original proof source and paper are included. The exact independent Challenge passed pinned canonical remote elaboration in run44360360113. Its18 intentional theorem placeholders only check statement interfaces; the new Solution wrappers, Comparator and independent kernel checks remain pending.
+`Challenge.lean` imports only pinned canonical Mathlib and defines all lattice sets, squared Euclidean distances, Gaussian series, coordinate families and translation quotients literally. `Solution.lean` repeats those definitions and applies the substantive proofs imported through `release_all`. The complete original proof source and paper are included. The 18 theorem placeholders in the Challenge specify 12 mathematical conclusions and six supporting proofs. The Solution supplies all 18 proofs.
 
 | Paper result | Compared conclusions |
 |---|---|
@@ -24,11 +24,10 @@ The proof source comes from `caiusdfolkerts/research` baseline `e0696fddcd3d10b5
 
 The paper discloses GPT-6 Astra, GPT-5.6 Sol and Kimi K3 assistance in developing its proofs. OpenAI Codex assisted this packaging and scope audit. Full earlier prompt history was not reconstructed.
 
-With the pinned Lean/Mathlib toolchain installed, the ordinary targets are `lake build Challenge Solution`. Palomar's exact-commit full workflow, Comparator and independent kernel checks remain required before intake.
+## Verification history
 
-The first full supplemental build compiled the substantive source, then rejected
-two new closure-transport wrappers: an expensive definitional `change` and an
-unexposed canonical Real instance in the E7 type transport. The revision uses
-explicit carrier equalities and canonical closure congruence, with Mathlib
-import-all in the Solution. The Challenge and mathematical statements are
-unchanged; the repaired wrappers still require full preflight.
+Run `lake build Challenge Solution` with the pinned Lean and Mathlib versions to build both modules locally.
+
+The first check (run 44360360113) tested only the Challenge. The initial full build then rejected two closure-transport proofs in the Solution. The repaired proofs use explicit carrier equalities and closure congruence, with all of Mathlib imported in the Solution. The statements stayed the same.
+
+The repaired supplement passed the full workflow at commit `fdc698b2eba9e01784ab2d2be125279a154de5c3` (run 44381728971). On 19 November 2026, Palomar also verified [commit `7108b76a391a75119ffecd0431226e2f5dc08f8e`](https://github.com/caiusdfolkerts/research/commit/7108b76a391a75119ffecd0431226e2f5dc08f8e), including the Solution wrappers, Comparator and independent kernel checks ([run 44605770903](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/44605770903)). These reports apply to the named commits. Later revisions have separate verification reports.
