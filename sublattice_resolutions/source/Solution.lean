@@ -9,15 +9,15 @@ public import paper_results.finite_rees_presentation
 public import graph_results.closed_graph_integer_betti
 
 /-!
-# A literal finite Rees Gröbner presentation for sublattice ideals
-
-Proposition2.2 of Caius Folkerts, *Sublattice resolutions and Betti preservation
-in all powers*. The variables are exactly the row/column variables and one
-variable per lattice element. The target is the actual polynomial ring with
-one homogenizing variable; sorting and predecessor relations give a monic
-Gröbner basis, generate the kernel, and have the displayed initial ideal.
-The selected entry also includes the actual ordinary and fine Koszul
-homology comparisons, all four Theorem4.3 clauses, and full Corollaries5.1/5.2.
+# Sublattice resolutions and Betti preservation in all powers
+The 36 comparisons include 15 statements of paper results and 21 supporting
+propositions. Theorems 1.1 and 1.2 give closed-graph Betti preservation over
+every field, the signed fine-degree formula and Rees homology generation.
+Proposition 2.2 gives the Rees presentation. Theorem 4.1 identifies powers
+via minimal covers. Theorem 4.3 and Corollaries 5.1 and 5.2 cover transfer
+and numerical formulas. The two Corollary 10.4 statements give the grouped
+characteristic excess and its forward differences, and the criterion for
+field independence in all powers.
 -/
 
 @[expose] public noncomputable section
@@ -814,8 +814,8 @@ theorem generated_in_degree_one (hE : finiteLatticeClosed n E) :
   simpa only [e.symm_apply_apply] using hz
 end PalomarSublattice.Rees
 
-/- Independent signed fine polynomial Koszul model draft; unelaborated.
-   All coefficient modules below are actual ideals or actual polynomial quotients. -/
+/- Independent signed fine-degree Koszul model.
+The coefficients are ideals or polynomial quotients. -/
 namespace PalomarSublattice.FineKoszul
 open Classical MvPolynomial
 open scoped BigOperators
@@ -935,8 +935,8 @@ def chainCoefficientIdeal {k : Type u} [Field k] {E : Finset (FiniteTuple n)} {m
   ⨆ s : Fin m, predecessorColon n E (w.val s).val
 end PalomarSublattice
 
-/- Source bridge work for the actual signed-fine polynomial model.
-This fragment is unelaborated and is not added to the frozen335line diagnostic. -/
+/- Comparison with the source model
+for signed fine degrees. -/
 namespace PalomarSublattice.FineKoszul
 open Classical MvPolynomial CommAlg CommAlg.Koszul CommAlg.Polymatroid
 open FourPapers.Sublattice
@@ -1105,8 +1105,8 @@ private theorem quotientCoefficientPiece_map (B : Family V) (a : V →₀ ℤ) :
 
 end PalomarSublattice.FineKoszul
 
-/- Additional genuine-homology bridge draft; unelaborated and not in the
-frozen338line diagnostic. Depends on fine-betti-bridge-front.lean. -/
+/- Passage from the fine-degree Koszul complex
+to the homology in the source development. -/
 namespace PalomarSublattice.FineKoszul
 open Classical MvPolynomial CommAlg CommAlg.Koszul CommAlg.Polymatroid
 open CategoryTheory FourPapers.Sublattice FourPapers.FilteredHomology
@@ -1230,8 +1230,8 @@ private theorem idealBetti_nat_eq_derivedTor (B : Family V) (a : Exponent V) (p 
 
 end PalomarSublattice.FineKoszul
 
-/- The actual quotient coefficient/chain grading bridge; unelaborated.
-Depends on the preceding fine-betti bridge fragments. -/
+/- Grading the quotient coefficients
+and the corresponding Koszul chains. -/
 namespace PalomarSublattice.FineKoszul
 open Classical MvPolynomial CommAlg CommAlg.Koszul CommAlg.Polymatroid
 open FourPapers.Sublattice
@@ -1320,8 +1320,8 @@ private theorem quotientPiece_nat_map (B : Family V) (a : Exponent V) (p : ℕ) 
 
 end PalomarSublattice.FineKoszul
 
-/- Actual quotient-coefficient variable-action and Koszul differential transport.
-Unelaborated source work; not included in the frozen363 Challenge. -/
+/- Transport of the variable action and the Koszul
+differential on quotient coefficients. -/
 namespace PalomarSublattice.FineKoszul
 open Classical MvPolynomial CommAlg CommAlg.Koszul CommAlg.Polymatroid
 open CategoryTheory FourPapers.Sublattice FourPapers.FilteredHomology
@@ -1407,8 +1407,8 @@ private theorem quotientPrevious_comm (B : Family V) (p : ℕ)
 
 end PalomarSublattice.FineKoszul
 
-/- Actual quotient Koszul homology transport; unelaborated source work.
-Requires the coefficient, chain grading, and differential bridge fragments. -/
+/- The chain comparison induces an equivalence
+on quotient Koszul homology. -/
 namespace PalomarSublattice.FineKoszul
 open Classical MvPolynomial CommAlg CommAlg.Koszul CommAlg.Polymatroid
 open CategoryTheory FourPapers.Sublattice FourPapers.FilteredHomology
@@ -1563,7 +1563,7 @@ private theorem quotientBetti_nat_eq_derivedTor (B : Family V) (a : Exponent V) 
 
 end PalomarSublattice.FineKoszul
 
-/- Actual signed-negative chain vanishing, unelaborated source work. -/
+/- Vanishing of chains with a negative fine-degree coordinate. -/
 namespace PalomarSublattice.FineKoszul
 open Classical MvPolynomial CommAlg CommAlg.Koszul CommAlg.Polymatroid
 open FourPapers.Sublattice
@@ -1640,8 +1640,8 @@ private theorem idealBetti_eq_integerDerivedTor (B : Family V) (a : V →₀ ℤ
 
 end PalomarSublattice.FineKoszul
 
-/- Completion draft for Theorem1.2's signed-fine Betti formula.
-Unelaborated; not part of the frozen363 main/Rees candidate. -/
+/- The signed fine-degree Betti formula
+of Theorem 1.2. -/
 namespace PalomarSublattice.FineKoszul
 open Classical MvPolynomial CommAlg CommAlg.Koszul CommAlg.Polymatroid
 open FourPapers.Sublattice
@@ -1737,8 +1737,8 @@ def radicalSymbolicPower {R : Type*} [CommRing R] (J : Ideal R) (s : ℕ) : Idea
       (algebraMap R (Localization.AtPrime P.val))
 variable {d : ℕ} (n : Fin d → ℕ) {k : Type u} [Field k]
 end PalomarSublattice
-/- Actual general-ideal derived-Tor bridge for Theorem4.3; unelaborated.
-Requires the completed main candidate's literal ordinary Koszul bridge. -/
+/- Ordinary Koszul homology and derived Tor
+for a general ideal in Theorem 4.3. -/
 namespace PalomarSublattice
 open Classical MvPolynomial CommAlg.Polymatroid
 universe u
@@ -1810,8 +1810,8 @@ theorem sublattice_first_power_propagation (o : MonomialOrder (FiniteVariable.{u
 
 end PalomarSublattice
 
-/- Independent general-ideal Rees model for the homology clause of Theorem4.3.
-Unelaborated source work; does not alter the frozen complete-main494 candidate. -/
+/- Rees model for a general ideal.
+Theorem 4.3 uses its Koszul homology algebra. -/
 namespace PalomarSublattice.GeneralRees
 open Classical MvPolynomial
 open scoped TensorProduct
@@ -1848,8 +1848,8 @@ combined with ordinary exterior contraction. Auxiliary degree is preserved. -/
 def differential : Module.End k (Total J) :=
   ∑ v : V, TensorProduct.map (LinearMap.mulLeft k (baseVariable J v)) (contraction v)
 end PalomarSublattice.GeneralRees
-/- Genuine general-ideal tensor differential; unelaborated proof-source fragment.
-Insert after the literal differential and before its supporting propositions. -/
+/- The tensor differential for the Rees algebra
+of a general ideal. -/
 namespace PalomarSublattice.GeneralRees
 open Classical MvPolynomial
 open scoped TensorProduct
@@ -1971,8 +1971,8 @@ def DegreeOnePiece : Submodule k (Total J) :=
 def FirstClasses : Set (Homology J) :=
   {z | ∃ x : Cycles J, x.val ∈ DegreeOnePiece J ∧ classMap J x = z}
 end PalomarSublattice.GeneralRees
-/- Genuine canonical-Rees coefficient and homology transport. Unelaborated.
-Requires the general-ideal model, its literalDGA front and transfer Betti bridge. -/
+/- Transport of coefficients and homology
+for the canonical Rees algebra. -/
 namespace PalomarSublattice.GeneralRees
 open Classical MvPolynomial
 open scoped TensorProduct
@@ -2231,8 +2231,8 @@ def betti (I : Ideal (MvPolynomial V k)) (q : ℤ) (p : ℕ) : ℕ :=
   Module.finrank k (Homology I q p)
 end PalomarSublattice.OrdinaryQuotientKoszul
 
-/- Literal arbitrary additive grading for the final finer-grading clause of
-Theorem4.3; unelaborated, separate from frozen complete-main494. -/
+/- The finer-grading clause of Theorem 4.3 allows
+an arbitrary additive commutative monoid. -/
 namespace PalomarSublattice.RefinedKoszul
 open Classical MvPolynomial
 universe u v
@@ -2280,8 +2280,8 @@ def betti (ω : V → Γ) (I : Ideal (MvPolynomial V k)) (p : ℕ) (γ : Γ) : �
   Module.finrank k (Homology ω I γ p)
 end PalomarSublattice.RefinedKoszul
 
-/- Actual arbitrary-additive-grading component comparison; unelaborated.
-No group completion, cancellation or refinement homomorphism is assumed. -/
+/- Comparison of graded components without assuming
+a group completion, cancellation or a refinement homomorphism. -/
 namespace PalomarSublattice.RefinedKoszul
 open Classical MvPolynomial CommAlg CommAlg.Koszul CommAlg.Polymatroid
 open FourPapers.Sublattice
@@ -2339,8 +2339,8 @@ theorem piece_eq_source (P : FourPapers.Sublattice.QuotientGroebnerData V k)
   rw [piece_eq_source_polynomial,FourPapers.Sublattice.finerIdealPiece_eq_polynomial P ω hJ]
 end PalomarSublattice.RefinedKoszul
 
-/- Actual finer cycle/boundary quotients and the genuine derived-Tor grading.
-Unelaborated; depends on the literal polynomial model and piece bridge. -/
+/- Passage from the finer cycle and boundary spaces
+to the corresponding grading on derived Tor. -/
 namespace PalomarSublattice.RefinedKoszul
 open Classical MvPolynomial CommAlg CommAlg.Koszul CommAlg.Polymatroid
 open FourPapers.Sublattice FourPapers.FilteredHomology
@@ -2465,8 +2465,8 @@ theorem sublattice_first_power_finer_propagation
 end PalomarSublattice
 
 
-/- Actual chain-level bridge for the ordinary quotient strands. Draft only;
-requires the literal prefix and the existing full Solution's FineKoszul helpers. -/
+/- Chain-level comparison of the ordinary quotient strands
+using the fine-degree Koszul construction. -/
 namespace PalomarSublattice.FineKoszul
 open Classical MvPolynomial CommAlg CommAlg.Koszul CommAlg.Polymatroid
 open FourPapers.Sublattice FourPapers.FilteredHomology
@@ -2710,8 +2710,8 @@ so source-specific Fintype aliases cannot enter the independent data body. -/
 def strictSupportFinset (E : Finset (FiniteTuple n)) : Finset (Finset E) :=
   @Finset.filter (Finset E) (fun s => s.Nonempty ∧ IsChain (· < ·) (s : Set E))
     (Classical.decPred _) Finset.univ
-/-- Exact enumeration law; this supporting proposition must be selected for
-comparison when the candidate is assembled. -/
+/-- Exact enumeration of nonempty strict supports,
+selected as a supporting proposition in comparator.json. -/
 theorem strictSupportFinset_mem (E : Finset (FiniteTuple n)) (s : Finset E) :
     s ∈ strictSupportFinset n E ↔ s.Nonempty ∧ IsChain (· < ·) (s : Set E) := by
   classical
@@ -2730,8 +2730,8 @@ def bettiBinomialCoefficient (E : Finset (FiniteTuple n)) (q : ℤ) (p r : ℕ) 
     OrdinaryQuotientKoszul.betti (supportCoefficientIdeal n (k := k) s) q p
 end PalomarSublattice
 
-/- Exact predecessor-colon sums and source endpoint transport. Unelaborated
-source work, separate from every running full28 package. -/
+/- Identification of the predecessor-colon sums
+and transfer of the source formulas. -/
 namespace PalomarSublattice
 open Classical MvPolynomial CommAlg.Polymatroid
 open FourPapers.Sublattice FourPapers.MultichainCounting
@@ -2842,8 +2842,8 @@ def quotientPowerDepth (I : Ideal (MvPolynomial (FiniteVariable.{u} n) k)) (m : 
       (MvPolynomial (FiniteVariable.{u} n) k ⧸ I^m))
 end PalomarSublattice
 
-/- Actual complete Corollary5.2 and general-J transfer proof drafts. These
-use paper_results.numerical_transfer and its original proved statements. -/
+/- Corollary 5.2 and transfer to a general ideal
+using paper_results.numerical_transfer. -/
 namespace PalomarSublattice
 open Classical MvPolynomial CommAlg.Polymatroid
 open FourPapers.Sublattice

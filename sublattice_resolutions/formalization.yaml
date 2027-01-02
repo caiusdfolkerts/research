@@ -15,12 +15,12 @@ project:
     gives the symbolic and initial identities, Betti preservation in all powers
     in every respected additive grading refining ordinary degree, and generation
     of its actual Rees Koszul homology in auxiliary degree one. The complete
-    Corollaries5.1 and5.2 use actual quotient Koszul homology by sums of
+    Corollaries 5.1 and 5.2 use actual quotient Koszul homology by sums of
     predecessor-colon ideals, give the rational polynomial and every
     nonnegative integer forward difference, and preserve the actual categorical
     projective-dimension and Ext-depth monotonicities, including empty-family
     and zero-row cases and the exact general homogeneous deformation transfer.
-    The characteristic excess satisfies the exact nonnegative grouped expansion
+    In Corollary 10.4 the characteristic excess satisfies the exact nonnegative grouped expansion
     and every forward difference inequality. Field independence for one positive
     power is equivalent to field independence for every positive power.
   authors: [Caius Folkerts]
@@ -34,7 +34,7 @@ sources:
     authors: [Caius Folkerts]
     type: paper
     relationship: formalizes
-    location: paper.pdf, Theorems1.1,1.2,4.1,4.3, Proposition2.2 and complete Corollaries5.1,5.2,10.4
+    location: paper.pdf, Theorems 1.1, 1.2, 4.1 and 4.3, Proposition 2.2 and Corollaries 5.1, 5.2 and 10.4
 related_formalizations:
   - title: caiusdfolkerts/research sublattice_resolutions
     id: https://github.com/caiusdfolkerts/research/tree/e0696fddcd3d10b5d6461e62e9b2f02c4195be37/sublattice_resolutions
@@ -49,67 +49,11 @@ automation:
 review:
   status: unchecked
   notes: >-
-    Preparation history recorded on 2026-11-19. Subsequent exact-snapshot
-    workflow reports supersede historical build-status notes below; they do
-    not change the stated mathematical coverage or remaining paper groups.
-    The complete904-line independent Challenge passed canonical elaboration in
-    run44472886294, preserving all prior28 statements and adding four
-    substantive Corollary5.1/5.2 targets plus a finite-enumeration support law.
-    Actual canonical API proof runs44383675339,44460937968,44467525676 and
-    44479164930 passed with exact input, entire manifest and bounded-log hashes
-    verified. The last run proves the exact generic noncommutative ideal
-    transport and typed submodule-value inverse laws now inlined byte-for-byte.
-    Their concrete DGA application supplies the existing ring dictionaries
-    explicitly and proves actual boundary membership transport from the
-    differential equality; no new hypothesis or instance suppression remains.
-    Full run44474950676 had four errors, all recovered without omission; this
-    repair addresses its ideal-map class inference and inverse coercion.
-    All prior28 target headers, original source modules, guards, canonical
-    pins and heartbeat limits remain. The33 comparison selection includes
-    twelve substantive assertions and twenty-one supports. The assembled
-    actual Solution and the new quotient-homology, coefficient-sum and full
-    numerical-transfer bridges remain unelaborated as a complete project.
-    No full Solution, Comparator, kernel replay, intake or paper-completion
-    claim is made until the new full run succeeds.
-    Full33 run44481846361 at2a5cd0a1 subsequently compiled the retained
-    original proof modules but reported eleven errors in the new quotient
-    grading/coefficient and numerical-transfer wrappers. This proof-only
-    repair keeps all33 theorem headers, Challenge, Comparator selection,
-    original sources, canonical pins and heartbeat limits unchanged. It
-    fixes the exact quotient-degree projection, canonical kernel module
-    structures, inverse-support enumeration, and ideal argument transport
-    into actual categorical dimension/Ext-depth. The identical fully
-    instantiated degree-lex order proof passed canonical run44489153488
-    alongside the separate full Corollary5.3 interface and literal
-    multiplication proof control. No current full verification is claimed.
-    Full33 run44490040422 at08efef4d subsequently reduced the eleven
-    wrapper errors to four, with no omitted compiler errors: the standalone
-    ordinary-boundary range header timed out, its dependent name was absent,
-    and two post-rewrite support conditionals remained. This 2026-11-19
-    proof repair moves the same boundary transport into the quotient
-    equivalence's already fixed expected type, uses explicit typed value laws
-    and inverse-value projections, and simplifies each actual support branch
-    after the source rewrites. All33 headers, Challenge, configuration,
-    original sources, canonical pins and heartbeat limits are unchanged.
-    Full33 run44498091720 atf7ea6174 subsequently reduced the four
-    wrapper errors to three, with no omitted compiler errors. The original
-    source proof modules compiled. This 2026-11-19 proof-only repair uses a
-    fully typed source kernel element with the original differential and
-    exact square-zero proof, and explicit equivalence value and inverse
-    laws for the same strict-support coefficients. All33 statements,
-    mathematical data, original sources, pins and heartbeat limits remain
-    unchanged. Actual current full verification remains pending.
-    Full33 run44504013959 at468937f1 subsequently had exactly one
-    wrapper compiler error with no omissions: the kernel-membership goal
-    needed the explicit canonical membership-to-zero equation law. The
-    support-sum errors were cleared and the original sources compiled.
-    This 2026-11-19 proof-only repair adds LinearMap.mem_ker to that same
-    simplification. The exact generic kernel-element construction and
-    value law passed canonical run44508482889 with input, whole manifest,
-    raw bounded-log hashes and printed standard axiom lists verified.
-    All33 statements, mathematical data, original sources, canonical pins
-    and heartbeat limits are unchanged. Subsequent exact-snapshot full
-    reports determine current verification; no pass is inferred here.
+    The Palomar mechanical check passed on 28 December 2026 for commit
+    82eadf8343211c50211e8456b1ec0b01f7dfab7e with 36 selected declarations
+    (https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/52360874089).
+    This check concerns the Lean comparison. The unchecked status records
+    the absence of a claimed independent mathematical review.
 fidelity:
   divergences: >-
     Actual polynomial Koszul homology is used as the independent interface for
@@ -120,7 +64,5 @@ fidelity:
     remain quantified. The graph uses the given closed labeling without a
     connectivity assumption. The Rees conclusion uses the actual homology algebra.
 limitations:
-  - The exact selection includes the independently stated Theorem 4.1. The exact-commit full preflight report establishes its current verification status.
-  - As of 2026-11-19 preparation, the exact904-line Challenge had passed and the complete33-target Solution, raw Comparator and kernel replay had not completed verification; later exact-snapshot reports are separate evidence.
-  - This candidate selects Theorems1.1,1.2,4.1,4.3, Proposition2.2 and complete Corollaries5.1,5.2,10.4. Further paper groups remain outside this selection; whole-paper completion is not claimed.
-  - Optional filesystem report writes catch IO failures individually; all mathematical audit assertions and source guards are retained.
+  - The 36 declarations cover Theorems 1.1, 1.2, 4.1 and 4.3, Proposition 2.2 and Corollaries 5.1, 5.2 and 10.4, including 21 supporting propositions. Other results in the original project are outside this comparison.
+  - Optional filesystem report writes catch IO failures individually. All mathematical audit assertions and source guards are retained.

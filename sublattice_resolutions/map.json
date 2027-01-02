@@ -2,21 +2,21 @@
   "baseline_project": "sublattice_resolutions",
   "baseline_commit": "e0696fddcd3d10b5d6461e62e9b2f02c4195be37",
   "paper_pdf_sha256": "dc8fd0239670c107968b689c21c60f9447529fefd5fafefb2800dc5c6f927d33",
-  "status": "2026-11-19 exact sole kernel-membership proof repair and API control passed; complete33 full verification pending",
-  "scope": "Theorems1.1,1.2 (both conjuncts),4.3 (all four clauses), Proposition2.2 and complete Corollaries5.1,5.2: twelve substantive endpoints and twenty-one genuine supporting propositions. All33 statements are selected; full verification is pending. Thirteen further paper groups remain outside this selection; whole-paper completion is not claimed.",
+  "status": "The linked December verification covers all 36 declarations in the unchanged Comparator selection.",
+  "scope": "Theorems 1.1, 1.2, 4.1 and 4.3, Proposition 2.2 and Corollaries 5.1, 5.2 and 10.4. The comparison covers only the listed declarations.",
   "selected_results": [
     {
       "declaration": "PalomarSublattice.proposition22",
       "source_declaration": "FourPapers.Sublattice.proposition22",
       "source_path": "source/paper_results/finite_rees_presentation.lean:254",
-      "paper_reference": "Proposition2.2",
+      "paper_reference": "Proposition 2.2",
       "hypotheses": "Every finite row system and finite lattice-closed set, exactly the existing literal finite presentation hypotheses; genuine polynomial kernel, leading terms and monic basis."
     },
     {
       "declaration": "PalomarSublattice.closed_graph_betti_preservation",
       "source_declaration": "FourPapers.Sublattice.theorem11_integer_bettiEquality",
       "source_path": "source/graph_results/closed_graph_integer_betti.lean:56",
-      "paper_reference": "Theorem1.1",
+      "paper_reference": "Theorem 1.1",
       "hypotheses": "Every field; original fixed closed graph labels; every positive power, homological degree and integer ordinary degree; no connectivity premise.",
       "bridge": "Koszul.betti_eq_derivedTor: actual signed polynomial chain grading and actual cycles/boundaries are identified with source homogeneous categorical homology and genuine ordinary derived Tor."
     },
@@ -24,7 +24,7 @@
       "declaration": "PalomarSublattice.all_powers_signed_fine_betti",
       "source_declaration": "FourPapers.Sublattice.allPowersIntegerBettiFormula",
       "source_path": "source/graph_foundation/part008.lean:1170",
-      "paper_reference": "Theorem1.2 Equation1.1",
+      "paper_reference": "Theorem 1.2 Equation 1.1",
       "hypotheses": "Every field, finite lattice-closed row set, positive power, homological degree, and signed fine multidegree; literal monomial powers and actual quotients by sums of predecessor colons.",
       "bridge": "Actual equal-ideal quotient AlgEquiv preserves polynomial action and exterior-coordinate differential. Explicit homogeneous-piece/cycle equivalences and boundary-map equality identify both coefficient models with genuine gradedTor. Signed-negative pieces vanish from the polynomial grading. The literal ideal-power and colon equalities match the original multichain formula."
     },
@@ -32,7 +32,7 @@
       "declaration": "PalomarSublattice.Rees.generated_in_degree_one",
       "source_declaration": "FourPapers.Sublattice.reesKoszulHomology_generated_in_degree_one",
       "source_path": "source/shared_results/part010.lean:1979",
-      "paper_reference": "Theorem1.2 moreover clause",
+      "paper_reference": "Theorem 1.2 moreover clause",
       "hypotheses": "Every coefficient field and finite lattice-closed row set; actual Rees presentation-map image, actual tensor exterior algebra, variable-contraction differential, cycles subalgebra and two-sided boundary quotient.",
       "bridge": "Explicit cycles algebra equivalence plus actual boundary quotient transport; auxiliary exponent-one monomial tensor wedge spans identify the precise source actualFirstReesClasses."
     },
@@ -40,7 +40,7 @@
       "declaration": "PalomarSublattice.sublattice_initial_ideal_identities",
       "source_declaration": "FourPapers.Sublattice.finite_theorem43_ideal_identities",
       "source_path": "source/shared_results/part012.lean:400",
-      "paper_reference": "Theorem4.3 first paragraph: all four symbolic/ordinary/initial identities",
+      "paper_reference": "Theorem 4.3 first paragraph: all four symbolic/ordinary/initial identities",
       "hypotheses": "Every field, finite row system, lattice-closed finite row set E, every original monomial order and arbitrary ideal J with the displayed sublattice initial ideal, every natural power. No homogeneity or first-power Betti premise is added for these stronger retained-source equalities.",
       "conclusion": "Actual minimal-prime-localization symbolic powers and radical symbolic powers equal ordinary powers; the initial ideals of symbolic and ordinary powers equal the corresponding power of the sublattice monomial ideal.",
       "bridge": "Literal leading-term span and genuine map/comap localizations at every minimal prime preserve source definitions exactly."
@@ -49,7 +49,7 @@
       "declaration": "PalomarSublattice.sublattice_first_power_propagation",
       "source_declaration": "FourPapers.Sublattice.theorem43_integer_betti",
       "source_path": "source/paper_results/transfer_formulas.lean:226",
-      "paper_reference": "Theorem4.3 ordinary integer Betti propagation",
+      "paper_reference": "Theorem 4.3 ordinary integer Betti propagation",
       "hypotheses": "Same field/row/order/initial-ideal data; J homogeneous in ordinary degree; equality of actual ordinary Koszul Betti numbers in the first power for every homological degree and every integer internal degree.",
       "conclusion": "The ordinary integer Betti dimensions agree in every natural power and every homological/integer degree. Symbolic-power equality follows from the selected ideal identities.",
       "bridge": "Explicit ordinary homogeneous polynomial Koszul cycles/boundaries are isomorphic to the genuine retained derived-Tor components; the source first-power equivalence converts exactly the stated premise."
@@ -58,7 +58,7 @@
       "declaration": "PalomarSublattice.sublattice_deformation_rees_generation",
       "source_declaration": "FourPapers.Sublattice.theorem43_rees_homology_generation",
       "source_path": "source/shared_results/part021_sublattice_first_power_criterion.lean:149",
-      "paper_reference": "Theorem4.3 actual general-ideal Rees homology generation",
+      "paper_reference": "Theorem 4.3 actual general-ideal Rees homology generation",
       "hypotheses": "Same homogeneous deformation and exact first-power ordinary Betti equality; no monomial-presentation, finite generation certificate or assumed homology-generation property for J.",
       "conclusion": "The actual ordinary Koszul homology algebra of the canonical Rees algebra R(J) is generated by all classes admitting genuine auxiliary-degree-one cycles.",
       "bridge": "Canonical Mathlib reesAlgebra J inside S[t]; actual tensor exterior differential, actual cycle subalgebra and two-sided boundary quotient. Genuine source coefficientReesPolynomialEquiv identifies unchanged coefficients; auxiliaryPiece_eq_range proves the selected piece is precisely the literal degree-one inclusion range. Explicit differential/cycle/boundary quotient equivalences transport every class."
@@ -67,32 +67,32 @@
       "declaration": "PalomarSublattice.sublattice_first_power_finer_propagation",
       "source_declaration": "FourPapers.Sublattice.theorem43_finer_betti_of_refines",
       "source_path": "source/shared_results/part023.lean:895",
-      "paper_reference": "Theorem4.3 final sentence: every refining respected additive grading",
+      "paper_reference": "Theorem 4.3 final sentence: every refining respected additive grading",
       "hypotheses": "Same ordinary homogeneous deformation and ordinary first-power Betti equality; arbitrary AddCommMonoid \u0393, variable weights \u03c9 respected by J, and equal actual monomial weights imply equal ordinary monomial degrees. No group/cancellation hypothesis, no refinement homomorphism on unused \u0393 labels, and no first-power finer Betti equality.",
       "conclusion": "Actual \u0393-homogeneous Koszul Betti dimensions agree in every power and homological position and every \u0393 label.",
       "bridge": "Kernels of every wrong-weight coefficient map define the genuine combined polynomial/exterior component without subtraction. Exact polynomial-piece equality, actual cycle/boundary quotient equivalence and genuine derived-Tor inclusion identify the left side. The retained initialFinerHomologyEquivCanonical identifies the true monomial-ideal component on every chain and weighted label."
     },
     {
       "declaration": "PalomarSublattice.corollary51_integer",
-      "paper_reference": "Corollary5.1",
+      "paper_reference": "Corollary 5.1",
       "source_paths": [
         "source/shared_results/part023.lean:1715"
       ],
       "hypotheses": "Actual quotient-Betti strict-support multichain expansion in every integer normalized degree.",
-      "bridge": "Actual ordinary quotient homogeneous Koszul pieces and differential/cycle/boundary equivalences; source sum-of-predecessor-colons equality; retained numerical-transfer theorems. Source proof draft remains uncompiled."
+      "bridge": "Actual ordinary quotient homogeneous Koszul pieces and differential/cycle/boundary equivalences; source sum-of-predecessor-colons equality; retained numerical-transfer theorems."
     },
     {
       "declaration": "PalomarSublattice.corollary52_integer_grouped_expansion",
-      "paper_reference": "Corollary5.2 grouped formula",
+      "paper_reference": "Corollary 5.2 grouped formula",
       "source_paths": [
         "source/paper_results/transfer_formulas.lean:409"
       ],
       "hypotheses": "Actual nonnegative quotient-Betti coefficients, grouped by support cardinality.",
-      "bridge": "Actual ordinary quotient homogeneous Koszul pieces and differential/cycle/boundary equivalences; source sum-of-predecessor-colons equality; retained numerical-transfer theorems. Source proof draft remains uncompiled."
+      "bridge": "Actual ordinary quotient homogeneous Koszul pieces and differential/cycle/boundary equivalences; source sum-of-predecessor-colons equality; retained numerical-transfer theorems."
     },
     {
       "declaration": "PalomarSublattice.corollary52_full",
-      "paper_reference": "Complete Corollary5.2",
+      "paper_reference": "Complete Corollary 5.2",
       "source_paths": [
         "source/shared_results/part023.lean:1754",
         "source/shared_results/part023.lean:1766",
@@ -100,11 +100,11 @@
         "source/paper_results/numerical_transfer.lean:230"
       ],
       "hypotheses": "Rational polynomial, all integer forward differences, actual categorical projective dimension and Ext depth; includes empty/zero-row cases.",
-      "bridge": "Actual ordinary quotient homogeneous Koszul pieces and differential/cycle/boundary equivalences; source sum-of-predecessor-colons equality; retained numerical-transfer theorems. Source proof draft remains uncompiled."
+      "bridge": "Actual ordinary quotient homogeneous Koszul pieces and differential/cycle/boundary equivalences; source sum-of-predecessor-colons equality; retained numerical-transfer theorems."
     },
     {
       "declaration": "PalomarSublattice.corollaries51_52_transfer",
-      "paper_reference": "Complete Corollaries5.1,5.2 under Theorem4.3 criterion",
+      "paper_reference": "Complete Corollaries 5.1, 5.2 under Theorem 4.3 criterion",
       "source_paths": [
         "source/paper_results/transfer_formulas.lean:284",
         "source/paper_results/transfer_formulas.lean:421",
@@ -112,7 +112,31 @@
         "source/paper_results/numerical_transfer.lean:372"
       ],
       "hypotheses": "All six clauses under only homogeneous initial-ideal and ordinary first-power comparison.",
-      "bridge": "Actual ordinary quotient homogeneous Koszul pieces and differential/cycle/boundary equivalences; source sum-of-predecessor-colons equality; retained numerical-transfer theorems. Source proof draft remains uncompiled."
+      "bridge": "Actual ordinary quotient homogeneous Koszul pieces and differential/cycle/boundary equivalences; source sum-of-predecessor-colons equality; retained numerical-transfer theorems."
+    },
+    {
+      "declaration": "PalomarSublattice.RowCovers.theorem41",
+      "source_declaration": "FourPapers.Sublattice.RowCutNetwork.theorem41",
+      "source_path": "source/paper_results/part009.lean:1014",
+      "paper_reference": "Theorem 4.1",
+      "conclusion": "The ordinary power equals both symbolic powers and the intersection of the powers of the minimal-cover coordinate primes."
+    },
+    {
+      "declaration": "PalomarSublattice.corollary104_characteristic_excess",
+      "paper_reference": "Corollary 10.4",
+      "source_paths": [
+        "source/paper_results/characteristic_consequences.lean:342",
+        "source/paper_results/characteristic_consequences.lean:385",
+        "source/paper_results/characteristic_consequences.lean:520"
+      ],
+      "bridge": "Solution uses the characteristic-zero inequality for quotient Betti numbers, subtracts the two grouped expansions from Corollary 5.2, and transports the forward-difference inequality. The corresponding source expansion is at line 520."
+    },
+    {
+      "declaration": "PalomarSublattice.corollary104_field_independence",
+      "source_declaration": "FourPapers.Sublattice.corollary104_integer_global_exists_iff_all_powers",
+      "source_path": "source/paper_results/characteristic_consequences.lean:584",
+      "paper_reference": "Corollary 10.4",
+      "conclusion": "Field independence of the ordinary integer Betti table for some positive power is equivalent to field independence for all positive powers."
     }
   ],
   "supporting_propositions": [
@@ -248,200 +272,221 @@
           "declaration_suffix": "theorem91"
         }
       ]
-    },
-    {
-      "declaration_suffix": "corollary104_integer_grouped_expansion",
-      "matches": [
-        {
-          "source": "source/paper_results/characteristic_consequences.lean",
-          "line": 520,
-          "declaration_suffix": "corollary104_integer_grouped_expansion"
-        }
-      ]
-    },
-    {
-      "declaration_suffix": "corollary104_integer_global_exists_iff_all_powers",
-      "matches": [
-        {
-          "source": "source/paper_results/characteristic_consequences.lean",
-          "line": 584,
-          "declaration_suffix": "corollary104_integer_global_exists_iff_all_powers"
-        }
-      ]
     }
   ],
-  "source_preservation": "Complete current231-module project and original licenses/README retained; only generated Challenge/Solution/config/metadata and entry README changed. Source optional IO policy retains all mathematical assertions.",
+  "source_preservation": "The original source modules, README and licences are retained.",
   "verification": {
-    "state": "full33_candidate_unverified",
-    "prior_full_failed_commit": "8c6f507d3010d9a73789cbf67ed741b065ebf532",
-    "prior_full_failed_run": 44474950676,
-    "canonical904_interface": "pass run44472886294",
-    "actual_API166": "pass run44479164930",
-    "new_concrete_Source_Solution_and_Comparator_and_kernels": "unverified"
+    "commit": "82eadf8343211c50211e8456b1ec0b01f7dfab7e",
+    "passed_at": "2026-12-28T19:06:10Z",
+    "workflow": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/52360874089",
+    "stage": "mechanical verification"
   },
-  "blockers": [
-    "Complete33-target actual Source/Solution elaboration, including new actual quotient-homology and numerical-transfer bridges",
-    "Raw statement/data comparison and kernel replay",
-    "Thirteen individually listed unselected substantive paper groups, including Tor injections, integral/mixed powers, natural graph gradings, cellular resolutions and characteristic dependence"
-  ],
-  "additional_source_work": "Full general-J Rees and unrestricted finer-grading transfer interfaces and actual source bridges are now selected in full28; transfer-semantic-frontier.json retains unelaborated-proof history. No numerical surrogate or unproved semantic equivalence is a hypothesis.",
-  "canonical_Challenge_evidence": {
-    "status": "validated canonical Challenge-only PASS; no Solution/Comparator claim",
-    "workflow_run": "44380113477",
-    "source_commit": "863d32aa1b69fe85005718f9e97ffe5e1caa4bf9",
-    "challenge_sha256": "51c9d4bc6088dc31035633240de91b320e65175fe9148285f28691c0da0276e6",
-    "all_input_hashes_verified": true,
-    "all_frozen_project_hashes_verified": 244,
-    "receipt_sha256": "a3640b09382e774f878da43ac3701fe41513b5e6a1cd2665e0223b4151530375",
-    "bounded_log_sha256": "6bd818bd32336fa982cadfc592ff0a2f5b49210fd343daf8ef1a11f536490346",
-    "canonical_pins_exact": true,
-    "challenge_exit_code": 0,
-    "meaning": "Intentional Challenge theorem placeholders are accepted. No Solution build, Comparator, external kernel or registry/intake authorization is claimed."
-  },
-  "previous_canonical_Challenge_evidence": {
-    "workflow_run": "44368529809",
-    "source_commit": "f259104c",
-    "receipt_path": "reports/challenge_only_diagnostic/run-44368529809/sublattice_resolutions_complete_main/receipt.json",
-    "receipt_sha256": "a8317f76caeec5725a74759e31416c6237493f8354b0a29b15f745f991361ea5",
-    "Challenge_sha256": "3c20285b17aff05faec8ace636882e8f80653139f5b2da8cf8731286b8a3e584",
-    "Challenge_exit_code": 0,
-    "olean_sha256": "eb318c1577398c09d33e108f277bc306e98b7329d9560b1b7110ed33b7e5ea6f",
-    "bounded_log_sha256": "ef1290c95a9f75f383bf97c9c50f6744b9db4a62eafdfc5f574be8a681bf78e6",
-    "input_and_log_hashes_checked": true,
-    "meaning": "Challenge elaboration only; no Solution/Comparator/NanoDa result."
-  },
-  "canonical_API_evidence": {
-    "status": "validated exact canonical API158 actualproof PASS; no entire Solution/Comparator claim",
-    "source_commit": "69967ddf46de29c321696b82088b0ae6a79c7009",
-    "workflow_run": "44383675339",
-    "all_input_hashes_verified": true,
-    "challenge_sha256": "ed66016b942a1cc1ada426c98c8bf0edd6f4009e1f35a9804691d70d4634ba04",
-    "bounded_log_sha256": "520d8a78ff6d21dc9ba2790e54a7454686bf27d8a8b674dc88614542672903d8",
-    "receipt_sha256": "75697b101ed564d4885e81f87d7379c52bed86fd3c3930024e80921fce25a758",
-    "canonical_pins_verified": true,
-    "challenge_exit_code": 0,
-    "actual_proof_only": true,
-    "warnings_use_sorry": false
-  },
-  "installed_formalization_metadata_sha256": "a2d2671b476e0adb305d0946623ddf7cfdb2e70f3732021bb352e2c40805d588",
-  "canonical_API_second_evidence": {
-    "status": "validated actual canonical API138 proof PASS; no full Solution/Comparator claim",
-    "workflow_run": "44467525676",
-    "source_commit": "71add66f98b5bddf96b3d8bec363d57e2c583880",
-    "challenge_sha256": "45e5240beffc6f3a3061789a27498f1c9ebb517d51e9b5101a1318a8609892db",
-    "all4inputhashes_entirecanonicalmanifest_and_log_verified": true,
-    "receipt_sha256": "92749a955ef2acca447b939be072ae5aa4d6f2a6d4669bd08edf4282e9126109",
-    "bounded_log_sha256": "6ebd97ba3d9144e2ed68d6792f4955e372012f02da7d1171a35a66926cd9088e",
-    "artifact_sha256": "0f1f678df6ae54956f71e310fcd6a654231ba4958dafe71d09131217f8e7a67a",
-    "actual_proof_bodies_no_holes_or_uses_sorry_warnings": true,
-    "meaning": "Actual signed ideal/ModuleCat action and protected equivalence zero/sum APIs proved in addition to all prior106-line controls; full source instance inventory and full28 Solution require full preflight."
-  },
-  "latest_measured_full_repair": {
-    "preparation_date": "2026-11-19",
-    "single_proof_token_added": "LinearMap.mem_ker",
-    "all33_header_bytes_unchanged": true,
-    "no_heartbeat_increase": true,
-    "source_Solution_sha256": "bf481c944f9e6a197cf2ffd13845ac10611a3c65eda3f80e7fe229c551fa2a25",
-    "canonical_exact_generic_proof_control": "reports/sublattice_resolutions/ordinary-kernel-membership-control/run-44508482889/collection-verification.json",
-    "canonical_exact_generic_proof_control_run": 44508482889
-  },
-  "selection_count": 33,
-  "substantive_count": 12,
+  "installed_formalization_metadata_sha256": "2f89bfc5e2aeb6fd543ebdb4fc32c5f640f5516f773604daaa51ecd0419acc40",
+  "selection_count": 36,
+  "substantive_count": 15,
   "support_count": 21,
-  "canonical904_evidence": {
-    "status": "validated904-line completeCor51/52 independent canonical interface PASS; no new proof claim",
-    "source_commit": "9af05fa9ebf1bf26d299a2f7ff8066ecabcbc3b0",
-    "workflow_run": "44472886294",
-    "challenge_sha256": "2eee4215f34292211488546cffdfb1a3b696178b39f9af9652903fd2a325ae73",
-    "all4inputs_completecanonicalmanifest_and_log_verified": true,
-    "all_existing28_statement_prefix_preserved": true,
-    "receipt_sha256": "def1f8265eefb2e49fa85f15cccf194deab7ff4ef0e889a986af4c33a6cacd13",
-    "log_sha256": "428919e93d774048ac1c58633b2ad6d6c143253d7d6a126c8b607f9efbb701df",
-    "artifact_sha256": "8bddb426312a5e91f69e2bfe21a12364e3ced3f6b8d5b96333da6638174cc83b",
-    "actual_bridge_Source_Solution_Comparator_kernel_unverified": true
-  },
-  "canonical_API166_evidence": {
-    "status": "validated exact canonical API166 actual-proof PASS; no full Source claim",
-    "run": 44479164930,
-    "commit": "da9e57f3400f1a9f18c983d9771b414bbf8aef53",
-    "Challenge_sha256": "cd0e22a8d05abe3a7316610a39fe6f0fdd7245768f8c25d3a5d52ba88024ac74",
-    "exact_payload_sha256": "d9002eaec88e3c993269adcb71f3643f4fc7cb87f45d0e639f965ce7c3940efe",
-    "all4input_hashes_entirecanonicalmanifest_and_log_checked": true,
-    "all166lines_have_actual_proofs_no_placeholders": true,
-    "receipt_sha256": "d4b9f2813afd6793db9014590a289c509cba622d3428f40102cbf3c34043fa7a",
-    "log_sha256": "cd324e88969a48231b16834a3fc631f6a7d4b5b4a7a7760b7b3f9b7f9d804d38",
-    "artifact_sha256": "833e99e0cf7a15116dfa6b7a83e2a5ec2a231e192ee8537117356baefb8d4fdd",
-    "meaning": "Canonical reusable noncommutative ideal membership transport and typed submodule-equivalence value inverse proved, with all138 prior controls retained. Concrete DGA application and full33 source remain separate."
-  },
-  "new_selected_corollaries": [
-    {
-      "name": "PalomarSublattice.corollary51_integer",
-      "paper": "Corollary5.1",
-      "source": "source/shared_results/part023.lean:1715",
-      "meaning": "Actual quotient-Betti strict-support multichain expansion in every integer normalized degree."
-    },
-    {
-      "name": "PalomarSublattice.corollary52_integer_grouped_expansion",
-      "paper": "Corollary5.2 grouped formula",
-      "source": "source/paper_results/transfer_formulas.lean:409",
-      "meaning": "Actual nonnegative quotient-Betti coefficients, grouped by support cardinality."
-    },
-    {
-      "name": "PalomarSublattice.corollary52_full",
-      "paper": "Complete Corollary5.2",
-      "sources": [
-        "source/shared_results/part023.lean:1754",
-        "source/shared_results/part023.lean:1766",
-        "source/paper_results/numerical_transfer.lean:218",
-        "source/paper_results/numerical_transfer.lean:230"
-      ],
-      "meaning": "Rational polynomial, all integer forward differences, actual categorical projective dimension and Ext depth; includes empty/zero-row cases."
-    },
-    {
-      "name": "PalomarSublattice.corollaries51_52_transfer",
-      "paper": "Complete Corollaries5.1,5.2 under Theorem4.3 criterion",
-      "sources": [
-        "source/paper_results/transfer_formulas.lean:284",
-        "source/paper_results/transfer_formulas.lean:421",
-        "source/paper_results/numerical_transfer.lean:356",
-        "source/paper_results/numerical_transfer.lean:372"
-      ],
-      "meaning": "All six clauses under only homogeneous initial-ideal and ordinary first-power comparison."
-    }
-  ],
-  "new_support": "PalomarSublattice.strictSupportFinset_mem",
   "no_full_coverage_claim": true,
-  "full33_proofs_unverified": true,
   "project_path": "sublattice_resolutions",
-  "internal_preparation_project": "reports/sublattice_resolutions/full33-cor51-52-working/project",
-  "previous_core_tree_sha256": "23ae0a019d4ff52ab07e3f4571db132cfee3b2290ee0259977c3db5a66924350",
-  "new_selected_pending_groups": [
-    {
-      "declaration_suffix": "corollary51_integer",
-      "matches": [
-        {
-          "source": "source/shared_results/part023.lean",
-          "line": 1715,
-          "declaration_suffix": "corollary51_integer"
-        }
-      ]
+  "preparation_history_2026_11_19": {
+    "blockers": [
+      "Complete33-target actual Source/Solution elaboration, including new actual quotient-homology and numerical-transfer bridges",
+      "Raw statement/data comparison and kernel replay",
+      "Thirteen individually listed unselected substantive paper groups, including Tor injections, integral/mixed powers, natural graph gradings, cellular resolutions and characteristic dependence"
+    ],
+    "additional_source_work": "Full general-J Rees and unrestricted finer-grading transfer interfaces and actual source bridges are now selected in full28; transfer-semantic-frontier.json retains unelaborated-proof history. No numerical surrogate or unproved semantic equivalence is a hypothesis.",
+    "canonical_Challenge_evidence": {
+      "status": "validated canonical Challenge-only PASS; no Solution/Comparator claim",
+      "workflow_run": "44380113477",
+      "source_commit": "863d32aa1b69fe85005718f9e97ffe5e1caa4bf9",
+      "challenge_sha256": "51c9d4bc6088dc31035633240de91b320e65175fe9148285f28691c0da0276e6",
+      "all_input_hashes_verified": true,
+      "all_frozen_project_hashes_verified": 244,
+      "receipt_sha256": "a3640b09382e774f878da43ac3701fe41513b5e6a1cd2665e0223b4151530375",
+      "bounded_log_sha256": "6bd818bd32336fa982cadfc592ff0a2f5b49210fd343daf8ef1a11f536490346",
+      "canonical_pins_exact": true,
+      "challenge_exit_code": 0,
+      "meaning": "Intentional Challenge theorem placeholders are accepted. No Solution build, Comparator, external kernel or registry/intake authorization is claimed."
     },
-    {
-      "declaration_suffix": "corollary52_integer_grouped_expansion",
-      "matches": [
-        {
-          "source": "source/paper_results/transfer_formulas.lean",
-          "line": 409,
-          "declaration_suffix": "corollary52_integer_grouped_expansion"
-        }
-      ]
+    "previous_canonical_Challenge_evidence": {
+      "workflow_run": "44368529809",
+      "source_commit": "f259104c",
+      "receipt_path": "reports/challenge_only_diagnostic/run-44368529809/sublattice_resolutions_complete_main/receipt.json",
+      "receipt_sha256": "a8317f76caeec5725a74759e31416c6237493f8354b0a29b15f745f991361ea5",
+      "Challenge_sha256": "3c20285b17aff05faec8ace636882e8f80653139f5b2da8cf8731286b8a3e584",
+      "Challenge_exit_code": 0,
+      "olean_sha256": "eb318c1577398c09d33e108f277bc306e98b7329d9560b1b7110ed33b7e5ea6f",
+      "bounded_log_sha256": "ef1290c95a9f75f383bf97c9c50f6744b9db4a62eafdfc5f574be8a681bf78e6",
+      "input_and_log_hashes_checked": true,
+      "meaning": "Challenge elaboration only; no Solution/Comparator/NanoDa result."
+    },
+    "canonical_API_evidence": {
+      "status": "validated exact canonical API158 actualproof PASS; no entire Solution/Comparator claim",
+      "source_commit": "69967ddf46de29c321696b82088b0ae6a79c7009",
+      "workflow_run": "44383675339",
+      "all_input_hashes_verified": true,
+      "challenge_sha256": "ed66016b942a1cc1ada426c98c8bf0edd6f4009e1f35a9804691d70d4634ba04",
+      "bounded_log_sha256": "520d8a78ff6d21dc9ba2790e54a7454686bf27d8a8b674dc88614542672903d8",
+      "receipt_sha256": "75697b101ed564d4885e81f87d7379c52bed86fd3c3930024e80921fce25a758",
+      "canonical_pins_verified": true,
+      "challenge_exit_code": 0,
+      "actual_proof_only": true,
+      "warnings_use_sorry": false
+    },
+    "canonical_API_second_evidence": {
+      "status": "validated actual canonical API138 proof PASS; no full Solution/Comparator claim",
+      "workflow_run": "44467525676",
+      "source_commit": "71add66f98b5bddf96b3d8bec363d57e2c583880",
+      "challenge_sha256": "45e5240beffc6f3a3061789a27498f1c9ebb517d51e9b5101a1318a8609892db",
+      "all4inputhashes_entirecanonicalmanifest_and_log_verified": true,
+      "receipt_sha256": "92749a955ef2acca447b939be072ae5aa4d6f2a6d4669bd08edf4282e9126109",
+      "bounded_log_sha256": "6ebd97ba3d9144e2ed68d6792f4955e372012f02da7d1171a35a66926cd9088e",
+      "artifact_sha256": "0f1f678df6ae54956f71e310fcd6a654231ba4958dafe71d09131217f8e7a67a",
+      "actual_proof_bodies_no_holes_or_uses_sorry_warnings": true,
+      "meaning": "Actual signed ideal/ModuleCat action and protected equivalence zero/sum APIs proved in addition to all prior106-line controls; full source instance inventory and full28 Solution require full preflight."
+    },
+    "latest_measured_full_repair": {
+      "preparation_date": "2026-11-19",
+      "single_proof_token_added": "LinearMap.mem_ker",
+      "all33_header_bytes_unchanged": true,
+      "no_heartbeat_increase": true,
+      "source_Solution_sha256": "bf481c944f9e6a197cf2ffd13845ac10611a3c65eda3f80e7fe229c551fa2a25",
+      "canonical_exact_generic_proof_control": "reports/sublattice_resolutions/ordinary-kernel-membership-control/run-44508482889/collection-verification.json",
+      "canonical_exact_generic_proof_control_run": 44508482889
+    },
+    "canonical904_evidence": {
+      "status": "validated904-line completeCor51/52 independent canonical interface PASS; no new proof claim",
+      "source_commit": "9af05fa9ebf1bf26d299a2f7ff8066ecabcbc3b0",
+      "workflow_run": "44472886294",
+      "challenge_sha256": "2eee4215f34292211488546cffdfb1a3b696178b39f9af9652903fd2a325ae73",
+      "all4inputs_completecanonicalmanifest_and_log_verified": true,
+      "all_existing28_statement_prefix_preserved": true,
+      "receipt_sha256": "def1f8265eefb2e49fa85f15cccf194deab7ff4ef0e889a986af4c33a6cacd13",
+      "log_sha256": "428919e93d774048ac1c58633b2ad6d6c143253d7d6a126c8b607f9efbb701df",
+      "artifact_sha256": "8bddb426312a5e91f69e2bfe21a12364e3ced3f6b8d5b96333da6638174cc83b",
+      "actual_bridge_Source_Solution_Comparator_kernel_unverified": true
+    },
+    "canonical_API166_evidence": {
+      "status": "validated exact canonical API166 actual-proof PASS; no full Source claim",
+      "run": 44479164930,
+      "commit": "da9e57f3400f1a9f18c983d9771b414bbf8aef53",
+      "Challenge_sha256": "cd0e22a8d05abe3a7316610a39fe6f0fdd7245768f8c25d3a5d52ba88024ac74",
+      "exact_payload_sha256": "d9002eaec88e3c993269adcb71f3643f4fc7cb87f45d0e639f965ce7c3940efe",
+      "all4input_hashes_entirecanonicalmanifest_and_log_checked": true,
+      "all166lines_have_actual_proofs_no_placeholders": true,
+      "receipt_sha256": "d4b9f2813afd6793db9014590a289c509cba622d3428f40102cbf3c34043fa7a",
+      "log_sha256": "cd324e88969a48231b16834a3fc631f6a7d4b5b4a7a7760b7b3f9b7f9d804d38",
+      "artifact_sha256": "833e99e0cf7a15116dfa6b7a83e2a5ec2a231e192ee8537117356baefb8d4fdd",
+      "meaning": "Canonical reusable noncommutative ideal membership transport and typed submodule-equivalence value inverse proved, with all138 prior controls retained. Concrete DGA application and full33 source remain separate."
+    },
+    "new_selected_corollaries": [
+      {
+        "name": "PalomarSublattice.corollary51_integer",
+        "paper": "Corollary5.1",
+        "source": "source/shared_results/part023.lean:1715",
+        "meaning": "Actual quotient-Betti strict-support multichain expansion in every integer normalized degree."
+      },
+      {
+        "name": "PalomarSublattice.corollary52_integer_grouped_expansion",
+        "paper": "Corollary5.2 grouped formula",
+        "source": "source/paper_results/transfer_formulas.lean:409",
+        "meaning": "Actual nonnegative quotient-Betti coefficients, grouped by support cardinality."
+      },
+      {
+        "name": "PalomarSublattice.corollary52_full",
+        "paper": "Complete Corollary5.2",
+        "sources": [
+          "source/shared_results/part023.lean:1754",
+          "source/shared_results/part023.lean:1766",
+          "source/paper_results/numerical_transfer.lean:218",
+          "source/paper_results/numerical_transfer.lean:230"
+        ],
+        "meaning": "Rational polynomial, all integer forward differences, actual categorical projective dimension and Ext depth; includes empty/zero-row cases."
+      },
+      {
+        "name": "PalomarSublattice.corollaries51_52_transfer",
+        "paper": "Complete Corollaries5.1,5.2 under Theorem4.3 criterion",
+        "sources": [
+          "source/paper_results/transfer_formulas.lean:284",
+          "source/paper_results/transfer_formulas.lean:421",
+          "source/paper_results/numerical_transfer.lean:356",
+          "source/paper_results/numerical_transfer.lean:372"
+        ],
+        "meaning": "All six clauses under only homogeneous initial-ideal and ordinary first-power comparison."
+      }
+    ],
+    "new_support": "PalomarSublattice.strictSupportFinset_mem",
+    "full33_proofs_unverified": true,
+    "internal_preparation_project": "reports/sublattice_resolutions/full33-cor51-52-working/project",
+    "previous_core_tree_sha256": "23ae0a019d4ff52ab07e3f4571db132cfee3b2290ee0259977c3db5a66924350",
+    "new_selected_pending_groups": [
+      {
+        "declaration_suffix": "corollary51_integer",
+        "matches": [
+          {
+            "source": "source/shared_results/part023.lean",
+            "line": 1715,
+            "declaration_suffix": "corollary51_integer"
+          }
+        ]
+      },
+      {
+        "declaration_suffix": "corollary52_integer_grouped_expansion",
+        "matches": [
+          {
+            "source": "source/paper_results/transfer_formulas.lean",
+            "line": 409,
+            "declaration_suffix": "corollary52_integer_grouped_expansion"
+          }
+        ]
+      }
+    ],
+    "latest_full_failure": {
+      "commit": "468937f193f28b58aa489a4efd9e742c529f7fb4",
+      "run": 44504013959,
+      "error_count": 1,
+      "omitted_error_count": 0,
+      "report_sha256": "b13c8ebc62bf1f679f9da2cc77cc32b6573b9c808c4694bda992de035b0531b2"
     }
+  },
+  "comparator_order": [
+    "PalomarSublattice.Koszul.eraseIndex_card",
+    "PalomarSublattice.proposition22",
+    "PalomarSublattice.closed_graph_betti_preservation",
+    "PalomarSublattice.Rees.base_mem",
+    "PalomarSublattice.Rees.d_one",
+    "PalomarSublattice.Rees.cycles_mul",
+    "PalomarSublattice.Rees.boundary_zero",
+    "PalomarSublattice.Rees.boundary_add",
+    "PalomarSublattice.Rees.boundary_neg",
+    "PalomarSublattice.Rees.boundary_left",
+    "PalomarSublattice.Rees.boundary_right",
+    "PalomarSublattice.Rees.monomial_mem",
+    "PalomarSublattice.Rees.generated_in_degree_one",
+    "PalomarSublattice.multichain_finite",
+    "PalomarSublattice.all_powers_signed_fine_betti",
+    "PalomarSublattice.sublattice_initial_ideal_identities",
+    "PalomarSublattice.sublattice_first_power_propagation",
+    "PalomarSublattice.GeneralRees.base_mem",
+    "PalomarSublattice.GeneralRees.d_one",
+    "PalomarSublattice.GeneralRees.cycles_mul",
+    "PalomarSublattice.GeneralRees.boundary_zero",
+    "PalomarSublattice.GeneralRees.boundary_add",
+    "PalomarSublattice.GeneralRees.boundary_neg",
+    "PalomarSublattice.GeneralRees.boundary_left",
+    "PalomarSublattice.GeneralRees.boundary_right",
+    "PalomarSublattice.GeneralRees.oneCoefficient_mem",
+    "PalomarSublattice.sublattice_deformation_rees_generation",
+    "PalomarSublattice.sublattice_first_power_finer_propagation",
+    "PalomarSublattice.strictSupportFinset_mem",
+    "PalomarSublattice.corollary51_integer",
+    "PalomarSublattice.corollary52_integer_grouped_expansion",
+    "PalomarSublattice.corollary52_full",
+    "PalomarSublattice.corollaries51_52_transfer",
+    "PalomarSublattice.RowCovers.theorem41",
+    "PalomarSublattice.corollary104_characteristic_excess",
+    "PalomarSublattice.corollary104_field_independence"
   ],
-  "latest_full_failure": {
-    "commit": "468937f193f28b58aa489a4efd9e742c529f7fb4",
-    "run": 44504013959,
-    "error_count": 1,
-    "omitted_error_count": 0,
-    "report_sha256": "b13c8ebc62bf1f679f9da2cc77cc32b6573b9c808c4694bda992de035b0531b2"
-  }
+  "Challenge.lean_sha256": "614841855cd72f4550745067ce1ddd74130c66cba993100e9a9409ebe656e4a5",
+  "Solution.lean_sha256": "aae4ee75b5de8ad89beea597f80db3ba5d16e9cb4aafaf04d1958418ff20f93d",
+  "comparator.json_sha256": "cd0a5d344e572bd18affc3a8e9dd13f138a03ac4ac6cfbbe7d986d90e79330e1"
 }

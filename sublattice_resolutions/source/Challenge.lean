@@ -7,15 +7,15 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
 /-!
-# A literal finite Rees Gröbner presentation for sublattice ideals
-
-Proposition2.2 of Caius Folkerts, *Sublattice resolutions and Betti preservation
-in all powers*. The variables are exactly the row/column variables and one
-variable per lattice element. The target is the actual polynomial ring with
-one homogenizing variable; sorting and predecessor relations give a monic
-Gröbner basis, generate the kernel, and have the displayed initial ideal.
-This is the Rees-presentation group. Betti preservation and integral derived
-homology decompositions remain separate outstanding groups for this paper.
+# Sublattice resolutions and Betti preservation in all powers
+The 36 comparisons include 15 statements of paper results and 21 supporting
+propositions. Theorems 1.1 and 1.2 give closed-graph Betti preservation over
+every field, the signed fine-degree formula and Rees homology generation.
+Proposition 2.2 gives the Rees presentation. Theorem 4.1 identifies powers
+via minimal covers. Theorem 4.3 and Corollaries 5.1 and 5.2 cover transfer
+and numerical formulas. The two Corollary 10.4 statements give the grouped
+characteristic excess and its forward differences, and the criterion for
+field independence in all powers.
 -/
 
 @[expose] public noncomputable section
@@ -363,8 +363,8 @@ theorem generated_in_degree_one (hE : finiteLatticeClosed n E) :
     Algebra.adjoin k (FirstClasses (k := k) hE) = ⊤ := by sorry
 end PalomarSublattice.Rees
 
-/- Independent signed fine polynomial Koszul model draft; unelaborated.
-   All coefficient modules below are actual ideals or actual polynomial quotients. -/
+/- Independent signed fine-degree Koszul model.
+The coefficients are ideals or polynomial quotients. -/
 namespace PalomarSublattice.FineKoszul
 open Classical MvPolynomial
 open scoped BigOperators
@@ -494,8 +494,8 @@ theorem all_powers_signed_fine_betti {k : Type u} [Field k] {E : Finset (FiniteT
           (a - integerExponent (chainShift n w)) p := by sorry
 end PalomarSublattice
 
-/- Additional Theorem4.3 ideal-identity and Betti-propagation interfaces.
-Unelaborated separate source work; full homology-generation clause remains distinct. -/
+/- Theorem 4.3 gives ideal identities and Betti propagation.
+Its Rees homology clause uses the model below. -/
 namespace PalomarSublattice
 open Classical MvPolynomial
 universe u
@@ -539,8 +539,8 @@ theorem sublattice_first_power_propagation (o : MonomialOrder (FiniteVariable.{u
     Koszul.betti (J ^ s) p q = Koszul.betti ((sublatticeIdeal n (k := k) E) ^ s) p q := by sorry
 end PalomarSublattice
 
-/- Independent general-ideal Rees model for the homology clause of Theorem4.3.
-Unelaborated source work; does not alter the frozen complete-main494 candidate. -/
+/- Rees model for a general ideal.
+Theorem 4.3 uses its Koszul homology algebra. -/
 namespace PalomarSublattice.GeneralRees
 open Classical MvPolynomial
 open scoped TensorProduct
@@ -701,8 +701,8 @@ def betti (I : Ideal (MvPolynomial V k)) (q : ℤ) (p : ℕ) : ℕ :=
   Module.finrank k (Homology I q p)
 end PalomarSublattice.OrdinaryQuotientKoszul
 
-/- Literal arbitrary additive grading for the final finer-grading clause of
-Theorem4.3; unelaborated, separate from frozen complete-main494. -/
+/- The finer-grading clause of Theorem 4.3 allows
+an arbitrary additive commutative monoid. -/
 namespace PalomarSublattice.RefinedKoszul
 open Classical MvPolynomial
 universe u v
@@ -790,8 +790,8 @@ so source-specific Fintype aliases cannot enter the independent data body. -/
 def strictSupportFinset (E : Finset (FiniteTuple n)) : Finset (Finset E) :=
   @Finset.filter (Finset E) (fun s => s.Nonempty ∧ IsChain (· < ·) (s : Set E))
     (Classical.decPred _) Finset.univ
-/-- Exact enumeration law; this supporting proposition must be selected for
-comparison when the candidate is assembled. -/
+/-- Exact enumeration of nonempty strict supports,
+selected as a supporting proposition in comparator.json. -/
 theorem strictSupportFinset_mem (E : Finset (FiniteTuple n)) (s : Finset E) :
     s ∈ strictSupportFinset n E ↔ s.Nonempty ∧ IsChain (· < ·) (s : Set E) := by
   classical
@@ -826,8 +826,8 @@ theorem corollary52_integer_grouped_expansion {E : Finset (FiniteTuple n)}
         bettiBinomialCoefficient n (k := k) E q p r * (m-1).choose (r-1) := by sorry
 end PalomarSublattice
 
-/- Remaining literal clauses of Corollaries5.1 and5.2. Unelaborated source
-work only; this does not modify any running or frozen entry. -/
+/- Corollaries 5.1 and 5.2 give numerical formulas
+and their transfer to homogeneous deformations. -/
 namespace PalomarSublattice
 open Classical MvPolynomial CategoryTheory
 open scoped BigOperators

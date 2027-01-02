@@ -1,11 +1,29 @@
-# Sublattice resolutions and all powers
+# Sublattice resolutions and Betti preservation in all powers
 
-The independent Challenge asks for the all-field closed-graph Betti preservation theorem, the full signed fine-degree sublattice formula, actual Rees homology generation and its finite Groebner presentation. It retains all four first-power-criterion clauses, including actual symbolic/initial ideals, ordinary Betti propagation, actual general-ideal Rees homology generation, and every respected additive grading refining ordinary degree without requiring subtraction or cancellation.
+The [Comparator configuration](comparator.json) selects **36 declarations** in
+[Challenge.lean](source/Challenge.lean) and [Solution.lean](source/Solution.lean).
+Fifteen express results of the [paper](paper.pdf). The other 21 support the
+Koszul constructions, Rees homology and finite sums. The [declaration map](map.json)
+lists both groups and identifies the source proofs.
 
-It also includes complete Corollaries5.1 and5.2. The coefficients are actual homogeneous quotient Koszul homology dimensions for sums of predecessor-colon ideals. The conclusions include the printed grouped nonnegative binomial coefficients, one genuine rational polynomial for every normalized integer degree, every nonnegative integer forward difference, actual categorical projective-dimension monotonicity and actual Ext-defined quotient-depth antitonicity. Empty lattices and zero-row cases are included. All conclusions transfer to a homogeneous ideal with the prescribed initial ideal under exactly the ordinary first-power Betti criterion; no finer Betti, dimension or depth conclusion is assumed.
+| Paper | Selected conclusions |
+| --- | --- |
+| Theorem 1.1 | For a graph with a closed labelling, its binomial edge ideal and the displayed monomial ideal have equal ordinary graded Betti numbers in every positive power over every field. |
+| Theorem 1.2 | The signed fine-degree multichain formula computes Betti numbers in all positive powers. The Rees Koszul homology algebra is generated in auxiliary degree one. |
+| Proposition 2.2 | Sorting and predecessor relations give a monic Gröbner basis for the finite Rees presentation. |
+| Theorem 4.1 | `RowCovers.theorem41` identifies ordinary powers with both symbolic powers and the intersection of powers of the minimal-cover coordinate primes. |
+| Theorem 4.3 | The ideal identities hold for the specified initial ideal. For homogeneous deformations, ordinary Betti equality in the first power gives propagation in ordinary and compatible finer gradings and generation of Rees Koszul homology in auxiliary degree one. |
+| Corollaries 5.1 and 5.2 | Strict supports give the grouped binomial expansion, polynomiality in each normalized integer degree and nonnegative forward differences. Projective dimension is nondecreasing and quotient depth is nonincreasing. These conclusions transfer under the first-power criterion. |
+| Corollary 10.4 | `corollary104_characteristic_excess` gives the grouped expansion relative to characteristic zero, nonnegative coefficients and nonnegative forward differences. |
+| Corollary 10.4 | `corollary104_field_independence` shows that the ordinary Betti table is field-independent for some positive power if and only if it is field-independent for every positive power. |
 
-There are 33 comparisons: twelve substantive assertions and twenty-one supporting propositions. The actual Source proof draft has no proof placeholders. Its chain maps preserve the actual homogeneous pieces, variable action, differentials, cycles and boundaries; the ordinary quotient dimensions are transported to the retained genuine derived-Tor results.
+## Verification and scope
 
-Preparation status recorded on 2026-11-19: the 904-line independent Challenge passed canonical elaboration in run 44472886294. The retained original Source modules compiled in the subsequent full checks. Full run 44504013959 at commit468937f1 reported one remaining wrapper error: the kernel membership proof needed the explicit canonical membership-to-zero equation law. The current proof-only repair adds that law without changing any of the 33 statements, mathematical data, original source modules, canonical pins or heartbeat limits. Its exact generic kernel-element construction and value law passed canonical run44508482889, with all input, complete manifest, log hashes and standard axiom lists verified; the mandatory full retry remains required.
+[Palomar’s mechanical check](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/52360874089) passed on 28 December 2026 for
+[the 36-declaration selection](https://github.com/caiusdfolkerts/research/commit/82eadf8343211c50211e8456b1ec0b01f7dfab7e).
+This revision updates the documentation. Its verification is tracked by its own workflow.
+The [November 19 preparation record](packaging/full33-provenance.json) concerns
+an earlier 33-declaration selection.
 
-Subsequent exact-snapshot full workflow reports supersede these historical preparation statuses. Canonical interface or API passes alone do not establish full Solution, Comparator or independent kernel verification. All original source modules, licences, guards and historical snapshots are retained. Thirteen other paper groups remain outside this selection; no whole-paper completion, peer review or registry acceptance is claimed.
+[The original project guide](README.original.md) covers more of the paper.
+The comparisons here are limited to the declarations in `comparator.json`.
