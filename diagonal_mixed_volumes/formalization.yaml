@@ -27,7 +27,7 @@ sources:
     location: paper.pdf
 related_formalizations:
   - title: Standalone Lean development
-    relationship: repackages
+    relationship: builds-on
     id: https://github.com/caiusdfolkerts/research/tree/11beff3470b779931dd29e9087edd156ad136fd5/diagonal_mixed_volumes
     note: Substantive Lean proofs repackaged into modules for Comparator.
   - title: Earlier combined volume-polynomials formalization
@@ -46,13 +46,19 @@ automation:
   methods:
     - method: agent
       tool_setup: >-
+        The author's note on page 12 of paper.pdf reports AI assistance in
+        developing the mathematical proofs and preparing the manuscript.
+        It does not specify which tools were used or how the author and
+        the tools divided the work.
+    - method: agent
+      tool_setup: >-
         OpenAI Codex prepared the independently stated Challenge and packaged
         the existing proofs for Comparator. The pinned repository contains the
         substantive Lean development. The project materials inspected for this
         packaging do not identify the complete division of earlier work among tools.
 review:
   status: unchecked
-  notes: This package requires a fresh Comparator run and Palomar review.
+  notes: No independent human review is claimed. Mechanical verification and automated editorial review are separate from this assessment.
 status:
   scope: >-
     The sharp and enumerable rational characterizations, attainment, the
@@ -64,9 +70,13 @@ limitations:
     and forced-shape theorems. The recognition theorem uses an executable
     enumerator and does not claim a total decision algorithm for realizability.
 fidelity:
-  notes: >-
+  divergences: >-
     The Challenge states the geometric realization condition literally in
     terms of compact convex sets, Minkowski sums, and Lebesgue volume at all
-    nonnegative weights. The enumeration function is supplied by Solution
-    through Comparator's definition selection. Its outputs must characterize
-    realizability in the compared theorem.
+    nonnegative weights. In Diagonal.Geometry, realizes_iff_upper_grid_tests
+    uses the manuscript's explicit upper bounds on the geometric grid in
+    [0, 2]^d. The executable RationalTests.enumerate used by polynomial_iff
+    certifies rational bounds using coordinate intervals on a separate
+    rational coefficient net. For positive degree and at least one variable,
+    the two criteria agree on realizability. A net certificate makes no claim
+    about the geometric grid bound at the corresponding mesh.
