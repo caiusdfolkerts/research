@@ -37,6 +37,23 @@ related_formalizations:
   id: https://github.com/caiusdfolkerts/research/tree/e0696fddcd3d10b5d6461e62e9b2f02c4195be37/symmetric_rank_conditions
   note: Complete substantive project copied at the pinned baseline; original proof and licence notices
     retained.
+- title: Tau Ceti
+  relationship: adapts
+  id: https://github.com/TauCetiProject/TauCeti/tree/5ce4390a0a9a3277d048f680244409f42e9faeda
+  note: >-
+    The Challenge and the solution use Tau Ceti's colexicographic order on exponent
+    vectors and its graded reverse lexicographic monomial order, adapted to the pinned
+    Mathlib APIs in source/symmetric_local.lean. The order compares total degrees
+    first and breaks ties by reverse colex. The comparison includes the colex
+    well-foundedness lemma and the order laws for TauCeti.DegRevLex.
+- title: Tau Ceti dimension theory
+  relationship: adapts
+  id: https://github.com/TauCetiProject/TauCeti/tree/06d5bb4e3ebb737dc6538567f5c53bf8800b9362
+  note: The retained rank-stratum development uses the integral and finite-type dimension arguments.
+- title: Ordinary Greene theorem
+  relationship: adapts
+  id: https://github.com/elazarg/rsk/tree/fb221a3608a2c125869bc6132354af50f38c4c2d
+  note: The combinatorial development adapts the Young diagram and Greene word infrastructure.
 automation:
   methods:
   - method: agent
