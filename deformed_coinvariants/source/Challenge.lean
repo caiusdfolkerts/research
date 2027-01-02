@@ -72,16 +72,16 @@ end PalomarDeformedSupport
 end
 /-!
 # Coinvariants of weighted differential power operators
-The joint image is the vector-space sum of the actual differential-operator
-images. The selected statements include the exact Hivert--Thiery basis and
-graded representation range, the complete weighted-tail theorem, weighted
-Jacobian equality, isolated-hypersurface resonant defects and arbitrary
-homogeneous Milnor-basis lifts, their finite-group equivariant decomposition
-and homogeneous splitting, and the complete-intersection scalar and all-group
-equivariant defect statements. All quotient spaces, operators, gradings and
-actual coefficient subalgebras are explicit below. Sections marked incomplete
-in the retained README remain unformalized; this selection makes no claim about
-their unresolved conclusions.
+The joint image is the vector-space sum of the differential-operator images.
+Outside the exceptional set, the Artin monomials form a basis of the Hivert–Thiéry
+quotient and its graded symmetric-group representation is equivalent to the
+ordinary coinvariant representation. At each exceptional parameter in at least
+two variables, the Artin monomials fail to span the quotient.
+The selection also covers the weighted-tail theorem, weighted Jacobian equality,
+isolated-hypersurface defects, arbitrary homogeneous Milnor-basis lifts,
+finite-group equivariant decomposition and homogeneous splitting, and the
+scalar and equivariant defects for full-codimension complete intersections.
+The README lists the results outside this selection.
 -/
 @[expose] public section
 noncomputable section

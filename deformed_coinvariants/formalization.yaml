@@ -4,13 +4,20 @@ project:
   description: >-
     The Artin monomials form a basis for the Hivert–Thiéry coinvariant quotient
     outside the exceptional set, and its graded symmetric group representation
-    agrees with the ordinary coinvariant representation. For at least two variables
-    the exception is sharp. The weighted tail theorem over an arbitrary field gives
+    agrees with the ordinary coinvariant representation. With at least two variables,
+    the Artin monomials fail to span at every exceptional parameter.
+    The weighted tail theorem over an arbitrary field gives
     a monomial basis, Hilbert series and graded representation for every subgroup
     fixing the weights under condition (2.1), with the additional condition (2.3)
     for the original operator order. The selected Jacobian results describe the
     nonresonant image and resonant defects, including homogeneous basis lifting and
     equivariant decompositions for isolated hypersurface singularities.
+    For the normalized vector-valued Jacobian operators of a full-codimension
+    weighted homogeneous complete intersection, Proposition 6.5 gives the exact
+    resonances −1/(W+d), where W is the sum of the weights and the space P_d
+    of weighted degree d polynomials is nonzero. The defect lies in target
+    degree d and is isomorphic to P_d equivariantly under every linear group
+    preserving the weights and each defining equation.
   authors:
   - Caius Folkerts
   responsible_maintainers:
@@ -58,7 +65,9 @@ scope:
   notes: >-
     All numbering refers to the included paper.pdf. Theorem 2.2 is compared through
     PalomarDeformed.weighted_tail_theorem. Source locations in map.json are historical
-    preparation records. The exact selection is in comparator.json.
+    preparation records. The exact selection is in comparator.json. For
+    Theorem 6.3 the scalar statement asserts existence of a linear equivalence.
+    The source proof constructs the natural map as its witness.
   current_selection: Full Theorem 1.1; full weighted-tail Theorem 2.2 via proved genuine
     homogeneous-subspace Hilbert-series equality; weighted Jacobian Theorem 6.2; all
     scalar, arbitrary homogeneous Milnor-basis lifting and finite-group equivariant/exact
