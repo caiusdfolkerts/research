@@ -330,7 +330,22 @@
       "FourPapers.Universal.factorial_nonunit_no_simplex_comparison",
       "FourPapers.Universal.theorem_1_3_uniform_iff",
       "PalomarBarycentric.parameterModuleComparison",
-      "PalomarBarycentric.integralCoherentComparison"
+      "PalomarBarycentric.integralCoherentComparison",
+      "FourPapers.Universal.mem_faceVertices",
+      "FourPapers.Universal.BooleanFace.palomarColorBound",
+      "FourPapers.Universal.palomarBooleanFaceInclusion_nonzero",
+      "FourPapers.Universal.palomarBooleanFaceInclusionValue_injective",
+      "FourPapers.Universal.palomarPolynomialDegreePiece_smul",
+      "FourPapers.Universal.palomarBasisOrdinaryDegreePiece_smul",
+      "FourPapers.Universal.palomarPresentationWeightLevel_smul",
+      "FourPapers.Universal.palomarBarycentricDiagram_res_refl",
+      "FourPapers.Universal.palomarBarycentricDiagram_res_comp",
+      "PalomarBarycentric.coefficientIdentityInvPair",
+      "PalomarBarycentric.coefficientIdealTwoSided",
+      "FourPapers.Universal.palomarFaceIdealTwoSided",
+      "FourPapers.Universal.palomarBasisOrdinaryDegreePiece_zero",
+      "FourPapers.Universal.palomarBasisOrdinaryDegreePiece_add",
+      "PalomarBarycentric.commutativeCoefficientIdentityInvPair"
     ],
     "permitted_axioms": [
       "propext",
